@@ -67,7 +67,8 @@ def main():
     if not user or not os.environ.get("KAGGLE_API_TOKEN"):
         raise SystemExit("KAGGLE_USER and KAGGLE_API_TOKEN must be set")
     cfg = json.loads((ROOT / "config/default.json").read_text())
-    kg = cfg["kaggle"]
+    # a profile may override kaggle settings (e.g. its own job name prefix)
+    kg = {**cfg["kaggle"], **cfg["profiles"][a.profile].get("kaggle", {})}
     sh("git", "fetch", "-q", "origin", "main")
     sh("git", "merge", "-q", "--no-edit", "origin/main")
     p = plan(a.profile)

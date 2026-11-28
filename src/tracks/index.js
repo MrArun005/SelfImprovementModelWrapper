@@ -11,6 +11,7 @@ export async function createTrack(cfg, deps = {}) {
   const name = cfg.track ?? cfg.defaultTrack;
   switch (name) {
     case 'multipl-e': return createMultiplETrack(cfg, deps);
+    case 'apps': return (await import('./apps.js')).createAppsTrack(cfg, deps);
     case 'mutation': return (await import('./mutation.js')).createMutationTrack(cfg, deps);
     default: throw new Error(`unknown track "${name}"`);
   }

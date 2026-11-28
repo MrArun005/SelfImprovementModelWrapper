@@ -29,7 +29,8 @@ export function rsiFiles(cfg) {
 
 async function setup(cfg, model, deps = {}) {
   const vc = variantConfig(cfg, cfg.rsi.promptVariant);
-  const runCfg = { ...vc, llm: { ...vc.llm, model } };
+  // rsi.track (optional) runs the loop on another problem set with the same prompt variant (e.g. APPS)
+  const runCfg = { ...vc, track: cfg.rsi.track ?? vc.track, llm: { ...vc.llm, model } };
   const track = deps.track ?? (await createTrack(runCfg, deps));
   const split = rsiSplit(track.train, track.holdout, cfg.rsi);
   const llm = deps.llm ?? createLLM(runCfg, deps);
@@ -153,7 +154,7 @@ export function foldRound(cfg, state, { round, runId, ts, searchModel, searchRow
   };
 }
 
-function main() {
+async function main() {
   const cfg = loadConfig();
   const [cmd] = process.argv.slice(2);
   const arg = (k) => argValue(process.argv, k);
@@ -170,6 +171,8 @@ function main() {
     }
     return null;
   }
+  // load (and cache) the problem set once, before parallel steps that would race writing the cache
+  if (cmd === 'prefetch') { const { track, split } = await setup(cfg, cfg.llm.model); log(`${track.tasks.size} problems: ${split.pool.length} search pool, ${split.exam.length} exam`); return null; }
   if (cmd === 'search') return searchShard(cfg, { round: num('round'), shard: num('shard'), model: arg('model'), out: arg('out') });
   if (cmd === 'exam') return examShard(cfg, { modelRound: num('model-round'), shard: num('shard'), model: arg('model'), out: arg('out') });
   if (cmd === 'prepare') return prepareRound(cfg, { round: num('round'), searchDir: arg('search-dir'), outDir: arg('out'), baseDir: arg('base-dir') });

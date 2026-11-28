@@ -91,13 +91,14 @@ export async function runTests(code, tests, judgeCfg) {
  * `completion` decides whether the tests verifiably finished: { marker } (a line the harness prints at the end, which
  * is then stripped from the output) or { check(output) -> boolean } (e.g. a TAP summary with every test passing).
  */
-export function runNode({ dir, entry, judgeCfg, extraReadDirs = [], timeoutMs = judgeCfg.timeoutMs, completion = null }) {
+export function runNode({ dir, entry, judgeCfg, extraReadDirs = [], timeoutMs = judgeCfg.timeoutMs, completion = null, stdin = null }) {
   const { maxOutputBytes, maxMemoryMb, useNodePermissionModel, failPatterns } = judgeCfg;
   const perm = useNodePermissionModel ? [...permissionFlags(dir), ...extraReadDirs.map((d) => `--allow-fs-read=${d}`)] : [];
   const args = [`--max-old-space-size=${maxMemoryMb}`, ...perm, entry];
   const started = Date.now();
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, args, { cwd: dir, env: {}, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(process.execPath, args, { cwd: dir, env: {}, detached: true, stdio: [stdin === null ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
+    if (stdin !== null) { child.stdin.on('error', () => { /* the program may exit without reading */ }); child.stdin.end(stdin); }
     let out = '';
     let err = '';
     let bytes = 0;
@@ -134,6 +135,36 @@ export function runNode({ dir, entry, judgeCfg, extraReadDirs = [], timeoutMs = 
       resolve({ type, output: output.replace(new RegExp(escapeRe(dir), 'g'), '<tmp>'), durationMs: Date.now() - started });
     });
   });
+}
+
+/** Output tokens (whitespace-separated): the usual checker for stdin/stdout problems. */
+export const tokens = (s) => String(s).trim().split(/\s+/).filter(Boolean);
+
+/**
+ * Judge a whole program on stdin/stdout cases (one sandboxed run per case, same limits as runTests).
+ * pass = every case exits 0 within the time limit and prints the expected tokens; otherwise the first failure decides.
+ * @param cases [{input, output}]
+ */
+export async function runStdio(code, cases, judgeCfg) {
+  const dir = fs.mkdtempSync(path.join(judgeCfg.tmpRoot || os.tmpdir(), 'sic-judge-'));
+  const entry = path.join(dir, 'solution.js');
+  fs.writeFileSync(entry, code);
+  const started = Date.now();
+  try {
+    for (const [i, c] of cases.entries()) {
+      const r = await runNode({ dir, entry, judgeCfg, stdin: c.input });
+      if (r.type === RESULT.TIMEOUT) return { type: RESULT.TIMEOUT, output: `case ${i + 1}: ${r.output}`, durationMs: Date.now() - started };
+      if (r.type !== RESULT.PASS) return { type: RESULT.ERROR, output: `case ${i + 1}: ${r.output}`, durationMs: Date.now() - started };
+      const got = tokens(r.output);
+      const want = tokens(c.output);
+      if (got.length !== want.length || got.some((t, k) => t !== want[k])) {
+        return { type: RESULT.FAIL, output: `case ${i + 1}: wrong output`, durationMs: Date.now() - started };
+      }
+    }
+    return { type: RESULT.PASS, output: '', durationMs: Date.now() - started };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

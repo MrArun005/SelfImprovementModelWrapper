@@ -632,3 +632,17 @@ environment. Same exam (the 150 problems, 10 samples at temperature 0.2, same se
 rule; pre-registered verdict (`profiles.rsi-7b.rsi.preregistered`, 21:30Z 27 Nov): round 3 must beat the untrained 7B
 with a 95% CI above zero and beat round 1's gain. A short smoke job (`--smoke`, tiny time limits, records nothing)
 exercises every step first.
+
+## 4v. 28 Nov: the same loop on harder problems (APPS stdin/stdout), pre-registered before any round
+
+Both earlier loops were flat because the model already solved most practice problems (7B: 333 of 408; only 19-30
+hard ones per round), so it trained on code it already writes. The harder round (profile `rsi-7b-hard`, state
+`rsi-7b-hard/`, report RSI-7B-HARD.md) uses APPS (pinned revision, SHA-256 checked): the 619 problems with stdin/stdout
+tests (most APPS problems are Python function calls and are not used), answered as whole Node.js programs and judged by
+up to 8 official input/output cases each (new sandboxed `runStdio`: one run per case, same limits, output compared as
+whitespace-separated tokens). Split by a fixed seed: 150 exam problems (29 introductory, 33 interview, 88 competition),
+469 for search. Same loop, data rule (hard wins weighted), stopping rule and statistics. Pre-registered
+(`profiles.rsi-7b-hard.rsi.preregistered`, 17:05Z 28 Nov): round 3 beats the untrained 7B on the APPS exam with a 95%
+CI above zero and beats round 1's gain. Not done: checking APPS's test cases against its reference Python solutions
+(running downloaded third-party code in the build session was not allowed); a faulty case affects every model alike,
+so it cannot create a difference between them.

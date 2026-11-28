@@ -525,6 +525,29 @@
       "solveUserTemplate": "mutation-solve-user.md",
       "reflectUserTemplate": "mutation-reflect-user.md",
       "storeCode": false
+    },
+    "apps": {
+      "about": "APPS (codeparrot/apps, train split) problems with stdin/stdout tests, answered as whole JavaScript programs. Used by the harder self-improvement round (profile rsi-7b-hard).",
+      "url": "https://huggingface.co/datasets/codeparrot/apps/resolve/{revision}/train.jsonl",
+      "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1",
+      "sha256": "45e82ef22ed8e7c0c04d881a21b923e9dd233157896b0b8d5b3493e887499cae",
+      "rawFile": "apps-train.jsonl",
+      "cacheFile": "apps-stdio.json",
+      "difficulties": [
+        "introductory",
+        "interview",
+        "competition"
+      ],
+      "maxStatementChars": 4000,
+      "maxCaseChars": 20000,
+      "maxCases": 8,
+      "minCases": 1,
+      "keywordChars": 400,
+      "solveUserTemplate": "solve-user-stdio.md",
+      "split": {
+        "seed": 20261128,
+        "holdoutSize": 150
+      }
     }
   },
   "variants": [
@@ -1457,6 +1480,71 @@
           "registered": "2026-11-27T21:30:00Z",
           "primaryRound": 3,
           "hypothesis": "Expert iteration makes the 7B model better at writing code on its own: the round-3 model's exam pass@1 (10 single attempts per problem at temperature 0.2, the same 150 problems as the 1.5B loop, never searched or trained on) beats the untrained 7B (same conversion and quantization) with a paired 95% bootstrap CI above zero, AND beats the round-1 model's gain. Single pre-declared test; reported whatever the outcome; a loop that stops before round 3 counts as not confirmed."
+        }
+      },
+      "finetune": {
+        "baseModel": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "baseRevision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "baseFiles": {
+          "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+          "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "model.safetensors.index.json": "998a078123ffc97763690de7f2a677eb89168af5eaf8a5e12e6bc24d18e25bdb",
+          "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+          "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+          "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+          "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "mergedDtype": "float16",
+        "downloadMaxSeconds": 1800
+      },
+      "replace": [
+        "finetune.baseFiles"
+      ]
+    },
+    "rsi-7b-hard": {
+      "llm": {
+        "model": "qwen2.5-coder:7b",
+        "maxTokens": 1024
+      },
+      "paths": {
+        "seedPrompt": "prompts/system-stdio.md"
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-rsi7bh-r"
+      },
+      "rsi": {
+        "track": "apps",
+        "stateDir": "rsi-7b-hard",
+        "reportFile": "RSI-7B-HARD.md",
+        "modelName": "sic-rsi7bh",
+        "artifactPrefix": "sic-rsi7bh",
+        "evalExtraFromTrain": 0,
+        "search": {
+          "shards": 16,
+          "samples": 8
+        },
+        "eval": {
+          "shards": 16
+        },
+        "train": {
+          "learningRate": 0.0001,
+          "epochs": 1,
+          "maxTrainSeconds": 5400,
+          "dtype": "float16",
+          "deviceMap": "auto",
+          "lossScaling": true,
+          "gradientCheckpointing": true,
+          "threads": 0,
+          "maxSeqTokens": 2048
+        },
+        "preregistered": {
+          "registered": "2026-11-28T17:30:00Z",
+          "primaryRound": 3,
+          "hypothesis": "Expert iteration on HARDER problems makes the 7B model better at them on its own: the round-3 model's exam pass@1 (10 single attempts per problem at temperature 0.2 on 150 held-out APPS stdin/stdout problems, never searched or trained on) beats the untrained 7B (same conversion and quantization) with a paired 95% bootstrap CI above zero, AND beats the round-1 model's gain. Single pre-declared test; reported whatever the outcome; a loop that stops before round 3 counts as not confirmed."
         }
       },
       "finetune": {
