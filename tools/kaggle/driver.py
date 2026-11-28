@@ -71,6 +71,10 @@ def main():
     kg = {**cfg["kaggle"], **cfg["profiles"][a.profile].get("kaggle", {})}
     sh("git", "fetch", "-q", "origin", "main")
     sh("git", "merge", "-q", "--no-edit", "origin/main")
+    # keep the working branch level with main (the merge above is the only change it can have here)
+    branch = sh("git", "rev-parse", "--abbrev-ref", "HEAD").strip()
+    if branch != "main":
+        subprocess.run(["git", "push", "-q", "origin", f"HEAD:{branch}"], cwd=ROOT, capture_output=True)
     p = plan(a.profile)
     if p.get("stop"):
         print(f"stopped: {p['stop']} (after round {int(p['round']) - 1})")
