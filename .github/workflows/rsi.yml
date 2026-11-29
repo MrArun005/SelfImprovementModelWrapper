@@ -13,12 +13,21 @@ on:
     # backup only (a failed round does not dispatch the next one): resumes the loop within two hours
     - cron: '41 */2 * * *'
   workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Config profile (config/default.json profiles) the loop runs under; empty = repo variable SIC_RSI_PROFILE, else the plain rsi section'
+        type: string
+        default: ''
 
 concurrency:
   group: rsi
   cancel-in-progress: false
 
 permissions: {}
+
+env:
+  # which loop this run advances (e.g. rsi-big: much more data); state, report and artifacts follow the profile
+  SIC_PROFILE: ${{ inputs.profile || vars.SIC_RSI_PROFILE || 'rsi-big' }}
 
 jobs:
   plan:
@@ -132,6 +141,11 @@ jobs:
           WARMUP_TIMEOUT: ${{ steps.cfg.outputs.warmup_timeout }}
           WARMUP_TOKENS: ${{ steps.cfg.outputs.warmup_tokens }}
         run: bash tools/ci/serve-gguf.sh "$RUNNER_TEMP/model/$MODEL_GGUF"
+      - name: Cache the problem sets (pinned files; the key changes with the config)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data
+          key: datasets-${{ hashFiles('config/default.json') }}
       - name: Search this shard (sample, judge with the training problem's tests)
         env:
           ROUND: ${{ needs.plan.outputs.round }}
@@ -243,6 +257,11 @@ jobs:
         with:
           pattern: ${{ needs.plan.outputs.artifact_prefix }}-search-*
           path: ${{ runner.temp }}/search
+      - name: Cache the problem sets (pinned files; the key changes with the config)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data
+          key: datasets-${{ hashFiles('config/default.json') }}
       - name: Training set (every verified solution so far; exam problems rejected)
         env:
           ROUND: ${{ needs.plan.outputs.round }}
@@ -368,6 +387,11 @@ jobs:
           WARMUP_TIMEOUT: ${{ steps.cfg.outputs.warmup_timeout }}
           WARMUP_TOKENS: ${{ steps.cfg.outputs.warmup_tokens }}
         run: bash tools/ci/serve-gguf.sh "$RUNNER_TEMP/model/$MODEL_GGUF"
+      - name: Cache the problem sets (pinned files; the key changes with the config)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data
+          key: datasets-${{ hashFiles('config/default.json') }}
       - name: Exam (single attempts, no search, no tests shown)
         env:
           MODEL_ROUND: ${{ matrix.job.model }}
@@ -489,4 +513,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
-        run: gh workflow run rsi.yml --repo "$REPO" --ref "$REF"
+          PROFILE: ${{ env.SIC_PROFILE }}
+        run: gh workflow run rsi.yml --repo "$REPO" --ref "$REF" -f "profile=$PROFILE"

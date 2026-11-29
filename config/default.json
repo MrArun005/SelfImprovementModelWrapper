@@ -547,7 +547,14 @@
       "split": {
         "seed": 20261128,
         "holdoutSize": 150
-      }
+      },
+      "kinds": [
+        "stdio"
+      ],
+      "fnUserTemplate": "solve-user-fn.md",
+      "stdioSystemPrompt": "prompts/system-stdio.md",
+      "fnSystemPrompt": "prompts/system-fn.md",
+      "floatTolerance": 0.000001
     }
   },
   "variants": [
@@ -1358,7 +1365,7 @@
   },
   "cycle": {
     "about": "How often a cycle may run. Cron fires every hour; a cycle starts when the last one began at least minHoursBetween hours ago, and the workflow's concurrency group queues it until the previous one finishes, so cycles run back-to-back all day. Raise minHoursBetween to use the runners less (e.g. 6 for ~4 cycles a day).",
-    "minHoursBetween": 0.25,
+    "minHoursBetween": 23.5,
     "chain": true
   },
   "rsi": {
@@ -1569,6 +1576,57 @@
       "replace": [
         "finetune.baseFiles"
       ]
+    },
+    "rsi-big": {
+      "about": "Expert iteration with much more data on GitHub's free runners (1.5B model): 2,742 APPS problems (functions + stdin/stdout programs), 400-problem exam.",
+      "llm": {
+        "maxTokens": 768
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "rsi": {
+        "track": "apps",
+        "stateDir": "rsi-big",
+        "reportFile": "RSI-BIG.md",
+        "modelName": "sic-rsibig",
+        "artifactPrefix": "sic-rsibig",
+        "evalExtraFromTrain": 0,
+        "maxParallel": 20,
+        "search": {
+          "shards": 16,
+          "samples": 8,
+          "maxMinutes": 200,
+          "jobMinutes": 230
+        },
+        "eval": {
+          "shards": 16,
+          "maxMinutes": 150,
+          "jobMinutes": 180
+        },
+        "data": {
+          "maxExamples": 900
+        },
+        "train": {
+          "maxTrainSeconds": 12600,
+          "maxSeqTokens": 1536
+        },
+        "trainJobMinutes": 300,
+        "preregistered": {
+          "registered": "2026-11-29T06:45:00Z",
+          "primaryRound": 3,
+          "hypothesis": "Expert iteration with much more data makes the 1.5B model better on its own: the round-3 model's exam pass@1 (10 single attempts per problem at temperature 0.2 on 400 held-out APPS problems, functions and stdin/stdout programs, never searched or trained on) beats the untrained model (same conversion and quantization) with a paired 95% bootstrap CI above zero, AND beats the round-1 model's gain. Single pre-declared test; reported whatever the outcome; a loop that stops before round 3 counts as not confirmed."
+        }
+      }
     }
   }
 }

@@ -35,7 +35,8 @@ async function setup(cfg, model, deps = {}) {
   const split = rsiSplit(track.train, track.holdout, cfg.rsi);
   const llm = deps.llm ?? createLLM(runCfg, deps);
   const sys = fs.readFileSync(rootPath(cfg, cfg.paths.seedPrompt), 'utf8');
-  const messagesFor = (task) => buildMessages({ systemPrompt: sys, userTemplate: track.templates.solveUser, problem: task, lessons: [], skills: [], cfg: vc });
+  // a track may give each problem its own instructions (e.g. APPS: whole programs vs functions)
+  const messagesFor = (task) => buildMessages({ systemPrompt: track.systemPromptFor?.(task) ?? sys, userTemplate: track.templateFor?.(task) ?? track.templates.solveUser, problem: task, lessons: [], skills: [], cfg: vc });
   return { track, split, llm, messagesFor };
 }
 

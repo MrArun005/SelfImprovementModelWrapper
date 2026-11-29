@@ -646,3 +646,18 @@ whitespace-separated tokens). Split by a fixed seed: 150 exam problems (29 intro
 CI above zero and beats round 1's gain. Not done: checking APPS's test cases against its reference Python solutions
 (running downloaded third-party code in the build session was not allowed); a faulty case affects every model alike,
 so it cannot create a difference between them.
+
+## 4w. 29 Nov: much more data (2,742 APPS problems) on GitHub's free runners, pre-registered; old cycles slowed to daily
+
+Hard-round verdict (§4v): not confirmed (+0.8 pts [-1.6, +3.4]). All three loops trained on a few hundred examples
+from a few dozen problems; the literature that reports self-improvement uses thousands of problems. So: the APPS track
+now also takes the Codewars-style function problems (`def name(args)`, answered as a JavaScript function of that name,
+judged by a deep-equal test script on the recorded JSON arguments/results; LeetCode-style `class Solution` rows are
+left out because their recorded cases are malformed, and cases with integers JavaScript cannot hold exactly are
+dropped): 2,742 usable problems (2,123 functions + 619 programs), 2,342 for search and a 400-problem exam (more than
+twice the earlier exams, so smaller gains can show). It runs on GitHub's runners (free and unlimited for a public
+repo) with the 1.5B model: `.github/workflows/rsi.yml` under profile `rsi-big` (workflow input / repo variable
+`SIC_RSI_PROFILE`, default rsi-big), 16 search shards x 8 samples, 16 exam shards, up to 900 training examples.
+Pre-registered (`profiles.rsi-big.rsi.preregistered`, 06:45Z 29 Nov): round 3 beats the untrained model on the
+400-problem exam with a 95% CI above zero and beats round 1's gain. The settled comparison cycles (improve.yml) now
+run once a day (`cycle.minHoursBetween` 23.5) so the runners go to this loop.

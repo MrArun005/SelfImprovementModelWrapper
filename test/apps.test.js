@@ -41,3 +41,23 @@ test('profile rsi-7b-hard runs the loop on APPS with its own state, prompt and e
   assert.notEqual(p.rsi.stateDir, loadConfig({ env: { SIC_PROFILE: 'rsi-7b' } }).rsi.stateDir);
   assert.match(p.paths.seedPrompt, /stdio/);
 });
+
+test('APPS function problems: Codewars-style signatures only, JS-safe numbers, judged by a deep-equal test script', async () => {
+  const { pythonSignature, fnTestSource } = await import('../src/tracks/apps.js');
+  assert.deepEqual(pythonSignature('def f(a, b: int = 2, *rest):'), { name: 'f', params: ['a', 'b', 'rest'] });
+  assert.deepEqual(pythonSignature('class Solution:\n    def g(self, x):'), { name: 'g', params: ['x'] });
+  const fnRow = (id, starter, io) => ({ id, difficulty: 'interview', question: 'Q', starter_code: starter, input_output: JSON.stringify(io) });
+  const p = usableProblems([
+    fnRow(1, 'def f(a, b):', { fn_name: 'f', inputs: [[1, 2], [3, 4]], outputs: [[3], [7]] }),
+    fnRow(2, 'class Solution:\n    def f(self, a):', { fn_name: 'f', inputs: [[1]], outputs: [[1]] }),
+    fnRow(3, 'def f(a):', { fn_name: 'f', inputs: [[12345678901234567890]], outputs: [[1]] }),
+    fnRow(4, 'def g(a):', { fn_name: 'f', inputs: [[1]], outputs: [[1]] }),
+  ], { ...opts, maxCaseChars: 200, kinds: ['stdio', 'fn'] });
+  assert.deepEqual(p.map((x) => x.id), ['apps_1']);
+  assert.equal(p[0].kind, 'fn');
+  const { runTests } = await import('../src/judge/run-tests.js');
+  const tests = fnTestSource(p[0], 1e-6);
+  assert.equal((await runTests('function f(a, b) { return a + b; }', tests, cfg.judge)).type, 'pass');
+  assert.equal((await runTests('function f(a, b) { return [a + b]; }', tests, cfg.judge)).type, 'pass', 'wrapped result counts');
+  assert.equal((await runTests('function f(a, b) { return a - b; }', tests, cfg.judge)).type, 'fail');
+});
