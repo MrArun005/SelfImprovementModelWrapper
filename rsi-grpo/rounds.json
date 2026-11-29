@@ -1,0 +1,64 @@
+[
+  {
+    "round": 1,
+    "runId": "kaggle:arunmallikarjuna/sic-rsigrpo-r1",
+    "ts": "2026-11-29T23:04:00.135Z",
+    "searchModel": null,
+    "search": {
+      "problems": 0,
+      "solved": 0,
+      "meanPassFraction": null,
+      "solutionsKept": 0
+    },
+    "data": {
+      "round": 1,
+      "trainer": "grpo",
+      "examples": 600,
+      "problems": 600,
+      "hardProblems": 600,
+      "problemsFromRecord": true,
+      "examLeaks": 0,
+      "baseModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "baseRevision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "train": {
+      "trainer": "grpo",
+      "problems": 600,
+      "steps": 150,
+      "answersJudged": 4800,
+      "answersPassed": 2146,
+      "passRateDuringTraining": 0.4471,
+      "rewardFirst": 0.24375,
+      "rewardLast": 0.4375,
+      "lossFirst": -0.0466,
+      "lossLast": -0.0083,
+      "stopped": "finished",
+      "secondsTotal": 9070,
+      "trainRuntime": 9065.1822
+    },
+    "exam": {
+      "problems": 400,
+      "passAt1": 0.2775
+    },
+    "vsBase": {
+      "n": 400,
+      "a": 0.25999999999999984,
+      "b": 0.2775,
+      "estimate": 0.01750000000000001,
+      "low": 0.0032437500000000105,
+      "high": 0.03275,
+      "pValue": 0.014992503748125937,
+      "significant": true
+    },
+    "vsPrevious": {
+      "n": 400,
+      "a": 0.25999999999999984,
+      "b": 0.2775,
+      "estimate": 0.01750000000000001,
+      "low": 0.0024937500000000094,
+      "high": 0.032256249999999966,
+      "pValue": 0.015992003998001,
+      "significant": true
+    }
+  }
+]
