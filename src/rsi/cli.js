@@ -13,7 +13,7 @@ import { createTrack } from '../tracks/index.js';
 import { createLLM } from '../llm/index.js';
 import { buildMessages } from '../agent/solve.js';
 import { completionFor } from '../finetune/prepare.js';
-import { argValue, hash32, log, writeJson, MS_PER_MINUTE } from '../util.js';
+import { argValue, hash32, log, writeJson, seededShuffle, MS_PER_MINUTE } from '../util.js';
 import { rsiSplit, rsiShardOf, planRound, sampleSeed, selectTraining, passAt1, compareModels, rsiVerdict } from './core.js';
 import { rsiReport } from './report.js';
 
@@ -106,6 +106,7 @@ export async function prepareRound(cfg, { round, searchDir, outDir, baseDir, dep
   const rsi = cfg.rsi;
   const ft = cfg.finetune;
   const { track, split, messagesFor } = await setup(cfg, cfg.llm.model, deps);
+  if (rsi.trainer === 'grpo') return prepareGrpo(cfg, { round, outDir, baseDir, track, split, messagesFor });
   const files = rsiFiles(cfg);
   const earlier = rsi.data.cumulative ? readJsonl(files.solutions).filter((r) => r.round < round) : [];
   const fresh = jsonlIn(searchDir).filter((r) => r.kind === 'solution').map((r) => ({ ...r, round }));
@@ -125,6 +126,62 @@ export async function prepareRound(cfg, { round, searchDir, outDir, baseDir, dep
   writeJson(path.join(outDir, ft.manifestFile), manifest);
   log(`rsi round ${round} training set: ${JSON.stringify(manifest)}`);
   return manifest;
+}
+
+/**
+ * Reinforcement learning (GRPO) instead of imitation: the model samples answers to search-pool problems during
+ * training and is rewarded when the problem's tests pass (tools/finetune/grpo.py; reward = `cli.js judge`).
+ * Problems it sometimes solves (0 < pass rate < 1 in another loop's recorded search, rsi.grpo.problemsFrom) carry the
+ * learning signal, so they are used when that record exists; exam problems are never used.
+ */
+export function grpoProblems(pool, exam, stats, { minPassFraction, maxPassFraction, maxProblems, seed }) {
+  const examSet = new Set(exam);
+  const latest = new Map();
+  for (const r of [...stats].sort((a, b) => a.round - b.round)) latest.set(r.problemId, r.passFraction);
+  const poolSet = new Set(pool.filter((id) => !examSet.has(id)));
+  const informative = [...latest].filter(([id, pf]) => poolSet.has(id) && pf >= minPassFraction && pf <= maxPassFraction).map(([id]) => id).sort();
+  const chosen = informative.length ? informative : [...poolSet].sort();
+  return { ids: seededShuffle(chosen, seed).slice(0, maxProblems), fromRecord: informative.length > 0 };
+}
+
+async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messagesFor }) {
+  const ft = cfg.finetune;
+  const g = cfg.rsi.grpo;
+  const statsFile = path.join(rootPath(cfg, g.problemsFrom), cfg.rsi.files.searchStats);
+  const { ids, fromRecord } = grpoProblems(split.pool, split.exam, readJsonl(statsFile), { ...g, seed: g.seed + round });
+  fs.mkdirSync(outDir, { recursive: true });
+  const promptsFile = path.join(outDir, g.promptsFile);
+  fs.writeFileSync(promptsFile, ids.map((id) => JSON.stringify({ problemId: id, messages: messagesFor(track.tasks.get(id)) })).join('\n') + (ids.length ? '\n' : ''));
+  const manifest = { round, trainer: 'grpo', examples: ids.length, problems: ids.length, hardProblems: fromRecord ? ids.length : 0, problemsFromRecord: fromRecord,
+    examLeaks: 0, baseModel: ft.baseModel, baseRevision: ft.baseRevision };
+  writeJson(path.join(outDir, ft.settingsFile), {
+    ...g.train, seed: ft.seed + round, baseDir: path.resolve(baseDir), promptsFile: path.resolve(promptsFile), repoDir: rootPath(cfg),
+    adapterDir: path.resolve(outDir, ft.adapterDir), metricsFile: path.resolve(outDir, ft.metricsFile), outputDir: path.resolve(outDir, g.outputDir),
+    mergedDir: path.resolve(outDir, ft.mergedDir), mergedDtype: ft.mergedDtype, dtype: g.train.dtype,
+  });
+  writeJson(path.join(outDir, ft.manifestFile), manifest);
+  log(`rsi round ${round} GRPO problems: ${JSON.stringify(manifest)}`);
+  return manifest;
+}
+
+/** Judge model replies (one JSON line each: {problemId, reply}) with the track's own judge; prints one JSON line each. */
+export async function judgeReplies(cfg, lines, deps = {}) {
+  const { track, split } = await setup(cfg, cfg.llm.model, deps);
+  const exam = new Set(split.exam);
+  const out = new Array(lines.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < lines.length) {
+      const i = next++;
+      const { problemId, reply } = lines[i];
+      const task = track.tasks.get(problemId);
+      if (!task || exam.has(problemId)) { out[i] = { problemId, pass: false, reason: task ? 'exam problem' : 'unknown problem' }; continue; }
+      const res = await track.judge(track.extractCode(reply, task), task);
+      out[i] = { problemId, pass: res.type === 'pass', result: res.type };
+    }
+  };
+  await Promise.all(Array.from({ length: cfg.rsi.grpo.judgeConcurrency }, worker));
+  return out;
 }
 
 const statsOpts = (cfg, salt) => ({ resamples: cfg.stats.bootstrapResamples, confidence: cfg.stats.confidence, seed: cfg.stats.seed + hash32(salt) % cfg.llm.trainSeedRange });
@@ -164,7 +221,7 @@ async function main() {
   const rounds = fs.existsSync(files.rounds) ? JSON.parse(fs.readFileSync(files.rounds, 'utf8')) : [];
   if (cmd === 'plan') {
     const p = planRound(cfg.rsi, rounds, cfg.llm.model);
-    const out = { ...p, enabled: String(Boolean(cfg.rsi.enabled)), search_minutes: cfg.rsi.search.jobMinutes, exam_minutes: cfg.rsi.eval.jobMinutes, train_minutes: cfg.rsi.trainJobMinutes,
+    const out = { ...p, trainer: cfg.rsi.trainer ?? 'sft', enabled: String(Boolean(cfg.rsi.enabled)), search_minutes: cfg.rsi.search.jobMinutes, exam_minutes: cfg.rsi.eval.jobMinutes, train_minutes: cfg.rsi.trainJobMinutes,
       artifact_prefix: cfg.rsi.artifactPrefix, retention_days: cfg.rsi.artifactRetentionDays, state_dir: cfg.rsi.stateDir, report_file: cfg.rsi.reportFile, max_parallel: cfg.rsi.maxParallel };
     for (const [k, v] of Object.entries(out)) {
       if (/[\r\n]/.test(String(v))) throw new Error(`value for ${k} contains a newline`);
@@ -176,6 +233,11 @@ async function main() {
   if (cmd === 'prefetch') { const { track, split } = await setup(cfg, cfg.llm.model); log(`${track.tasks.size} problems: ${split.pool.length} search pool, ${split.exam.length} exam`); return null; }
   if (cmd === 'search') return searchShard(cfg, { round: num('round'), shard: num('shard'), model: arg('model'), out: arg('out') });
   if (cmd === 'exam') return examShard(cfg, { modelRound: num('model-round'), shard: num('shard'), model: arg('model'), out: arg('out') });
+  if (cmd === 'judge') {
+    const res = await judgeReplies(cfg, readJsonl(arg('in')));
+    for (const r of res) console.log(JSON.stringify(r));
+    return null;
+  }
   if (cmd === 'prepare') return prepareRound(cfg, { round: num('round'), searchDir: arg('search-dir'), outDir: arg('out'), baseDir: arg('base-dir') });
   if (cmd === 'record') {
     const round = num('round');

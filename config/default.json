@@ -1455,7 +1455,11 @@
           "maxTrainSeconds": 90
         }
       }
-    }
+    },
+    "rlPackages": [
+      "trl==0.23.0",
+      "datasets==4.1.1"
+    ]
   },
   "profiles": {
     "rsi-7b": {
@@ -1625,6 +1629,96 @@
           "registered": "2026-11-29T06:45:00Z",
           "primaryRound": 3,
           "hypothesis": "Expert iteration with much more data makes the 1.5B model better on its own: the round-3 model's exam pass@1 (10 single attempts per problem at temperature 0.2 on 400 held-out APPS problems, functions and stdin/stdout programs, never searched or trained on) beats the untrained model (same conversion and quantization) with a paired 95% bootstrap CI above zero, AND beats the round-1 model's gain. Single pre-declared test; reported whatever the outcome; a loop that stops before round 3 counts as not confirmed."
+        }
+      }
+    },
+    "rsi-grpo": {
+      "about": "Reinforcement learning (GRPO) with the problems' tests as the reward, 1.5B model on a Kaggle GPU, judged on the same 400-problem exam as rsi-big.",
+      "llm": {
+        "maxTokens": 768
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-rsigrpo-r",
+        "smokeOverrides": {
+          "rsi": {
+            "eval": {
+              "maxMinutes": 3
+            },
+            "grpo": {
+              "maxProblems": 8,
+              "train": {
+                "maxTrainSeconds": 240
+              }
+            }
+          }
+        }
+      },
+      "rsi": {
+        "trainer": "grpo",
+        "track": "apps",
+        "stateDir": "rsi-grpo",
+        "reportFile": "RSI-GRPO.md",
+        "modelName": "sic-rsigrpo",
+        "artifactPrefix": "sic-rsigrpo",
+        "evalExtraFromTrain": 0,
+        "maxRounds": 1,
+        "eval": {
+          "shards": 16
+        },
+        "grpo": {
+          "problemsFrom": "rsi-big",
+          "minPassFraction": 0.125,
+          "maxPassFraction": 0.875,
+          "maxProblems": 600,
+          "seed": 91,
+          "judgeConcurrency": 4,
+          "promptsFile": "grpo-prompts.jsonl",
+          "outputDir": "grpo-out",
+          "train": {
+            "learningRate": 0.00002,
+            "beta": 0,
+            "batchSize": 8,
+            "gradAccumSteps": 4,
+            "numGenerations": 8,
+            "maxPromptTokens": 1024,
+            "maxCompletionTokens": 512,
+            "temperature": 0.9,
+            "epochs": 1,
+            "dtype": "float16",
+            "gradientCheckpointing": true,
+            "logEverySteps": 5,
+            "maxTrainSeconds": 16200,
+            "loraRank": 16,
+            "loraAlpha": 32,
+            "loraDropout": 0.05,
+            "targetModules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ]
+          }
+        },
+        "preregistered": {
+          "registered": "2026-11-29T06:50:00Z",
+          "primaryRound": 1,
+          "requireCompounding": false,
+          "hypothesis": "Reinforcement learning against the problems' own tests (GRPO, reward 1 when every test passes) makes the 1.5B model better on its own: the trained model's exam pass@1 (10 single attempts per problem at temperature 0.2 on the same 400 held-out APPS problems as rsi-big, never trained on) beats the untrained model (same conversion and quantization) with a paired 95% bootstrap CI above zero. Single pre-declared test (one round); reported whatever the outcome."
         }
       }
     }

@@ -131,7 +131,8 @@ export function rsiVerdict(spec, rounds) {
   }
   const first = rounds.find((r) => r.round === 1);
   const beatsBase = target.vsBase.low > 0;
-  const compounding = target.round > 1 && target.vsBase.estimate > (first?.vsBase.estimate ?? Infinity);
+  // a one-round design (spec.requireCompounding false) is judged on the gain over the base alone
+  const compounding = spec.requireCompounding === false ? true : target.round > 1 && target.vsBase.estimate > (first?.vsBase.estimate ?? Infinity);
   return { status: 'complete', primaryRound: spec.primaryRound, vsBase: target.vsBase, firstRoundVsBase: first?.vsBase ?? null,
     beatsBase, compounding, confirmed: beatsBase && compounding };
 }

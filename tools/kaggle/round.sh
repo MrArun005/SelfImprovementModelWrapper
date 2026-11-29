@@ -61,6 +61,7 @@ endpoint() { echo "http://127.0.0.1:$1/v1/chat/completions"; }
 servers_up
 OLLAMA_HOST="127.0.0.1:${PORTS[0]}" "$OLLAMA" pull "$C_model" > "$OUT/logs/pull.log" 2>&1
 
+if [ "$P_trainer" != "grpo" ]; then  # reinforcement learning samples during training instead of a search step
 stamp "search"
 if [ "$P_search_served" = "true" ]; then
   prev="$(find "${PREV_MODEL_DIR:?previous round model dir required}" -name "$C_ft_model_gguf" | head -1)"
@@ -77,6 +78,9 @@ done
 for p in "${pids[@]}"; do wait "$p"; done
 tail -q -n 1 "$OUT"/logs/search-*.log
 servers_down
+else
+  servers_down
+fi
 
 stamp "base model files"
 DEST="$T/hf/$C_ft_base_revision" BASE_REVISION="$C_ft_base_revision" FILES="$C_ft_base_files" MIRRORS="$C_ft_base_mirrors" \
@@ -84,7 +88,13 @@ DEST="$T/hf/$C_ft_base_revision" BASE_REVISION="$C_ft_base_revision" FILES="$C_f
 
 stamp "training set + LoRA training (GPU)"
 node src/rsi/cli.js prepare "--round=$ROUND" "--search-dir=$OUT/search" "--out=$T/ft" "--base-dir=$T/hf/$C_ft_base_revision"
-python3 tools/finetune/train.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
+if [ "$P_trainer" = "grpo" ]; then
+  read -ra RL_PKGS <<< "$(python3 -c "import json; print(' '.join(json.load(open('config/default.json'))['kaggle']['rlPackages']))")"
+  pip install -q "${RL_PKGS[@]}"
+  CUDA_VISIBLE_DEVICES=0 python3 tools/finetune/grpo.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
+else
+  python3 tools/finetune/train.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
+fi
 cp "$T/ft/$C_ft_manifest_file" "$T/ft/$C_ft_metrics_file" "$OUT/train/"
 stamp "merge (CPU)"
 CUDA_VISIBLE_DEVICES="" python3 tools/finetune/merge.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'

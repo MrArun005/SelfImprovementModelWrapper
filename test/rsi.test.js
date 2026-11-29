@@ -170,3 +170,19 @@ test('profiles: SIC_PROFILE overlays config; listed paths are replaced, not merg
   assert.notEqual(p.rsi.preregistered.registered, undefined);
   assert.throws(() => loadConfig({ env: { SIC_PROFILE: 'nope' } }), /unknown profile/);
 });
+
+test('GRPO: problems the model sometimes solves are chosen (latest record), the exam is never used; one-round verdict', async () => {
+  const { grpoProblems } = await import('../src/rsi/cli.js');
+  const stats = [{ round: 1, problemId: 'a', passFraction: 0.5 }, { round: 1, problemId: 'b', passFraction: 0 }, { round: 1, problemId: 'c', passFraction: 1 },
+    { round: 1, problemId: 'e', passFraction: 0.5 }, { round: 1, problemId: 'd', passFraction: 0.25 }, { round: 2, problemId: 'd', passFraction: 1 }];
+  const g = { minPassFraction: 0.1, maxPassFraction: 0.9, maxProblems: 10, seed: 1 };
+  const r = grpoProblems(['a', 'b', 'c', 'd', 'e'], ['e'], stats, g);
+  assert.deepEqual(r.ids, ['a']);
+  assert.equal(r.fromRecord, true);
+  const none = grpoProblems(['a', 'b', 'e'], ['e'], [], g);
+  assert.deepEqual([...none.ids].sort(), ['a', 'b']);
+  assert.equal(none.fromRecord, false);
+  const v = rsiVerdict({ primaryRound: 1, requireCompounding: false }, [{ round: 1, vsBase: { estimate: 0.02, low: 0.005, high: 0.04 } }]);
+  assert.equal(v.confirmed, true);
+  assert.equal(rsiVerdict({ primaryRound: 1, requireCompounding: false }, [{ round: 1, vsBase: { estimate: 0.01, low: -0.01, high: 0.03 } }]).confirmed, false);
+});

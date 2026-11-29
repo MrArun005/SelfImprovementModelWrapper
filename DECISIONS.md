@@ -661,3 +661,14 @@ repo) with the 1.5B model: `.github/workflows/rsi.yml` under profile `rsi-big` (
 Pre-registered (`profiles.rsi-big.rsi.preregistered`, 06:45Z 29 Nov): round 3 beats the untrained model on the
 400-problem exam with a 95% CI above zero and beats round 1's gain. The settled comparison cycles (improve.yml) now
 run once a day (`cycle.minHoursBetween` 23.5) so the runners go to this loop.
+
+## 4x. 29 Nov: reinforcement learning (GRPO) with the tests as reward, pre-registered
+
+Imitation of verified solutions only reinforces what the model already does; failures teach it nothing. GRPO (profile
+`rsi-grpo`, `tools/finetune/grpo.py`, TRL, LoRA, one Kaggle T4) samples 8 answers per problem during training and
+rewards the ones whose tests all pass (reward = `node src/rsi/cli.js judge`, the same sandboxed judge), pushing the
+model toward its passing answers relative to its failing ones. Problems: up to 600 search-pool problems the untrained
+1.5B solves in 1-7 of 8 samples in rsi-big's recorded search (where the learning signal is), else the whole pool;
+exam problems are rejected by the judge command itself. Exam: the same 400 problems as rsi-big, so both methods are
+compared with the same yardstick. One round, pre-registered (`profiles.rsi-grpo.rsi.preregistered`, 06:50Z 29 Nov):
+the trained model beats the untrained 1.5B with a 95% CI above zero.
