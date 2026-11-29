@@ -145,8 +145,8 @@
     "passed": true
   },
   "mbpp_595_min_Swaps": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_30_get_positive": {
@@ -175,8 +175,8 @@
     "passed": true
   },
   "mbpp_63_max_difference": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_6_parse_nested_parens": {
@@ -195,8 +195,8 @@
     "passed": true
   },
   "mbpp_461_upper_ctr": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_222_check_type": {
@@ -205,8 +205,8 @@
     "passed": true
   },
   "mbpp_624_is_upper": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_59_is_octagonal": {
@@ -270,8 +270,8 @@
     "passed": true
   },
   "mbpp_722_filter_data": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_98_count_upper": {
@@ -310,8 +310,8 @@
     "passed": true
   },
   "mbpp_776_count_vowels": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_280_sequential_search": {
@@ -330,8 +330,8 @@
     "passed": true
   },
   "mbpp_84_sequence": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_148_bf": {
@@ -340,13 +340,13 @@
     "passed": true
   },
   "mbpp_457_Find_Min": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_129_minPath": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_405_check_tuplex": {
@@ -485,8 +485,8 @@
     "passed": false
   },
   "mbpp_444_trim_tuple": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_459_remove_uppercase": {
@@ -625,8 +625,8 @@
     "passed": true
   },
   "mbpp_584_find_adverbs": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_605_prime_num": {
@@ -675,8 +675,8 @@
     "passed": true
   },
   "HumanEval_120_maximum": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_629_Split": {
@@ -890,8 +890,8 @@
     "passed": true
   },
   "mbpp_735_toggle_middle_bits": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_143_words_in_sentence": {
@@ -910,8 +910,8 @@
     "passed": true
   },
   "mbpp_305_start_withp": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_4_mean_absolute_deviation": {
@@ -940,13 +940,13 @@
     "passed": true
   },
   "mbpp_738_geometric_sum": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_132_tup_string": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_478_remove_lowercase": {
@@ -1030,13 +1030,13 @@
     "passed": true
   },
   "HumanEval_139_special_factorial": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_310_string_to_tuple": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_734_sum_Of_Subarray_Prod": {
@@ -1050,13 +1050,13 @@
     "passed": true
   },
   "mbpp_290_max_length": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_239_get_total_number_of_sequences": {
-    "tries": 30,
-    "lastRun": 89,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_43_pairs_sum_to_zero": {
@@ -1090,8 +1090,8 @@
     "passed": true
   },
   "mbpp_607_find_literals": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_754_extract_index_list": {
@@ -1120,13 +1120,13 @@
     "passed": true
   },
   "mbpp_438_count_bidirectional": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_295_sum_div": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_142_sum_squares": {
@@ -1145,8 +1145,8 @@
     "passed": true
   },
   "HumanEval_51_remove_vowels": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_406_find_Parity": {
@@ -1160,13 +1160,13 @@
     "passed": true
   },
   "mbpp_265_list_split": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_780_find_combinations": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_632_move_zero": {
@@ -1215,8 +1215,8 @@
     "passed": true
   },
   "HumanEval_93_encode": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_558_digit_distance_nums": {
@@ -1300,8 +1300,8 @@
     "passed": true
   },
   "mbpp_753_min_k": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_426_filter_oddnumbers": {
@@ -1325,8 +1325,8 @@
     "passed": true
   },
   "mbpp_274_even_binomial_Coeff_Sum": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_84_solve": {
@@ -1415,8 +1415,8 @@
     "passed": true
   },
   "HumanEval_101_words_string": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_425_count_element_in_list": {
@@ -1425,8 +1425,8 @@
     "passed": false
   },
   "mbpp_279_is_num_decagonal": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_273_substract_elements": {
@@ -1465,13 +1465,13 @@
     "passed": true
   },
   "mbpp_608_bell_Number": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_574_surfacearea_cylinder": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_412_remove_odd": {
@@ -1510,8 +1510,8 @@
     "passed": true
   },
   "HumanEval_49_modp": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_471_find_remainder": {
@@ -1570,8 +1570,8 @@
     "passed": true
   },
   "HumanEval_149_sorted_list_sum": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_588_big_diff": {
@@ -1605,8 +1605,8 @@
     "passed": true
   },
   "mbpp_579_find_dissimilar": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_77_iscube": {
@@ -1655,8 +1655,8 @@
     "passed": true
   },
   "mbpp_244_next_Perfect_Square": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_142_count_samepair": {
@@ -1665,8 +1665,8 @@
     "passed": true
   },
   "mbpp_641_is_nonagonal": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_96_count_up_to": {
@@ -1690,13 +1690,13 @@
     "passed": true
   },
   "mbpp_260_newman_prime": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_443_largest_neg": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_778_pack_consecutive_duplicates": {
@@ -1720,8 +1720,8 @@
     "passed": false
   },
   "mbpp_446_count_Occurrence": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_61_correct_bracketing": {
@@ -1785,8 +1785,8 @@
     "passed": false
   },
   "mbpp_415_max_Product": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_474_replace_char": {
@@ -1815,8 +1815,8 @@
     "passed": false
   },
   "HumanEval_126_is_sorted": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_97_multiply": {
@@ -1870,8 +1870,8 @@
     "passed": true
   },
   "HumanEval_163_generate_integers": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_578_interleave_lists": {
@@ -1890,8 +1890,8 @@
     "passed": true
   },
   "mbpp_407_rearrange_bigger": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_610_remove_kth_element": {
@@ -1940,8 +1940,8 @@
     "passed": true
   },
   "mbpp_67_bell_number": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_28_concatenate": {
@@ -2035,8 +2035,8 @@
     "passed": true
   },
   "mbpp_773_occurance_substring": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_643_text_match_wordz_middle": {
@@ -2050,8 +2050,8 @@
     "passed": true
   },
   "HumanEval_92_any_int": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_95_check_dict_case": {
@@ -2095,8 +2095,8 @@
     "passed": true
   },
   "mbpp_237_check_occurences": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_12_longest": {
@@ -2125,8 +2125,8 @@
     "passed": true
   },
   "mbpp_617_min_Jumps": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_292_find": {
@@ -2195,8 +2195,8 @@
     "passed": true
   },
   "mbpp_631_replace_spaces": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_744_check_none": {
@@ -2210,8 +2210,8 @@
     "passed": true
   },
   "mbpp_640_remove_parenthesis": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_400_extract_freq": {
@@ -2265,8 +2265,8 @@
     "passed": true
   },
   "mbpp_603_get_ludic": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_251_insert_element": {
@@ -2300,8 +2300,8 @@
     "passed": true
   },
   "mbpp_103_eulerian_num": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_309_maximum": {
@@ -2390,8 +2390,8 @@
     "passed": true
   },
   "mbpp_468_max_product": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_80_tetrahedral_number": {
@@ -2420,8 +2420,8 @@
     "passed": true
   },
   "HumanEval_145_order_by_points": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_563_extract_values": {
@@ -2440,13 +2440,13 @@
     "passed": true
   },
   "mbpp_228_all_Bits_Set_In_The_Given_Range": {
-    "tries": 30,
-    "lastRun": 91,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_252_convert": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "mbpp_731_lateralsurface_cone": {
@@ -2470,8 +2470,8 @@
     "passed": true
   },
   "mbpp_278_count_first_elements": {
-    "tries": 30,
-    "lastRun": 90,
+    "tries": 31,
+    "lastRun": 92,
     "passed": false
   },
   "HumanEval_121_solution": {
