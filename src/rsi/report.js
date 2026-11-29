@@ -14,8 +14,8 @@ const cmp = (d) => (d && d.n ? `${pts(d.estimate)} pts [${pts(d.low)}, ${pts(d.h
 
 export function verdictLine(spec, v, stop) {
   if (v.status === 'complete') {
-    return `**Verdict (round ${v.primaryRound} vs base): ${v.confirmed ? 'recursive self-improvement confirmed' : 'not confirmed'}**: ` +
-      `${cmp(v.vsBase)}; beats the base: ${v.beatsBase ? 'yes' : 'no'}; adds to round 1 (${v.firstRoundVsBase ? pts(v.firstRoundVsBase.estimate) : 'n/a'} pts): ${v.compounding ? 'yes' : 'no'}.`;
+    return `**Verdict (round ${v.primaryRound} vs base): ${v.confirmed ? (spec.requireCompounding === false ? 'self-improvement confirmed (one round; repeating it is what would make it recursive)' : 'recursive self-improvement confirmed') : 'not confirmed'}**: ` +
+      `${cmp(v.vsBase)}; beats the base: ${v.beatsBase ? 'yes' : 'no'}${spec.requireCompounding === false ? '.' : `; adds to round 1 (${v.firstRoundVsBase ? pts(v.firstRoundVsBase.estimate) : 'n/a'} pts): ${v.compounding ? 'yes' : 'no'}.`}`;
   }
   if (stop) return `**Verdict: not confirmed**: the loop stopped (${stop}) after round ${v.roundsDone}, before round ${v.primaryRound}.`;
   return `Status: collecting, ${v.roundsDone} of ${v.primaryRound} rounds done (no verdict until round ${v.primaryRound}).`;
