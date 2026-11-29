@@ -135,3 +135,5 @@ timestamp,runId,split,passRate,n,promptVersion,lessonsCount,skillsCount,requests
 2026-11-29T00:17:32.280Z,gh46205588105-20261129T001732,holdout-champion,0.5900,50,v001,0,0,753,no-change,sample-filter-tests,multipl-e,2,0.0424,0.4600,0.7100,115766,75341
 2026-11-29T00:56:30.339Z,gh46208722794-20261129T005630,train,0.0000,44,v001,0,0,753,no-change,sample-filter-tests,multipl-e,1,,,,115611,76291
 2026-11-29T00:56:30.339Z,gh46208722794-20261129T005630,holdout-champion,0.5700,50,v001,0,0,753,no-change,sample-filter-tests,multipl-e,2,0.0141,0.4400,0.7000,115611,76291
+2026-11-29T02:29:02.408Z,gh46215896323-20261129T022902,train,0.0222,45,v001,0,0,753,no-change,sample-filter-tests,multipl-e,1,,,,115417,76303
+2026-11-29T02:29:02.408Z,gh46215896323-20261129T022902,holdout-champion,0.5700,50,v001,0,0,753,no-change,sample-filter-tests,multipl-e,2,0.0141,0.4300,0.7002,115417,76303
