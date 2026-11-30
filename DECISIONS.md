@@ -684,3 +684,13 @@ fresh chain (`rsi-grpo-chain`) runs: every job now saves its adapter and the nex
 continues GRPO from it; the untrained model's exam is reused from `rsi-grpo` (`rsi.baseExamFrom`: same problems,
 seeds and pipeline). Its round 1 re-runs the one-round experiment (a replication); pre-registered (04:10Z 30 Nov):
 round 2 beats round 1 with a paired 95% CI above zero, and round 1 gained over the untrained model.
+
+## 4z. 30 Nov: recursion test not confirmed; a follow-up registered before round 3
+
+`rsi-grpo-chain` round 1 replicated the one-round gain (+1.3 pts [+0.1, +2.5], p 0.03; with rsi-grpo's +1.8, two
+independent runs). Round 2, GRPO continued from round 1's adapter: +0.8 pts over round 1 [-0.5, +2.1], p 0.23, so
+the pre-registered recursion test is **not confirmed**; round 2 vs the untrained model is +2.1 pts [+0.4, +3.8], and
+the training reward rose again (0.31 -> 0.59). The direction is up but one round's step is too small for this exam to
+resolve. Registered now, before round 3 runs (method unchanged): round 3 beats round 1 with a paired 95% CI above zero
+(`preregisteredFollowUp`; `compareAlsoTo` adds the round-3-vs-round-1 comparison). It is a later, separate test and
+is reported as such; the primary verdict stays "not confirmed".

@@ -203,6 +203,10 @@ export function foldRound(cfg, state, { round, runId, ts, searchModel, searchRow
     vsBase: compareModels(of(0), cur, statsOpts(cfg, `rsi-base-${round}`)),
     vsPrevious: compareModels(of(round - 1), cur, statsOpts(cfg, `rsi-prev-${round}`)),
   };
+  // extra paired comparisons declared in config (e.g. a pre-registered follow-up: round 3 vs round 1)
+  for (const ref of cfg.rsi.compareAlsoTo ?? []) {
+    if (ref < round) (summary.vsRound ??= {})[ref] = compareModels(of(ref), cur, statsOpts(cfg, `rsi-r${ref}-${round}`));
+  }
   const base = of(0);
   return {
     rounds: [...state.rounds.filter((r) => r.round !== round), summary].sort((a, b) => a.round - b.round),
@@ -259,7 +263,8 @@ async function main() {
     writeJsonl(files.exam, next.exam);
     const plan = planRound(cfg.rsi, next.rounds, cfg.llm.model);
     const verdict = rsiVerdict(cfg.rsi.preregistered, next.rounds);
-    fs.writeFileSync(files.report, rsiReport(cfg, next, verdict, plan.stop));
+    const followUp = cfg.rsi.preregisteredFollowUp ? rsiVerdict(cfg.rsi.preregisteredFollowUp, next.rounds) : null;
+    fs.writeFileSync(files.report, rsiReport(cfg, next, verdict, plan.stop, followUp));
     const r = next.rounds.at(-1);
     log(`rsi round ${round}: exam pass@1 ${r.exam.passAt1}, vs base ${JSON.stringify(r.vsBase)}, vs previous ${JSON.stringify(r.vsPrevious)}`);
     const flag = `continue=${plan.stop ? 'false' : 'true'}`;

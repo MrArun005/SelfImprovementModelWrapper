@@ -131,6 +131,12 @@ export function rsiVerdict(spec, rounds) {
     return { status: 'collecting', roundsDone: last, primaryRound: spec.primaryRound };
   }
   const first = rounds.find((r) => r.round === 1);
+  if (typeof spec.againstRound === 'number') {
+    // a fixed earlier round: the primary round beats it (paired, CI above zero)
+    const d = target.vsRound?.[spec.againstRound];
+    const beats = Boolean(d && d.low > 0);
+    return { status: 'complete', primaryRound: spec.primaryRound, againstRound: spec.againstRound, vsRound: d ?? null, vsBase: target.vsBase, confirmed: beats };
+  }
   if (spec.against === 'previous') {
     // recursion: the primary round beats the round before it (paired, CI above zero), and that round itself had gained
     const prev = rounds.find((r) => r.round === spec.primaryRound - 1);

@@ -1811,7 +1811,16 @@
           "hypothesis": "GRPO improves the model again when repeated on its own result: the round-2 model (GRPO continued from the round-1 adapter) beats the round-1 model on the same 400-problem exam with a paired 95% bootstrap CI above zero, AND round 1 itself gained over the untrained model (point estimate above zero). Untrained-model exam taken from rsi-grpo (same problems, seeds and pipeline). Single pre-declared test; reported whatever the outcome; a loop that stops before round 2 counts as not confirmed."
         },
         "stopAfterNonImproving": 2,
-        "baseExamFrom": "rsi-grpo"
+        "baseExamFrom": "rsi-grpo",
+        "compareAlsoTo": [
+          1
+        ],
+        "preregisteredFollowUp": {
+          "registered": "2026-11-30T14:06:00Z",
+          "primaryRound": 3,
+          "againstRound": 1,
+          "hypothesis": "Registered after round 2's verdict (not confirmed: +0.8 pts [-0.5, +2.1] over round 1) and before round 3 ran: two further GRPO rounds compound, i.e. the round-3 model beats the round-1 model on the 400-problem exam with a paired 95% bootstrap CI above zero. Same method as rounds 1-2 (continue from the previous adapter, same problem rule). A separate, later test than the primary one, reported whatever the outcome."
+        }
       }
     }
   }
