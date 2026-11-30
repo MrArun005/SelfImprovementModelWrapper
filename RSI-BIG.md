@@ -13,6 +13,7 @@ Each round: the previous round's model searches (8 samples per training problem,
 | 1 | 27.5% (400) | +0.9 pts [-0.9, +2.7], p 0.381 | +0.9 pts [-0.8, +2.7], p 0.363 | 923 / 2334 (mean pass 23.1%) | 900 (454 problems) | 0.133 -> 0.1132 (time-limit) | 46234894064 |
 | 2 | 27.1% (400) | +0.4 pts [-1.7, +2.5], p 0.727 | -0.4 pts [-2.3, +1.3], p 0.639 | 938 / 2323 (mean pass 26.4%) | 900 (460 problems) | 0.1809 -> 0.0697 (time-limit) | 46275466949 |
 | 3 | 27.5% (400) | +0.8 pts [-1.3, +2.8], p 0.473 | +0.4 pts [-1.4, +2.4], p 0.700 | 964 / 2342 (mean pass 27.0%) | 900 (517 problems) | 0.2107 -> 0.1267 (time-limit) | 46319473029 |
+| 4 | 26.5% (400) | -0.2 pts [-2.7, +2.1], p 0.799 | -1.0 pts [-3.0, +1.1], p 0.356 | 880 / 2155 (mean pass 25.8%) | 900 (598 problems) | 0.1733 -> 0.0912 (time-limit) | 46362203226 |
 
 Reading it: a round counts as self-improvement only through the exam columns. The search column is measured on problems the model has trained on, so it rises even without real learning.
 
