@@ -102,6 +102,7 @@ else
   python3 tools/finetune/train.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
 fi
 cp "$T/ft/$C_ft_manifest_file" "$T/ft/$C_ft_metrics_file" "$OUT/train/"
+if [ -f "$T/ft/grpo-problem-stats.jsonl" ]; then cp "$T/ft/grpo-problem-stats.jsonl" "$OUT/train/"; fi
 # keep the adapter in the job output: the next round continues from it
 if [ "$P_trainer" = "grpo" ]; then cp -R "$T/ft/$C_ft_adapter_dir" "$OUT/adapter"; fi
 stamp "merge (CPU)"

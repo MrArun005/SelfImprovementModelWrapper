@@ -63,7 +63,8 @@ export function usableProblems(rows, { difficulties, maxStatementChars, maxCaseC
  * Test script for a function problem: every case must return the recorded result (APPS stores most results wrapped
  * in a one-element list, so the unwrapped value counts too); numbers compare within a relative tolerance.
  */
-export function fnTestSource(task, tolerance) {
+export function fnTestSource(task, tolerance, { countAll = false } = {}) {
+  if (countAll) return fnCountingSource(task, tolerance);
   return `const assert = require('node:assert');
 const __tol = ${JSON.stringify(tolerance)};
 const __eq = (a, b) => {
@@ -80,6 +81,24 @@ for (const [args, exp] of ${JSON.stringify(task.cases.map((c) => [c.args, c.outp
   assert.ok(__eq(got, exp) || (Array.isArray(exp) && exp.length === 1 && __eq(got, exp[0])),
     \`${task.entryPoint}(\${JSON.stringify(args).slice(1, -1)}) returned \${JSON.stringify(got)}, expected \${JSON.stringify(Array.isArray(exp) && exp.length === 1 ? exp[0] : exp)}\`);
 }
+`;
+}
+
+/** Partial-credit variant: every case runs, the count is printed (PARTIAL k/n), and any failure still fails the run. */
+function fnCountingSource(task, tolerance) {
+  const base = fnTestSource(task, tolerance);
+  const head = base.slice(0, base.indexOf('for (const [args, exp]'));
+  return `${head}let __ok = 0; let __first = null;
+const __cases = ${JSON.stringify(task.cases.map((c) => [c.args, c.output]))};
+for (const [args, exp] of __cases) {
+  try {
+    const got = ${task.entryPoint}(...structuredClone(args));
+    if (__eq(got, exp) || (Array.isArray(exp) && exp.length === 1 && __eq(got, exp[0]))) __ok++;
+    else __first ??= \`${task.entryPoint}(\${JSON.stringify(args).slice(1, -1)}) returned \${JSON.stringify(got)}\`;
+  } catch (e) { __first ??= String(e && e.message || e); }
+}
+console.log('PARTIAL ' + __ok + '/' + __cases.length);
+assert.ok(__ok === __cases.length, __first ?? 'a case failed');
 `;
 }
 
@@ -141,6 +160,13 @@ export async function createAppsTrack(cfg, deps = {}) {
       const defines = (c) => task?.entryPoint && new RegExp(`function\\s+${task.entryPoint}\\s*\\(|(?:const|let|var)\\s+${task.entryPoint}\\s*=`).test(c);
       return `${(blocks.find(defines) ?? blocks[0] ?? String(reply)).trim()}\n`;
     },
-    judge: (code, task) => (task.kind === 'fn' ? runTests(code, fnTestSource(task, tc.floatTolerance), cfg.judge) : runStdio(code, task.cases, cfg.judge)),
+    // opts.countAll: also report how many cases passed (passedCases / totalCases), for partial-credit rewards
+    judge: async (code, task, opts = {}) => {
+      if (task.kind !== 'fn') return runStdio(code, task.cases, cfg.judge, opts);
+      const res = await runTests(code, fnTestSource(task, tc.floatTolerance, opts), cfg.judge);
+      if (!opts.countAll) return res;
+      const m = String(res.output).match(/PARTIAL (\d+)\/(\d+)/);
+      return { ...res, passedCases: res.type === 'pass' ? task.cases.length : Number(m?.[1] ?? 0), totalCases: task.cases.length };
+    },
   };
 }

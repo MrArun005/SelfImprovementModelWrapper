@@ -32,6 +32,7 @@ def main():
     rows = [json.loads(line) for line in open(s["promptsFile"], encoding="utf-8") if line.strip()]
     data = Dataset.from_list([{"prompt": r["messages"], "problemId": r["problemId"]} for r in rows])
     stats = {"judged": 0, "passed": 0, "batches": 0}
+    per_problem = {}
 
     def reward(prompts, completions, problemId, **_):
         texts = [c[-1]["content"] if isinstance(c, list) else str(c) for c in completions]
@@ -39,7 +40,9 @@ def main():
             for pid, text in zip(problemId, texts):
                 f.write(json.dumps({"problemId": pid, "reply": text}) + "\n")
             name = f.name
-        out = subprocess.run(["node", "src/rsi/cli.js", "judge", f"--in={name}"], cwd=s["repoDir"], capture_output=True,
+        partial = s.get("rewardMode") == "partial"
+        cmd = ["node", "src/rsi/cli.js", "judge", f"--in={name}"] + (["--partial"] if partial else [])
+        out = subprocess.run(cmd, cwd=s["repoDir"], capture_output=True,
                              text=True, check=True, env={**os.environ, "SIC_QUIET": "1"})
         os.unlink(name)
         res = [json.loads(line) for line in out.stdout.splitlines() if line.startswith("{")]
@@ -48,6 +51,13 @@ def main():
         stats["judged"] += len(res)
         stats["passed"] += sum(r["pass"] for r in res)
         stats["batches"] += 1
+        for pid, r in zip(problemId, res):  # per-problem pass counts: the next round picks problems from these
+            e = per_problem.setdefault(pid, [0, 0])
+            e[0] += 1
+            e[1] += int(r["pass"])
+        if partial:
+            # partial credit: a full pass is worth 1; otherwise the share of tests passed, scaled down
+            return [1.0 if r["pass"] else s["partialScale"] * r.get("fraction", 0.0) for r in res]
         return [1.0 if r["pass"] else 0.0 for r in res]
 
     class TimeLimit(TrainerCallback):
@@ -88,6 +98,10 @@ def main():
     }
     with open(s["metricsFile"], "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
+    if s.get("problemStatsFile"):
+        with open(s["problemStatsFile"], "w", encoding="utf-8") as f:
+            for pid, (n, k) in sorted(per_problem.items()):
+                f.write(json.dumps({"kind": "stat", "problemId": pid, "samples": n, "passed": k, "passFraction": k / n}) + "\n")
     print(json.dumps(metrics), flush=True)
 
 

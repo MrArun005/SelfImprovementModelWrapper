@@ -1830,6 +1830,104 @@
           "hypothesis": "Registered after round 3 (29.8%, +2.5 pts over round 1) and before rounds 4-5 ran: the gains keep compounding, i.e. the round-5 model (two more GRPO rounds, same method, continuing from round 3's adapter) beats the round-3 model on the 400-problem exam with a paired 95% bootstrap CI above zero. Reported whatever the outcome; a chain that stops before round 5 counts as not confirmed."
         }
       }
+    },
+    "rsi-grpo-v2": {
+      "about": "GRPO v2: partial-credit reward (share of tests passed) and an adaptive curriculum (each round trains on problems the current model solves sometimes, from its own previous round), continuing each round from the previous adapter.",
+      "llm": {
+        "maxTokens": 768
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-rsigrpo2-r",
+        "smokeOverrides": {
+          "rsi": {
+            "eval": {
+              "maxMinutes": 3
+            },
+            "grpo": {
+              "maxProblems": 8,
+              "train": {
+                "maxTrainSeconds": 240
+              }
+            }
+          }
+        }
+      },
+      "rsi": {
+        "trainer": "grpo",
+        "track": "apps",
+        "stateDir": "rsi-grpo-v2",
+        "reportFile": "RSI-GRPO-V2.md",
+        "modelName": "sic-rsigrpo2",
+        "artifactPrefix": "sic-rsigrpo2",
+        "evalExtraFromTrain": 0,
+        "maxRounds": 3,
+        "eval": {
+          "shards": 16
+        },
+        "grpo": {
+          "problemsFrom": "rsi-big",
+          "minPassFraction": 0.125,
+          "maxPassFraction": 0.875,
+          "maxProblems": 600,
+          "seed": 91,
+          "judgeConcurrency": 4,
+          "promptsFile": "grpo-prompts.jsonl",
+          "outputDir": "grpo-out",
+          "train": {
+            "learningRate": 0.00002,
+            "beta": 0,
+            "batchSize": 8,
+            "gradAccumSteps": 4,
+            "numGenerations": 8,
+            "maxPromptTokens": 1024,
+            "maxCompletionTokens": 512,
+            "temperature": 0.9,
+            "epochs": 1,
+            "dtype": "float16",
+            "gradientCheckpointing": true,
+            "logEverySteps": 5,
+            "maxTrainSeconds": 16200,
+            "loraRank": 16,
+            "loraAlpha": 32,
+            "loraDropout": 0.05,
+            "targetModules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ]
+          },
+          "rewardMode": "partial",
+          "partialScale": 0.5,
+          "adaptive": true,
+          "problemStatsFile": "grpo-problem-stats.jsonl"
+        },
+        "preregistered": {
+          "registered": "2026-11-30T18:58:00Z",
+          "primaryRound": 3,
+          "hypothesis": "GRPO with a partial-credit reward (a full pass = 1, otherwise 0.5 x share of tests passed) and an adaptive curriculum (each round's problems are those the current model solved 1-7 of 8 times in its previous round) improves the 1.5B model: the round-3 model beats the untrained model on the same 400-problem exam with a paired 95% bootstrap CI above zero AND beats round 1's gain. Compared descriptively with rsi-grpo-chain (all-or-nothing reward, fixed problems; round 3 = 29.8%). Reported whatever the outcome."
+        },
+        "stopAfterNonImproving": 2,
+        "baseExamFrom": "rsi-grpo",
+        "compareAlsoTo": [
+          1
+        ]
+      }
     }
   }
 }

@@ -709,3 +709,13 @@ search problems (those the untrained model solves sometimes). Trajectory: 26.0% 
 
 Same method, continuing from round 3's adapter. Registered 18:40Z before rounds 4-5 ran: round 5 beats round 3 with a
 paired 95% CI above zero (`preregisteredFollowUp2`; `compareAlsoTo` [1, 3]). The earlier verdicts stay as recorded.
+
+## 4ac. 30 Nov: GRPO v2 in parallel (partial-credit reward + adaptive curriculum), pre-registered
+
+All-or-nothing rewards give no signal on problems the model never fully solves (223 of 400 exam problems stay at
+zero), and every chain round reused the same problems. v2 (`rsi-grpo-v2`) changes exactly two things: reward = 1 for
+a full pass, else 0.5 x share of tests passed (judge `--partial` counts every case); and each round's problems are
+those the current model solved 1-7 of 8 times in its own previous round (per-problem pass counts from GRPO training,
+recorded as the round's search rows). Same exam, same base exam reuse, chained adapters. Runs next to
+`rsi-grpo-chain` rounds 4-5 (nothing running was stopped). Pre-registered 18:58Z: round 3 beats the untrained model
+with a 95% CI above zero and beats round 1's gain.

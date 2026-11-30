@@ -148,7 +148,11 @@ async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messages
   const ft = cfg.finetune;
   const g = cfg.rsi.grpo;
   const statsFile = path.join(rootPath(cfg, g.problemsFrom), cfg.rsi.files.searchStats);
-  const { ids, fromRecord } = grpoProblems(split.pool, split.exam, readJsonl(statsFile), { ...g, seed: g.seed + round });
+  let records = readJsonl(statsFile).map((r) => ({ ...r, round: 0 }));
+  // adaptive curriculum: this loop's own per-problem pass rates from its earlier rounds override the starting record,
+  // so each round trains where the CURRENT model is sometimes right
+  if (g.adaptive) records = [...records, ...readJsonl(rsiFiles(cfg).search)];
+  const { ids, fromRecord } = grpoProblems(split.pool, split.exam, records, { ...g, seed: g.seed + round });
   fs.mkdirSync(outDir, { recursive: true });
   const promptsFile = path.join(outDir, g.promptsFile);
   fs.writeFileSync(promptsFile, ids.map((id) => JSON.stringify({ problemId: id, messages: messagesFor(track.tasks.get(id)) })).join('\n') + (ids.length ? '\n' : ''));
@@ -158,6 +162,7 @@ async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messages
     ...g.train, seed: ft.seed + round, baseDir: path.resolve(baseDir), promptsFile: path.resolve(promptsFile), repoDir: rootPath(cfg),
     adapterDir: path.resolve(outDir, ft.adapterDir), metricsFile: path.resolve(outDir, ft.metricsFile), outputDir: path.resolve(outDir, g.outputDir),
     mergedDir: path.resolve(outDir, ft.mergedDir), mergedDtype: ft.mergedDtype, dtype: g.train.dtype,
+    rewardMode: g.rewardMode ?? 'pass', partialScale: g.partialScale ?? 0, problemStatsFile: path.resolve(outDir, g.problemStatsFile ?? 'grpo-problem-stats.jsonl'),
     ...(initAdapterDir ? { initAdapterDir: path.resolve(initAdapterDir) } : {}),
   });
   writeJson(path.join(outDir, ft.manifestFile), manifest);
@@ -166,7 +171,7 @@ async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messages
 }
 
 /** Judge model replies (one JSON line each: {problemId, reply}) with the track's own judge; prints one JSON line each. */
-export async function judgeReplies(cfg, lines, deps = {}, { examOnly = false } = {}) {
+export async function judgeReplies(cfg, lines, deps = {}, { examOnly = false, partial = false } = {}) {
   const { track, split } = await setup(cfg, cfg.llm.model, deps);
   const exam = new Set(split.exam);
   const out = new Array(lines.length);
@@ -179,8 +184,9 @@ export async function judgeReplies(cfg, lines, deps = {}, { examOnly = false } =
       // training rewards may never judge exam problems; an outside benchmark may judge ONLY exam problems
       const allowed = task && (examOnly ? exam.has(problemId) : !exam.has(problemId));
       if (!allowed) { out[i] = { problemId, pass: false, reason: !task ? 'unknown problem' : examOnly ? 'not an exam problem' : 'exam problem' }; continue; }
-      const res = await track.judge(track.extractCode(reply, task), task);
-      out[i] = { problemId, pass: res.type === 'pass', result: res.type };
+      const res = await track.judge(track.extractCode(reply, task), task, partial ? { countAll: true } : {});
+      out[i] = { problemId, pass: res.type === 'pass', result: res.type,
+        ...(partial ? { fraction: res.type === 'pass' ? 1 : (res.totalCases ? res.passedCases / res.totalCases : 0) } : {}) };
     }
   };
   await Promise.all(Array.from({ length: cfg.rsi.grpo?.judgeConcurrency ?? cfg.rsi.judgeConcurrency }, worker));
@@ -249,7 +255,7 @@ async function main() {
     return null;
   }
   if (cmd === 'judge') {
-    const res = await judgeReplies(cfg, readJsonl(arg('in')), {}, { examOnly: process.argv.includes('--exam') });
+    const res = await judgeReplies(cfg, readJsonl(arg('in')), {}, { examOnly: process.argv.includes('--exam'), partial: process.argv.includes('--partial') });
     for (const r of res) console.log(JSON.stringify(r));
     return null;
   }
@@ -259,6 +265,10 @@ async function main() {
     const trainDir = arg('train-dir');
     const readIf = (f) => (trainDir && fs.existsSync(path.join(trainDir, f)) ? JSON.parse(fs.readFileSync(path.join(trainDir, f), 'utf8')) : null);
     const searchRows = jsonlIn(arg('search-dir'));
+    // GRPO rounds: per-problem pass rates seen during training count as this round's search record
+    if (trainDir && fs.existsSync(path.join(trainDir, cfg.rsi.grpo?.problemStatsFile ?? 'grpo-problem-stats.jsonl'))) {
+      searchRows.push(...readJsonl(path.join(trainDir, cfg.rsi.grpo?.problemStatsFile ?? 'grpo-problem-stats.jsonl')));
+    }
     const state = { rounds, solutions: readJsonl(files.solutions), search: readJsonl(files.search), exam: readJsonl(files.exam) };
     // the untrained model's exam taken once by another loop (same problems, seeds and pipeline)
     if (cfg.rsi.baseExamFrom && !state.exam.some((r) => r.modelRound === 0)) {

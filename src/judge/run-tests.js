@@ -145,23 +145,33 @@ export const tokens = (s) => String(s).trim().split(/\s+/).filter(Boolean);
  * pass = every case exits 0 within the time limit and prints the expected tokens; otherwise the first failure decides.
  * @param cases [{input, output}]
  */
-export async function runStdio(code, cases, judgeCfg) {
+export async function runStdio(code, cases, judgeCfg, { countAll = false } = {}) {
   const dir = fs.mkdtempSync(path.join(judgeCfg.tmpRoot || os.tmpdir(), 'sic-judge-'));
   const entry = path.join(dir, 'solution.js');
   fs.writeFileSync(entry, code);
   const started = Date.now();
+  // countAll: keep going after a failure and report how many cases passed (partial-credit rewards); the verdict is
+  // still decided by the first failing case
+  let first = null;
+  let passedCases = 0;
   try {
     for (const [i, c] of cases.entries()) {
       const r = await runNode({ dir, entry, judgeCfg, stdin: c.input });
-      if (r.type === RESULT.TIMEOUT) return { type: RESULT.TIMEOUT, output: `case ${i + 1}: ${r.output}`, durationMs: Date.now() - started };
-      if (r.type !== RESULT.PASS) return { type: RESULT.ERROR, output: `case ${i + 1}: ${r.output}`, durationMs: Date.now() - started };
-      const got = tokens(r.output);
-      const want = tokens(c.output);
-      if (got.length !== want.length || got.some((t, k) => t !== want[k])) {
-        return { type: RESULT.FAIL, output: `case ${i + 1}: wrong output`, durationMs: Date.now() - started };
+      let fail = null;
+      if (r.type === RESULT.TIMEOUT) fail = { type: RESULT.TIMEOUT, output: `case ${i + 1}: ${r.output}` };
+      else if (r.type !== RESULT.PASS) fail = { type: RESULT.ERROR, output: `case ${i + 1}: ${r.output}` };
+      else {
+        const got = tokens(r.output);
+        const want = tokens(c.output);
+        if (got.length !== want.length || got.some((t, k) => t !== want[k])) fail = { type: RESULT.FAIL, output: `case ${i + 1}: wrong output` };
       }
+      if (!fail) { passedCases++; continue; }
+      first ??= fail;
+      if (!countAll) break;
     }
-    return { type: RESULT.PASS, output: '', durationMs: Date.now() - started };
+    const counts = countAll ? { passedCases, totalCases: cases.length } : {};
+    if (first) return { ...first, ...counts, durationMs: Date.now() - started };
+    return { type: RESULT.PASS, output: '', ...counts, durationMs: Date.now() - started };
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
