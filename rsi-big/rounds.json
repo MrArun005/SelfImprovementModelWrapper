@@ -124,5 +124,68 @@
       "pValue": 0.638680659670165,
       "significant": false
     }
+  },
+  {
+    "round": 3,
+    "runId": "46319473029",
+    "ts": "2026-11-30T05:49:32.237Z",
+    "searchModel": "sic-rsibig-r2",
+    "search": {
+      "problems": 2342,
+      "solved": 964,
+      "meanPassFraction": 0.26953458582408196,
+      "solutionsKept": 1714
+    },
+    "data": {
+      "round": 3,
+      "examples": 900,
+      "problems": 1110,
+      "hardProblems": 517,
+      "freshSolutions": 1714,
+      "earlierSolutions": 3303,
+      "examLeaks": 0,
+      "datasetHash": 226747019,
+      "baseModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "baseRevision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "train": {
+      "examples": 900,
+      "usable": 898,
+      "skippedTooLong": 2,
+      "examplesSeen": 299,
+      "epochsPlanned": 1,
+      "steps": 37,
+      "stepsPlanned": 113,
+      "stopped": "time-limit",
+      "lossFirst": 0.2107,
+      "lossLast": 0.1267,
+      "lossMeanLastTenth": 0.1275,
+      "secondsTotal": 12649.7,
+      "secondsPerExample": 42.3
+    },
+    "exam": {
+      "problems": 400,
+      "passAt1": 0.27524999999999994
+    },
+    "vsBase": {
+      "n": 400,
+      "a": 0.2669999999999999,
+      "b": 0.27525,
+      "estimate": 0.008250000000000002,
+      "low": -0.01349999999999999,
+      "high": 0.028006249999999976,
+      "pValue": 0.47276361819090457,
+      "significant": false
+    },
+    "vsPrevious": {
+      "n": 400,
+      "a": 0.27125,
+      "b": 0.27525,
+      "estimate": 0.004000000000000002,
+      "low": -0.01425,
+      "high": 0.024000000000000004,
+      "pValue": 0.6996501749125438,
+      "significant": false
+    }
   }
 ]
