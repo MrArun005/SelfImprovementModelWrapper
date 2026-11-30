@@ -18,7 +18,8 @@ import time
 
 import torch
 from datasets import Dataset
-from peft import LoraConfig
+from peft import LoraConfig, PeftModel
+from transformers import AutoModelForCausalLM
 from transformers import TrainerCallback
 from trl import GRPOConfig, GRPOTrainer
 
@@ -64,16 +65,21 @@ def main():
         logging_steps=s["logEverySteps"], save_strategy="no", report_to=[],
         model_init_kwargs={"dtype": getattr(torch, s["dtype"])},
     )
-    trainer = GRPOTrainer(
-        model=s["baseDir"], reward_funcs=reward, args=args, train_dataset=data, callbacks=[TimeLimit()],
-        peft_config=LoraConfig(r=s["loraRank"], lora_alpha=s["loraAlpha"], lora_dropout=s["loraDropout"],
-                               target_modules=s["targetModules"], task_type="CAUSAL_LM"),
-    )
+    lora = LoraConfig(r=s["loraRank"], lora_alpha=s["loraAlpha"], lora_dropout=s["loraDropout"],
+                      target_modules=s["targetModules"], task_type="CAUSAL_LM")
+    if s.get("initAdapterDir"):
+        # a later round continues from the previous round's adapter: the model keeps improving on what it learned
+        base = AutoModelForCausalLM.from_pretrained(s["baseDir"], dtype=getattr(torch, s["dtype"]))
+        model = PeftModel.from_pretrained(base, s["initAdapterDir"], is_trainable=True)
+        trainer = GRPOTrainer(model=model, reward_funcs=reward, args=args, train_dataset=data, callbacks=[TimeLimit()])
+    else:
+        trainer = GRPOTrainer(model=s["baseDir"], reward_funcs=reward, args=args, train_dataset=data, callbacks=[TimeLimit()],
+                              peft_config=lora)
     result = trainer.train()
     trainer.model.save_pretrained(s["adapterDir"])
     history = [h for h in trainer.state.log_history if "reward" in h]
     metrics = {
-        "trainer": "grpo", "problems": len(rows), "steps": trainer.state.global_step, "answersJudged": stats["judged"],
+        "trainer": "grpo", "problems": len(rows), "continuedFrom": bool(s.get("initAdapterDir")), "steps": trainer.state.global_step, "answersJudged": stats["judged"],
         "answersPassed": stats["passed"], "passRateDuringTraining": round(stats["passed"] / max(1, stats["judged"]), 4),
         "rewardFirst": history[0]["reward"] if history else None, "rewardLast": history[-1]["reward"] if history else None,
         "lossFirst": history[0].get("loss") if history else None, "lossLast": history[-1].get("loss") if history else None,

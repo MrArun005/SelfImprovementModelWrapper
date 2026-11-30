@@ -106,7 +106,7 @@ export async function prepareRound(cfg, { round, searchDir, outDir, baseDir, dep
   const rsi = cfg.rsi;
   const ft = cfg.finetune;
   const { track, split, messagesFor } = await setup(cfg, cfg.llm.model, deps);
-  if (rsi.trainer === 'grpo') return prepareGrpo(cfg, { round, outDir, baseDir, track, split, messagesFor });
+  if (rsi.trainer === 'grpo') return prepareGrpo(cfg, { round, outDir, baseDir, track, split, messagesFor, initAdapterDir: deps.initAdapterDir });
   const files = rsiFiles(cfg);
   const earlier = rsi.data.cumulative ? readJsonl(files.solutions).filter((r) => r.round < round) : [];
   const fresh = jsonlIn(searchDir).filter((r) => r.kind === 'solution').map((r) => ({ ...r, round }));
@@ -144,7 +144,7 @@ export function grpoProblems(pool, exam, stats, { minPassFraction, maxPassFracti
   return { ids: seededShuffle(chosen, seed).slice(0, maxProblems), fromRecord: informative.length > 0 };
 }
 
-async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messagesFor }) {
+async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messagesFor, initAdapterDir }) {
   const ft = cfg.finetune;
   const g = cfg.rsi.grpo;
   const statsFile = path.join(rootPath(cfg, g.problemsFrom), cfg.rsi.files.searchStats);
@@ -152,12 +152,13 @@ async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messages
   fs.mkdirSync(outDir, { recursive: true });
   const promptsFile = path.join(outDir, g.promptsFile);
   fs.writeFileSync(promptsFile, ids.map((id) => JSON.stringify({ problemId: id, messages: messagesFor(track.tasks.get(id)) })).join('\n') + (ids.length ? '\n' : ''));
-  const manifest = { round, trainer: 'grpo', examples: ids.length, problems: ids.length, hardProblems: fromRecord ? ids.length : 0, problemsFromRecord: fromRecord,
+  const manifest = { round, trainer: 'grpo', continuedFromPreviousRound: Boolean(initAdapterDir), examples: ids.length, problems: ids.length, hardProblems: fromRecord ? ids.length : 0, problemsFromRecord: fromRecord,
     examLeaks: 0, baseModel: ft.baseModel, baseRevision: ft.baseRevision };
   writeJson(path.join(outDir, ft.settingsFile), {
     ...g.train, seed: ft.seed + round, baseDir: path.resolve(baseDir), promptsFile: path.resolve(promptsFile), repoDir: rootPath(cfg),
     adapterDir: path.resolve(outDir, ft.adapterDir), metricsFile: path.resolve(outDir, ft.metricsFile), outputDir: path.resolve(outDir, g.outputDir),
     mergedDir: path.resolve(outDir, ft.mergedDir), mergedDtype: ft.mergedDtype, dtype: g.train.dtype,
+    ...(initAdapterDir ? { initAdapterDir: path.resolve(initAdapterDir) } : {}),
   });
   writeJson(path.join(outDir, ft.manifestFile), manifest);
   log(`rsi round ${round} GRPO problems: ${JSON.stringify(manifest)}`);
@@ -238,13 +239,17 @@ async function main() {
     for (const r of res) console.log(JSON.stringify(r));
     return null;
   }
-  if (cmd === 'prepare') return prepareRound(cfg, { round: num('round'), searchDir: arg('search-dir'), outDir: arg('out'), baseDir: arg('base-dir') });
+  if (cmd === 'prepare') return prepareRound(cfg, { round: num('round'), searchDir: arg('search-dir'), outDir: arg('out'), baseDir: arg('base-dir'), deps: { initAdapterDir: arg('init-adapter') } });
   if (cmd === 'record') {
     const round = num('round');
     const trainDir = arg('train-dir');
     const readIf = (f) => (trainDir && fs.existsSync(path.join(trainDir, f)) ? JSON.parse(fs.readFileSync(path.join(trainDir, f), 'utf8')) : null);
     const searchRows = jsonlIn(arg('search-dir'));
     const state = { rounds, solutions: readJsonl(files.solutions), search: readJsonl(files.search), exam: readJsonl(files.exam) };
+    // the untrained model's exam taken once by another loop (same problems, seeds and pipeline)
+    if (cfg.rsi.baseExamFrom && !state.exam.some((r) => r.modelRound === 0)) {
+      state.exam.push(...readJsonl(path.join(rootPath(cfg, cfg.rsi.baseExamFrom), cfg.rsi.files.exam)).filter((r) => r.modelRound === 0));
+    }
     const next = foldRound(cfg, state, { round, runId: arg('run-id'), ts: new Date().toISOString(), searchModel: searchRows.find((r) => r.model)?.model ?? null,
       searchRows, examRows: jsonlIn(arg('exam-dir')), manifest: readIf(cfg.finetune.manifestFile), metrics: readIf(cfg.finetune.metricsFile) });
     fs.mkdirSync(files.dir, { recursive: true });

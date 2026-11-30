@@ -186,3 +186,15 @@ test('GRPO: problems the model sometimes solves are chosen (latest record), the 
   assert.equal(v.confirmed, true);
   assert.equal(rsiVerdict({ primaryRound: 1, requireCompounding: false }, [{ round: 1, vsBase: { estimate: 0.01, low: -0.01, high: 0.03 } }]).confirmed, false);
 });
+
+test('recursion verdict: the primary round must beat the round before it, which itself gained; base exam can be reused', () => {
+  const spec = { primaryRound: 2, against: 'previous' };
+  const r = (round, base, prev) => ({ round, vsBase: { estimate: base, low: base - 0.01, high: base + 0.01 }, vsPrevious: prev });
+  assert.equal(rsiVerdict(spec, [r(1, 0.02, null)]).status, 'collecting');
+  assert.equal(rsiVerdict(spec, [r(1, 0.02, null), r(2, 0.04, { estimate: 0.02, low: 0.005, high: 0.035 })]).confirmed, true);
+  assert.equal(rsiVerdict(spec, [r(1, 0.02, null), r(2, 0.03, { estimate: 0.01, low: -0.005, high: 0.025 })]).confirmed, false);
+  assert.equal(rsiVerdict(spec, [r(1, -0.01, null), r(2, 0.01, { estimate: 0.02, low: 0.005, high: 0.035 })]).confirmed, false);
+  const p = planRound({ ...cfg.rsi, baseExamFrom: 'elsewhere' }, [], 'stock');
+  assert.deepEqual([...new Set(JSON.parse(p.eval_matrix).map((j) => j.model))], [1]);
+  assert.equal(p.build_base, 'false');
+});

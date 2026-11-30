@@ -41,7 +41,8 @@ export function planRound(rsi, rounds, llmModel) {
   const stop = round > rsi.maxRounds ? 'max-rounds' : stalled ? 'stalled' : '';
   const searchShards = Array.from({ length: rsi.search.shards }, (_, i) => i);
   const evalShards = Array.from({ length: rsi.eval.shards }, (_, i) => i);
-  const models = round === 1 ? [0, round] : [round];
+  // the untrained model sits the exam once; a loop that reuses another loop's base exam (rsi.baseExamFrom) skips it
+  const models = round === 1 && !rsi.baseExamFrom ? [0, round] : [round];
   return {
     round,
     stop,
@@ -54,7 +55,7 @@ export function planRound(rsi, rounds, llmModel) {
     model_artifact: roundArtifact(rsi, round),
     base_name: roundModel(rsi, 0),
     base_artifact: roundArtifact(rsi, 0),
-    build_base: String(round === 1),
+    build_base: String(round === 1 && !rsi.baseExamFrom),
     search_matrix: JSON.stringify(searchShards),
     eval_matrix: JSON.stringify(models.flatMap((m) => evalShards.map((shard) => ({ model: m, shard, name: roundModel(rsi, m), artifact: roundArtifact(rsi, m) })))),
   };
@@ -130,6 +131,14 @@ export function rsiVerdict(spec, rounds) {
     return { status: 'collecting', roundsDone: last, primaryRound: spec.primaryRound };
   }
   const first = rounds.find((r) => r.round === 1);
+  if (spec.against === 'previous') {
+    // recursion: the primary round beats the round before it (paired, CI above zero), and that round itself had gained
+    const prev = rounds.find((r) => r.round === spec.primaryRound - 1);
+    const beatsPrevious = target.vsPrevious.low > 0;
+    const previousGained = (prev?.vsBase.estimate ?? -Infinity) > 0;
+    return { status: 'complete', primaryRound: spec.primaryRound, against: 'previous', vsPrevious: target.vsPrevious, vsBase: target.vsBase,
+      firstRoundVsBase: first?.vsBase ?? null, beatsPrevious, previousGained, confirmed: beatsPrevious && previousGained };
+  }
   const beatsBase = target.vsBase.low > 0;
   // a one-round design (spec.requireCompounding false) is judged on the gain over the base alone
   const compounding = spec.requireCompounding === false ? true : target.round > 1 && target.vsBase.estimate > (first?.vsBase.estimate ?? Infinity);

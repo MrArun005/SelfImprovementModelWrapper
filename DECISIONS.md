@@ -672,3 +672,15 @@ model toward its passing answers relative to its failing ones. Problems: up to 6
 exam problems are rejected by the judge command itself. Exam: the same 400 problems as rsi-big, so both methods are
 compared with the same yardstick. One round, pre-registered (`profiles.rsi-grpo.rsi.preregistered`, 06:50Z 29 Nov):
 the trained model beats the untrained 1.5B with a 95% CI above zero.
+
+## 4y. 30 Nov: GRPO gained once (+1.8 pts, CI +0.3 to +3.3); now repeated on its own result (pre-registered)
+
+`rsi-grpo` round 1 met its pre-registered test: 26.0% -> 27.8% on the 400-problem exam, +1.8 pts [+0.3, +3.3], p 0.015
+(better on 59 problems, worse on 33); during training the pass rate on its 600 problems rose from 24% to 44%. It is
+the first confirmed gain from training on the model's own judged attempts, but one round is self-improvement, not yet
+recursive, and it was the fifth pre-registered test (with a Bonferroni correction for five, p would be ~0.075). The
+recursion test needs the next round to continue from the trained adapter, which the first job did not keep, so a
+fresh chain (`rsi-grpo-chain`) runs: every job now saves its adapter and the next job (mounting the previous output)
+continues GRPO from it; the untrained model's exam is reused from `rsi-grpo` (`rsi.baseExamFrom`: same problems,
+seeds and pipeline). Its round 1 re-runs the one-round experiment (a replication); pre-registered (04:10Z 30 Nov):
+round 2 beats round 1 with a paired 95% CI above zero, and round 1 gained over the untrained model.

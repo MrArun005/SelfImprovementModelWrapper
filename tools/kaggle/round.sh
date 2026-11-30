@@ -87,7 +87,13 @@ DEST="$T/hf/$C_ft_base_revision" BASE_REVISION="$C_ft_base_revision" FILES="$C_f
   RETRIES="$C_ft_download_retries" MAX_SECONDS="$C_ft_download_max_seconds" bash tools/finetune/fetch-base.sh
 
 stamp "training set + LoRA training (GPU)"
-node src/rsi/cli.js prepare "--round=$ROUND" "--search-dir=$OUT/search" "--out=$T/ft" "--base-dir=$T/hf/$C_ft_base_revision"
+INIT=()
+if [ "$P_trainer" = "grpo" ] && [ "$ROUND" -gt 1 ]; then  # continue from the previous round's adapter (its job output)
+  prev_adapter="$(dirname "$(find "${PREV_MODEL_DIR:?previous round output required}" -name adapter_config.json | head -1)")"
+  [ -f "$prev_adapter/adapter_config.json" ] || { echo "previous round's adapter not found under $PREV_MODEL_DIR"; exit 1; }
+  INIT=("--init-adapter=$prev_adapter")
+fi
+node src/rsi/cli.js prepare "--round=$ROUND" "--search-dir=$OUT/search" "--out=$T/ft" "--base-dir=$T/hf/$C_ft_base_revision" "${INIT[@]}"
 if [ "$P_trainer" = "grpo" ]; then
   read -ra RL_PKGS <<< "$(python3 -c "import json; print(' '.join(json.load(open('config/default.json'))['kaggle']['rlPackages']))")"
   pip install -q "${RL_PKGS[@]}"
@@ -96,6 +102,8 @@ else
   python3 tools/finetune/train.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
 fi
 cp "$T/ft/$C_ft_manifest_file" "$T/ft/$C_ft_metrics_file" "$OUT/train/"
+# keep the adapter in the job output: the next round continues from it
+if [ "$P_trainer" = "grpo" ]; then cp -R "$T/ft/$C_ft_adapter_dir" "$OUT/adapter"; fi
 stamp "merge (CPU)"
 CUDA_VISIBLE_DEVICES="" python3 tools/finetune/merge.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
 

@@ -13,6 +13,10 @@ const pts = (v) => {
 const cmp = (d) => (d && d.n ? `${pts(d.estimate)} pts [${pts(d.low)}, ${pts(d.high)}], p ${Number(d.pValue).toFixed(PVAL_DIGITS)}${d.significant ? ' (significant)' : ''}` : 'n/a');
 
 export function verdictLine(spec, v, stop) {
+  if (v.status === 'complete' && v.against === 'previous') {
+    return `**Verdict (round ${v.primaryRound} vs round ${v.primaryRound - 1}): ${v.confirmed ? 'recursive self-improvement confirmed' : 'not confirmed'}**: ` +
+      `${cmp(v.vsPrevious)}; beats the round before: ${v.beatsPrevious ? 'yes' : 'no'}; that round had gained over the base (${v.firstRoundVsBase ? pts(v.firstRoundVsBase.estimate) : 'n/a'} pts): ${v.previousGained ? 'yes' : 'no'}; round ${v.primaryRound} vs base ${cmp(v.vsBase)}.`;
+  }
   if (v.status === 'complete') {
     return `**Verdict (round ${v.primaryRound} vs base): ${v.confirmed ? (spec.requireCompounding === false ? 'self-improvement confirmed (one round; repeating it is what would make it recursive)' : 'recursive self-improvement confirmed') : 'not confirmed'}**: ` +
       `${cmp(v.vsBase)}; beats the base: ${v.beatsBase ? 'yes' : 'no'}${spec.requireCompounding === false ? '.' : `; adds to round 1 (${v.firstRoundVsBase ? pts(v.firstRoundVsBase.estimate) : 'n/a'} pts): ${v.compounding ? 'yes' : 'no'}.`}`;

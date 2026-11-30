@@ -1721,6 +1721,98 @@
           "hypothesis": "Reinforcement learning against the problems' own tests (GRPO, reward 1 when every test passes) makes the 1.5B model better on its own: the trained model's exam pass@1 (10 single attempts per problem at temperature 0.2 on the same 400 held-out APPS problems as rsi-big, never trained on) beats the untrained model (same conversion and quantization) with a paired 95% bootstrap CI above zero. Single pre-declared test (one round); reported whatever the outcome."
         }
       }
+    },
+    "rsi-grpo-chain": {
+      "about": "GRPO repeated on its own result: each round continues training from the previous round's adapter (Kaggle job outputs). Round 1 re-tests rsi-grpo's one-round gain; round 2 vs round 1 is the recursion test.",
+      "llm": {
+        "maxTokens": 768
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-rsigrpoc-r",
+        "smokeOverrides": {
+          "rsi": {
+            "eval": {
+              "maxMinutes": 3
+            },
+            "grpo": {
+              "maxProblems": 8,
+              "train": {
+                "maxTrainSeconds": 240
+              }
+            }
+          }
+        }
+      },
+      "rsi": {
+        "trainer": "grpo",
+        "track": "apps",
+        "stateDir": "rsi-grpo-chain",
+        "reportFile": "RSI-GRPO-CHAIN.md",
+        "modelName": "sic-rsigrpoc",
+        "artifactPrefix": "sic-rsigrpoc",
+        "evalExtraFromTrain": 0,
+        "maxRounds": 3,
+        "eval": {
+          "shards": 16
+        },
+        "grpo": {
+          "problemsFrom": "rsi-big",
+          "minPassFraction": 0.125,
+          "maxPassFraction": 0.875,
+          "maxProblems": 600,
+          "seed": 91,
+          "judgeConcurrency": 4,
+          "promptsFile": "grpo-prompts.jsonl",
+          "outputDir": "grpo-out",
+          "train": {
+            "learningRate": 0.00002,
+            "beta": 0,
+            "batchSize": 8,
+            "gradAccumSteps": 4,
+            "numGenerations": 8,
+            "maxPromptTokens": 1024,
+            "maxCompletionTokens": 512,
+            "temperature": 0.9,
+            "epochs": 1,
+            "dtype": "float16",
+            "gradientCheckpointing": true,
+            "logEverySteps": 5,
+            "maxTrainSeconds": 16200,
+            "loraRank": 16,
+            "loraAlpha": 32,
+            "loraDropout": 0.05,
+            "targetModules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ]
+          }
+        },
+        "preregistered": {
+          "registered": "2026-11-30T04:10:00Z",
+          "primaryRound": 2,
+          "against": "previous",
+          "hypothesis": "GRPO improves the model again when repeated on its own result: the round-2 model (GRPO continued from the round-1 adapter) beats the round-1 model on the same 400-problem exam with a paired 95% bootstrap CI above zero, AND round 1 itself gained over the untrained model (point estimate above zero). Untrained-model exam taken from rsi-grpo (same problems, seeds and pipeline). Single pre-declared test; reported whatever the outcome; a loop that stops before round 2 counts as not confirmed."
+        },
+        "stopAfterNonImproving": 2,
+        "baseExamFrom": "rsi-grpo"
+      }
     }
   }
 }
