@@ -694,3 +694,13 @@ the training reward rose again (0.31 -> 0.59). The direction is up but one round
 resolve. Registered now, before round 3 runs (method unchanged): round 3 beats round 1 with a paired 95% CI above zero
 (`preregisteredFollowUp`; `compareAlsoTo` adds the round-3-vs-round-1 comparison). It is a later, separate test and
 is reported as such; the primary verdict stays "not confirmed".
+
+## 4aa. 30 Nov: follow-up confirmed: three GRPO rounds compound (round 3 vs round 1 +2.5 pts [+0.6, +4.5])
+
+`rsi-grpo-chain` round 3 (continued from round 2's adapter, same method): 29.8% on the 400-problem exam, +3.8 pts over
+the untrained model [+1.7, +6.2] (p 0.002) and +1.7 over round 2 [-0.1, +3.5] (p 0.06). The follow-up registered at
+14:06Z before round 3 ran (round 3 beats round 1, CI above zero) is **confirmed**: +2.5 pts [+0.6, +4.5], p 0.007.
+Read with its caveats: the primary recursion test (round 2 vs round 1) was not confirmed; the follow-up was chosen
+after seeing round 2; seven pre-registered tests have been run in this project, and with a Bonferroni correction for
+seven the follow-up's p is 0.049. Exam problems were never trained on; every round trained on the same pool of
+search problems (those the untrained model solves sometimes). Trajectory: 26.0% -> 27.3% -> 28.1% -> 29.8%.
