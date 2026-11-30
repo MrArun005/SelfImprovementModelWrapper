@@ -15,7 +15,17 @@ import os
 import time
 
 import torch
+import datasets
 from datasets import Dataset
+from datasets import fingerprint as _fp
+from datasets.utils import _dill
+
+# `datasets` fingerprints datasets by pickling them with dill, which breaks on Python 3.14 (Pickler signature change).
+# Fingerprints only name cache entries; caching is off here, so a plain repr-based hash is enough.
+datasets.disable_caching()
+_plain = lambda obj: repr(obj).encode("utf-8", "replace")  # noqa: E731
+_dill.dumps = _plain
+_fp.dumps = _plain
 from peft import LoraConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback
 from trl import DPOConfig, DPOTrainer

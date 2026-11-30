@@ -60,6 +60,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="rsi-7b")
     ap.add_argument("--kaggle", default="kaggle")
+    ap.add_argument("--retry", action="store_true", help="push a failed round again (after a fix)")
     ap.add_argument("--restart", action="store_true", help="with --smoke: start a new smoke job even if one finished")
     ap.add_argument("--smoke", action="store_true", help="start a short job that exercises every step (config kaggle.smokeOverrides); records nothing")
     a = ap.parse_args()
@@ -104,7 +105,8 @@ def main():
         return
     slug = f"{user}/{kg['kernelPrefix']}{r}"
     st = status(a.kaggle, slug)
-    if st == "missing":
+    # --retry: a round whose job failed is pushed again as a new version of the same job (after a fix)
+    if st == "missing" or (a.retry and st in ("error", "cancel")):
         commit = sh("git", "rev-parse", "origin/main").strip()
         with tempfile.TemporaryDirectory() as d:
             Path(d, "run.py").write_text(run_py(kg["repoUrl"], commit, a.profile))

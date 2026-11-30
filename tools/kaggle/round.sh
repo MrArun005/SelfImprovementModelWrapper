@@ -97,7 +97,7 @@ node src/rsi/cli.js prepare "--round=$ROUND" "--search-dir=$OUT/search" "--out=$
 if [ "$P_trainer" = "grpo" ]; then
   read -ra RL_PKGS <<< "$(python3 -c "import json; print(' '.join(json.load(open('config/default.json'))['kaggle']['rlPackages']))")"
   pip install -q "${RL_PKGS[@]}"
-  CUDA_VISIBLE_DEVICES=0 python3 tools/finetune/grpo.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
+  CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python3 tools/finetune/grpo.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
 else
   python3 tools/finetune/train.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
 fi
