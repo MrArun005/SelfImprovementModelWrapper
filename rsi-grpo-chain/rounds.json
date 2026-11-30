@@ -126,5 +126,81 @@
       "pValue": 0.2318840579710145,
       "significant": false
     }
+  },
+  {
+    "round": 3,
+    "runId": "kaggle:arunmallikarjuna/sic-rsigrpoc-r3",
+    "ts": "2026-11-30T18:06:11.320Z",
+    "searchModel": null,
+    "search": {
+      "problems": 0,
+      "solved": 0,
+      "meanPassFraction": null,
+      "solutionsKept": 0
+    },
+    "data": {
+      "round": 3,
+      "trainer": "grpo",
+      "continuedFromPreviousRound": true,
+      "examples": 600,
+      "problems": 600,
+      "hardProblems": 600,
+      "problemsFromRecord": true,
+      "examLeaks": 0,
+      "baseModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "baseRevision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "train": {
+      "trainer": "grpo",
+      "problems": 600,
+      "continuedFrom": true,
+      "steps": 150,
+      "answersJudged": 4800,
+      "answersPassed": 2544,
+      "passRateDuringTraining": 0.53,
+      "rewardFirst": 0.45625,
+      "rewardLast": 0.5125,
+      "lossFirst": 0.0315,
+      "lossLast": -0.0076,
+      "stopped": "finished",
+      "secondsTotal": 8281.1,
+      "trainRuntime": 8274.7375
+    },
+    "exam": {
+      "problems": 400,
+      "passAt1": 0.29825
+    },
+    "vsBase": {
+      "n": 400,
+      "a": 0.25999999999999984,
+      "b": 0.29825,
+      "estimate": 0.03825,
+      "low": 0.016749999999999994,
+      "high": 0.06175,
+      "pValue": 0.001999000499750125,
+      "significant": true
+    },
+    "vsPrevious": {
+      "n": 400,
+      "a": 0.28124999999999994,
+      "b": 0.29825,
+      "estimate": 0.017,
+      "low": -0.0005062499999999926,
+      "high": 0.034749999999999996,
+      "pValue": 0.06196901549225387,
+      "significant": false
+    },
+    "vsRound": {
+      "1": {
+        "n": 400,
+        "a": 0.27350000000000013,
+        "b": 0.29825,
+        "estimate": 0.024749999999999987,
+        "low": 0.0055000000000000005,
+        "high": 0.044500000000000005,
+        "pValue": 0.0069965017491254375,
+        "significant": true
+      }
+    }
   }
 ]
