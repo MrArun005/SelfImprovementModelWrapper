@@ -202,5 +202,91 @@
         "significant": true
       }
     }
+  },
+  {
+    "round": 4,
+    "runId": "kaggle:arunmallikarjuna/sic-rsigrpoc-r4",
+    "ts": "2026-11-30T23:06:25.765Z",
+    "searchModel": null,
+    "search": {
+      "problems": 0,
+      "solved": 0,
+      "meanPassFraction": null,
+      "solutionsKept": 0
+    },
+    "data": {
+      "round": 4,
+      "trainer": "grpo",
+      "continuedFromPreviousRound": true,
+      "examples": 600,
+      "problems": 600,
+      "hardProblems": 600,
+      "problemsFromRecord": true,
+      "examLeaks": 0,
+      "baseModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "baseRevision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "train": {
+      "trainer": "grpo",
+      "problems": 600,
+      "continuedFrom": true,
+      "steps": 150,
+      "answersJudged": 4800,
+      "answersPassed": 2855,
+      "passRateDuringTraining": 0.5948,
+      "rewardFirst": 0.44375,
+      "rewardLast": 0.8,
+      "lossFirst": -0.0212,
+      "lossLast": 0.0025,
+      "stopped": "finished",
+      "secondsTotal": 9223.3,
+      "trainRuntime": 9217.6421
+    },
+    "exam": {
+      "problems": 400,
+      "passAt1": 0.30474999999999997
+    },
+    "vsBase": {
+      "n": 400,
+      "a": 0.25999999999999984,
+      "b": 0.30474999999999997,
+      "estimate": 0.044750000000000005,
+      "low": 0.0195,
+      "high": 0.06924999999999999,
+      "pValue": 0.0009995002498750624,
+      "significant": true
+    },
+    "vsPrevious": {
+      "n": 400,
+      "a": 0.29825,
+      "b": 0.30474999999999997,
+      "estimate": 0.006499999999999995,
+      "low": -0.008006249999999994,
+      "high": 0.021,
+      "pValue": 0.42278860569715143,
+      "significant": false
+    },
+    "vsRound": {
+      "1": {
+        "n": 400,
+        "a": 0.27350000000000013,
+        "b": 0.30474999999999997,
+        "estimate": 0.03124999999999999,
+        "low": 0.01024375000000001,
+        "high": 0.05225625,
+        "pValue": 0.0079960019990005,
+        "significant": true
+      },
+      "3": {
+        "n": 400,
+        "a": 0.29825,
+        "b": 0.30474999999999997,
+        "estimate": 0.006499999999999995,
+        "low": -0.007500000000000002,
+        "high": 0.021250000000000012,
+        "pValue": 0.40379810094952523,
+        "significant": false
+      }
+    }
   }
 ]
