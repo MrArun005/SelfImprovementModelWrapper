@@ -166,7 +166,7 @@ async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messages
 }
 
 /** Judge model replies (one JSON line each: {problemId, reply}) with the track's own judge; prints one JSON line each. */
-export async function judgeReplies(cfg, lines, deps = {}) {
+export async function judgeReplies(cfg, lines, deps = {}, { examOnly = false } = {}) {
   const { track, split } = await setup(cfg, cfg.llm.model, deps);
   const exam = new Set(split.exam);
   const out = new Array(lines.length);
@@ -176,12 +176,14 @@ export async function judgeReplies(cfg, lines, deps = {}) {
       const i = next++;
       const { problemId, reply } = lines[i];
       const task = track.tasks.get(problemId);
-      if (!task || exam.has(problemId)) { out[i] = { problemId, pass: false, reason: task ? 'exam problem' : 'unknown problem' }; continue; }
+      // training rewards may never judge exam problems; an outside benchmark may judge ONLY exam problems
+      const allowed = task && (examOnly ? exam.has(problemId) : !exam.has(problemId));
+      if (!allowed) { out[i] = { problemId, pass: false, reason: !task ? 'unknown problem' : examOnly ? 'not an exam problem' : 'exam problem' }; continue; }
       const res = await track.judge(track.extractCode(reply, task), task);
       out[i] = { problemId, pass: res.type === 'pass', result: res.type };
     }
   };
-  await Promise.all(Array.from({ length: cfg.rsi.grpo.judgeConcurrency }, worker));
+  await Promise.all(Array.from({ length: cfg.rsi.grpo?.judgeConcurrency ?? cfg.rsi.judgeConcurrency }, worker));
   return out;
 }
 
@@ -238,8 +240,16 @@ async function main() {
   if (cmd === 'prefetch') { const { track, split } = await setup(cfg, cfg.llm.model); log(`${track.tasks.size} problems: ${split.pool.length} search pool, ${split.exam.length} exam`); return null; }
   if (cmd === 'search') return searchShard(cfg, { round: num('round'), shard: num('shard'), model: arg('model'), out: arg('out') });
   if (cmd === 'exam') return examShard(cfg, { modelRound: num('model-round'), shard: num('shard'), model: arg('model'), out: arg('out') });
+  if (cmd === 'exam-prompts') {
+    // the exam as plain prompts (for evaluating other models, e.g. a Kaggle benchmark); tests stay in the repo
+    const { track, split, messagesFor } = await setup(cfg, cfg.llm.model);
+    const rows = split.exam.map((id) => { const m = messagesFor(track.tasks.get(id)); return { problemId: id, system: m[0].content, user: m[1].content }; });
+    writeJsonl(arg('out'), rows);
+    log(`${rows.length} exam prompts written`);
+    return null;
+  }
   if (cmd === 'judge') {
-    const res = await judgeReplies(cfg, readJsonl(arg('in')));
+    const res = await judgeReplies(cfg, readJsonl(arg('in')), {}, { examOnly: process.argv.includes('--exam') });
     for (const r of res) console.log(JSON.stringify(r));
     return null;
   }

@@ -1421,7 +1421,8 @@
       "registered": "2026-11-27T04:15:00Z",
       "primaryRound": 3,
       "hypothesis": "Expert iteration makes the 1.5B model better at writing code on its own: the round-3 model's exam pass@1 (10 single attempts per problem at temperature 0.2, 150 problems never searched or trained on) beats the untrained model with a paired 95% bootstrap CI above zero, AND beats the round-1 model's gain (later rounds add to the first). Single pre-declared test; reported whatever the outcome; a loop that stops before round 3 counts as not confirmed."
-    }
+    },
+    "judgeConcurrency": 4
   },
   "kaggle": {
     "about": "The 7B self-improvement loop runs one round per Kaggle GPU job (2x T4): tools/kaggle/round.sh inside the job, tools/kaggle/driver.py outside it (token from the environment, never committed).",
