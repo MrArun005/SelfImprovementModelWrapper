@@ -19,8 +19,9 @@ on:
         type: string
         default: ''
 
+# one queue per profile: loops under different profiles run side by side, rounds of one loop never overlap
 concurrency:
-  group: rsi
+  group: rsi-${{ inputs.profile || vars.SIC_RSI_PROFILE || 'rsi-big' }}
   cancel-in-progress: false
 
 permissions: {}
@@ -37,6 +38,7 @@ jobs:
       contents: read
     outputs:
       enabled: ${{ steps.rsi.outputs.enabled }}
+      trainer: ${{ steps.rsi.outputs.trainer }}
       stop: ${{ steps.rsi.outputs.stop }}
       round: ${{ steps.rsi.outputs.round }}
       search_model: ${{ steps.rsi.outputs.search_model }}
@@ -267,12 +269,19 @@ jobs:
           ROUND: ${{ needs.plan.outputs.round }}
           BASE_REVISION: ${{ steps.cfg.outputs.ft_base_revision }}
         run: node src/rsi/cli.js prepare "--round=$ROUND" "--search-dir=$RUNNER_TEMP/search" "--out=$RUNNER_TEMP/ft" "--base-dir=$HOME/.sic-hf/$BASE_REVISION"
-      - name: LoRA training (CPU, time-limited)
+      - name: LoRA training (CPU, time-limited; imitation, or preference training when the profile's trainer is dpo)
         env:
           SETTINGS: ${{ steps.cfg.outputs.ft_settings_file }}
+          TRAINER: ${{ needs.plan.outputs.trainer }}
         run: |
           set -o pipefail
-          "$HOME/.sic-venv/bin/python" tools/finetune/train.py --settings "$RUNNER_TEMP/ft/$SETTINGS" 2>&1 | grep -v -i 'warn'
+          if [ "$TRAINER" = "dpo" ]; then
+            read -ra RL_PKGS <<< "$(python3 -c "import json; print(' '.join(json.load(open('config/default.json'))['kaggle']['rlPackages']))")"
+            "$HOME/.sic-venv/bin/pip" install -q "${RL_PKGS[@]}"
+            "$HOME/.sic-venv/bin/python" tools/finetune/dpo.py --settings "$RUNNER_TEMP/ft/$SETTINGS" 2>&1 | grep -v -i 'warn'
+          else
+            "$HOME/.sic-venv/bin/python" tools/finetune/train.py --settings "$RUNNER_TEMP/ft/$SETTINGS" 2>&1 | grep -v -i 'warn'
+          fi
       - name: Merge the adapter into the base weights
         env:
           SETTINGS: ${{ steps.cfg.outputs.ft_settings_file }}

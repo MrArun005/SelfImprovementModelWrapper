@@ -1928,6 +1928,77 @@
           1
         ]
       }
+    },
+    "rsi-dpo": {
+      "about": "Preference training (DPO) on CPU only: GitHub runners sample 8 answers per practice problem, the tests sort them, and the model learns to prefer its passing answer over its failing one for the same problem. Same 400-problem exam as rsi-big.",
+      "llm": {
+        "maxTokens": 768
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "rsi": {
+        "track": "apps",
+        "stateDir": "rsi-dpo",
+        "reportFile": "RSI-DPO.md",
+        "modelName": "sic-rsidpo",
+        "artifactPrefix": "sic-rsidpo",
+        "evalExtraFromTrain": 0,
+        "maxParallel": 20,
+        "search": {
+          "shards": 16,
+          "samples": 8,
+          "maxMinutes": 200,
+          "jobMinutes": 230,
+          "keepFailures": 2
+        },
+        "eval": {
+          "shards": 16,
+          "maxMinutes": 150,
+          "jobMinutes": 180
+        },
+        "data": {
+          "maxExamples": 900
+        },
+        "train": {
+          "maxTrainSeconds": 12600,
+          "maxSeqTokens": 1536
+        },
+        "trainJobMinutes": 330,
+        "preregistered": {
+          "registered": "2026-11-30T19:01:00Z",
+          "primaryRound": 3,
+          "hypothesis": "Preference training (DPO) on the model's own test-judged attempts, run entirely on CPU runners, improves the 1.5B model: the round-3 model (each round re-sampled by the previous round's model, base retrained on that round's pairs) beats the untrained model on the 400-problem exam with a paired 95% bootstrap CI above zero AND beats round 1's gain. Reported whatever the outcome."
+        },
+        "trainer": "dpo",
+        "maxRounds": 3,
+        "dpo": {
+          "maxPairs": 400,
+          "pairsPerProblem": 1,
+          "seed": 57,
+          "pairsFile": "dpo-pairs.jsonl",
+          "outputDir": "dpo-out",
+          "train": {
+            "learningRate": 0.00005,
+            "dpoBeta": 0.1,
+            "epochs": 1,
+            "gradAccumSteps": 8,
+            "maxSeqTokens": 1536,
+            "maxTrainSeconds": 16200,
+            "gradientCheckpointing": true,
+            "logEverySteps": 5
+          }
+        }
+      }
     }
   }
 }

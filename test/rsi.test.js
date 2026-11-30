@@ -156,7 +156,7 @@ test('rsi workflow: only commit can write; search and exam run with read-only to
   for (const j of ['search', 'exam', 'train', 'record']) assert.match(J[j], /persist-credentials: false/, j);
   assert.doesNotMatch(J.commit, /node |npm /, 'the commit job never runs project code');
   assert.match(J['next-round'], /needs\.record\.outputs\.continue == 'true'/);
-  assert.match(yml, /group: rsi\n\s+cancel-in-progress: false/);
+  assert.match(yml, /group: rsi-\$\{\{ inputs.profile[^\n]*\n\s+cancel-in-progress: false/);
   // the plan imports the track (npm packages) and must fail loudly, not hand empty outputs to every later job
   assert.match(J.plan, /npm ci --ignore-scripts[\s\S]*set -euo pipefail/);
 });
@@ -197,4 +197,16 @@ test('recursion verdict: the primary round must beat the round before it, which 
   const p = planRound({ ...cfg.rsi, baseExamFrom: 'elsewhere' }, [], 'stock');
   assert.deepEqual([...new Set(JSON.parse(p.eval_matrix).map((j) => j.model))], [1]);
   assert.equal(p.build_base, 'false');
+});
+
+test('DPO pairs: a passing and a failing attempt at the same practice problem; never exam problems', async () => {
+  const { preferencePairs } = await import('../src/rsi/cli.js');
+  const rows = [
+    { kind: 'solution', problemId: 'a', code: 'good-a' }, { kind: 'failure', problemId: 'a', code: 'bad-a' },
+    { kind: 'solution', problemId: 'b', code: 'good-b' },
+    { kind: 'failure', problemId: 'c', code: 'bad-c' },
+    { kind: 'solution', problemId: 'e', code: 'good-e' }, { kind: 'failure', problemId: 'e', code: 'bad-e' },
+  ];
+  const p = preferencePairs(rows, { pool: ['a', 'b', 'c', 'e'], exam: ['e'], maxPairs: 10, pairsPerProblem: 1, seed: 1 });
+  assert.deepEqual(p, [{ problemId: 'a', chosen: 'good-a', rejected: 'bad-a' }]);
 });

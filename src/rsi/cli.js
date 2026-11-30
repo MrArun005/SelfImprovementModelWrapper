@@ -54,14 +54,17 @@ export async function searchShard(cfg, { round, shard, model, out, deps = {} }) 
     if (exam.has(id)) throw new Error(`exam problem ${id} selected for search`);
     const task = track.tasks.get(id);
     const passing = [];
+    const failing = []; // kept only for preference training (rsi.search.keepFailures)
     for (let k = 0; k < s.samples; k++) {
       const reply = await llm.chat(messagesFor(task), { temperature: s.temperature, seed: sampleSeed(cfg.llm.seed, cfg.llm.trainSeedRange, 'rsi-search', id, k, round), meta: { kind: 'rsi-search', problemId: id } });
       samples++;
       const code = track.extractCode(reply, task);
       if ((await track.judge(code, task)).type === 'pass') passing.push(code);
+      else if (s.keepFailures && failing.length < s.keepFailures) failing.push(code);
     }
     const passFraction = passing.length / s.samples;
     rows.push({ kind: 'stat', round, problemId: id, samples: s.samples, passed: passing.length, passFraction, model });
+    for (const code of failing) rows.push({ kind: 'failure', round, problemId: id, result: 'fail', passFraction, code, model });
     const kept = new Set();
     for (const code of passing) {
       const norm = code.replace(/\s+/g, ' ').trim();
@@ -106,6 +109,7 @@ export async function prepareRound(cfg, { round, searchDir, outDir, baseDir, dep
   const rsi = cfg.rsi;
   const ft = cfg.finetune;
   const { track, split, messagesFor } = await setup(cfg, cfg.llm.model, deps);
+  if (rsi.trainer === 'dpo') return prepareDpo(cfg, { round, outDir, baseDir, searchDir, split, track, messagesFor });
   if (rsi.trainer === 'grpo') return prepareGrpo(cfg, { round, outDir, baseDir, track, split, messagesFor, initAdapterDir: deps.initAdapterDir });
   const files = rsiFiles(cfg);
   const earlier = rsi.data.cumulative ? readJsonl(files.solutions).filter((r) => r.round < round) : [];
@@ -142,6 +146,49 @@ export function grpoProblems(pool, exam, stats, { minPassFraction, maxPassFracti
   const informative = [...latest].filter(([id, pf]) => poolSet.has(id) && pf >= minPassFraction && pf <= maxPassFraction).map(([id]) => id).sort();
   const chosen = informative.length ? informative : [...poolSet].sort();
   return { ids: seededShuffle(chosen, seed).slice(0, maxProblems), fromRecord: informative.length > 0 };
+}
+
+/**
+ * Preference pairs from one round of search (pure, tested): for every search-pool problem with at least one passing
+ * and one failing sample, the passing code is "chosen" and a failing one "rejected" for the same prompt.
+ */
+export function preferencePairs(rows, { pool, exam, maxPairs, pairsPerProblem, seed }) {
+  const poolSet = new Set(pool);
+  const examSet = new Set(exam);
+  const by = new Map();
+  for (const r of rows) {
+    if (examSet.has(r.problemId) || !poolSet.has(r.problemId) || typeof r.code !== 'string') continue;
+    const e = by.get(r.problemId) ?? { pass: [], fail: [] };
+    if (r.kind === 'solution') e.pass.push(r.code);
+    if (r.kind === 'failure') e.fail.push(r.code);
+    by.set(r.problemId, e);
+  }
+  const pairs = [];
+  for (const [problemId, e] of [...by].sort((a, b) => a[0].localeCompare(b[0]))) {
+    for (let k = 0; k < Math.min(pairsPerProblem, e.pass.length, e.fail.length); k++) pairs.push({ problemId, chosen: e.pass[k], rejected: e.fail[k] });
+  }
+  return seededShuffle(pairs, seed).slice(0, maxPairs);
+}
+
+async function prepareDpo(cfg, { round, outDir, baseDir, searchDir, split, track, messagesFor }) {
+  const ft = cfg.finetune;
+  const d = cfg.rsi.dpo;
+  const rows = jsonlIn(searchDir);
+  const pairs = preferencePairs(rows, { pool: split.pool, exam: split.exam, ...d, seed: d.seed + round });
+  fs.mkdirSync(outDir, { recursive: true });
+  const file = path.join(outDir, d.pairsFile);
+  fs.writeFileSync(file, pairs.map((p) => JSON.stringify({ problemId: p.problemId, messages: messagesFor(track.tasks.get(p.problemId)),
+    chosen: completionFor(p.chosen, ft.completionFence), rejected: completionFor(p.rejected, ft.completionFence) })).join('\n') + (pairs.length ? '\n' : ''));
+  const manifest = { round, trainer: 'dpo', examples: pairs.length, problems: new Set(pairs.map((p) => p.problemId)).size, hardProblems: 0, examLeaks: 0,
+    baseModel: ft.baseModel, baseRevision: ft.baseRevision };
+  writeJson(path.join(outDir, ft.settingsFile), {
+    ...ft.train, ...cfg.rsi.train, ...d.train, seed: ft.seed + round, baseDir: path.resolve(baseDir), pairsFile: path.resolve(file),
+    adapterDir: path.resolve(outDir, ft.adapterDir), metricsFile: path.resolve(outDir, ft.metricsFile), outputDir: path.resolve(outDir, d.outputDir),
+    mergedDir: path.resolve(outDir, ft.mergedDir), mergedDtype: ft.mergedDtype,
+  });
+  writeJson(path.join(outDir, ft.manifestFile), manifest);
+  log(`rsi round ${round} DPO pairs: ${JSON.stringify(manifest)}`);
+  return manifest;
 }
 
 async function prepareGrpo(cfg, { round, outDir, baseDir, split, track, messagesFor, initAdapterDir }) {

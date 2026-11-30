@@ -719,3 +719,13 @@ those the current model solved 1-7 of 8 times in its own previous round (per-pro
 recorded as the round's search rows). Same exam, same base exam reuse, chained adapters. Runs next to
 `rsi-grpo-chain` rounds 4-5 (nothing running was stopped). Pre-registered 18:58Z: round 3 beats the untrained model
 with a 95% CI above zero and beats round 1's gain.
+
+## 4ad. 30 Nov: a CPU-only method in parallel: DPO on the model's own judged attempts (pre-registered)
+
+The Kaggle GPU runs one job at a time, so a third method runs on GitHub's free CPU runners: `rsi-dpo` (same 2,742
+APPS problems and 400-problem exam as rsi-big). Search keeps up to 2 failing samples per problem besides the passing
+ones; each round trains the base model with DPO (TRL, LoRA, CPU) on pairs "passing answer preferred over failing
+answer" for the same problem, from that round's search by the previous round's model. Like GRPO it learns from
+failures, but sampling (the expensive part) is done by the CPU search shards. The workflow now queues per profile, so
+this loop runs next to rsi-big without interrupting it. Pre-registered (19:01Z): round 3 beats the untrained model with
+a 95% CI above zero and beats round 1's gain.
