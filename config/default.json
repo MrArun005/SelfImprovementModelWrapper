@@ -1764,7 +1764,7 @@
         "modelName": "sic-rsigrpoc",
         "artifactPrefix": "sic-rsigrpoc",
         "evalExtraFromTrain": 0,
-        "maxRounds": 3,
+        "maxRounds": 5,
         "eval": {
           "shards": 16
         },
@@ -1814,13 +1814,20 @@
         "stopAfterNonImproving": 2,
         "baseExamFrom": "rsi-grpo",
         "compareAlsoTo": [
-          1
+          1,
+          3
         ],
         "preregisteredFollowUp": {
           "registered": "2026-11-30T14:06:00Z",
           "primaryRound": 3,
           "againstRound": 1,
           "hypothesis": "Registered after round 2's verdict (not confirmed: +0.8 pts [-0.5, +2.1] over round 1) and before round 3 ran: two further GRPO rounds compound, i.e. the round-3 model beats the round-1 model on the 400-problem exam with a paired 95% bootstrap CI above zero. Same method as rounds 1-2 (continue from the previous adapter, same problem rule). A separate, later test than the primary one, reported whatever the outcome."
+        },
+        "preregisteredFollowUp2": {
+          "registered": "2026-11-30T18:40:00Z",
+          "primaryRound": 5,
+          "againstRound": 3,
+          "hypothesis": "Registered after round 3 (29.8%, +2.5 pts over round 1) and before rounds 4-5 ran: the gains keep compounding, i.e. the round-5 model (two more GRPO rounds, same method, continuing from round 3's adapter) beats the round-3 model on the 400-problem exam with a paired 95% bootstrap CI above zero. Reported whatever the outcome; a chain that stops before round 5 counts as not confirmed."
         }
       }
     }

@@ -274,7 +274,8 @@ async function main() {
     const plan = planRound(cfg.rsi, next.rounds, cfg.llm.model);
     const verdict = rsiVerdict(cfg.rsi.preregistered, next.rounds);
     const followUp = cfg.rsi.preregisteredFollowUp ? rsiVerdict(cfg.rsi.preregisteredFollowUp, next.rounds) : null;
-    fs.writeFileSync(files.report, rsiReport(cfg, next, verdict, plan.stop, followUp));
+    const followUp2 = cfg.rsi.preregisteredFollowUp2 ? rsiVerdict(cfg.rsi.preregisteredFollowUp2, next.rounds) : null;
+    fs.writeFileSync(files.report, rsiReport(cfg, next, verdict, plan.stop, followUp, followUp2));
     const r = next.rounds.at(-1);
     log(`rsi round ${round}: exam pass@1 ${r.exam.passAt1}, vs base ${JSON.stringify(r.vsBase)}, vs previous ${JSON.stringify(r.vsPrevious)}`);
     const flag = `continue=${plan.stop ? 'false' : 'true'}`;

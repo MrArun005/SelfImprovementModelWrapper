@@ -704,3 +704,8 @@ Read with its caveats: the primary recursion test (round 2 vs round 1) was not c
 after seeing round 2; seven pre-registered tests have been run in this project, and with a Bonferroni correction for
 seven the follow-up's p is 0.049. Exam problems were never trained on; every round trained on the same pool of
 search problems (those the untrained model solves sometimes). Trajectory: 26.0% -> 27.3% -> 28.1% -> 29.8%.
+
+## 4ab. 30 Nov: chain extended to round 5; second follow-up pre-registered (round 5 vs round 3)
+
+Same method, continuing from round 3's adapter. Registered 18:40Z before rounds 4-5 ran: round 5 beats round 3 with a
+paired 95% CI above zero (`preregisteredFollowUp2`; `compareAlsoTo` [1, 3]). The earlier verdicts stay as recorded.
