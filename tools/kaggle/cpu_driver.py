@@ -49,15 +49,21 @@ def main():
     r = int(p["round"])
     pre = kg["kernelPrefix"]
     start_src = kg["startFrom"]  # the model round 1 continues from (another loop's job output)
-    model_src = start_src if r == 1 else f"{pre}{r - 1}-t"
+    prev_att = kg.get("trainAttempts", {}).get(str(r - 1), 1)
+    model_src = start_src if r == 1 else (f"{pre}{r - 1}-t" if prev_att == 1 else f"{pre}{r - 1}-t{prev_att}")
     n = kg["cpuJobs"]
+    # trainAttempt > 1 names a fresh train job and fresh exams for the round (after a broken training run), while the
+    # round's search jobs and the starting-model exams are reused
+    att = kg.get("trainAttempts", {}).get(str(r), 1)
+    tname = f"{pre}{r}-t" if att == 1 else f"{pre}{r}-t{att}"
+    ename = (lambda i: f"{pre}{r}-e{i}") if att == 1 else (lambda i: f"{pre}{r}-e{att}x{i}")
     jobs = {}
     for i in range(n):
         jobs[f"{pre}{r}-s{i}"] = {"PHASE": "search", "SHARD": str(i), "needs": [], "sources": [model_src]}
-        jobs[f"{pre}{r}-e{i}"] = {"PHASE": "exam", "SHARD": str(i), "MODEL_ROUND": str(r), "needs": [f"{pre}{r}-t"], "sources": [f"{pre}{r}-t"]}
+        jobs[ename(i)] = {"PHASE": "exam", "SHARD": str(i), "MODEL_ROUND": str(r), "needs": [tname], "sources": [tname]}
         if r == 1:
             jobs[f"{pre}{r}-b{i}"] = {"PHASE": "exam", "SHARD": str(i), "MODEL_ROUND": "0", "needs": [], "sources": [start_src]}
-    jobs[f"{pre}{r}-t"] = {"PHASE": "train", "needs": [f"{pre}{r}-s{i}" for i in range(n)],
+    jobs[tname] = {"PHASE": "train", "needs": [f"{pre}{r}-s{i}" for i in range(n)],
                            "sources": [model_src] + [f"{pre}{r}-s{i}" for i in range(n)]}
     st = {name: status(a.kaggle, f"{user}/{name}") for name in jobs}
     failed = [k for k, v in st.items() if v in ("error", "cancel")]

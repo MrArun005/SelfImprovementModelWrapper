@@ -64,14 +64,16 @@ stamp "base model files"
 DEST="$T/hf/$C_ft_base_revision" BASE_REVISION="$C_ft_base_revision" FILES="$C_ft_base_files" MIRRORS="$C_ft_base_mirrors" \
   RETRIES="$C_ft_download_retries" MAX_SECONDS="$C_ft_download_max_seconds" bash tools/finetune/fetch-base.sh
 mkdir -p "$T/search"
-for d in /kaggle/input/*; do
-  case "$(basename "$d")" in *-r"$ROUND"-s*) find "$d" -path '*/search/*.jsonl' -exec cp {} "$T/search/" \; ;; esac
-done
-echo "search files: $(ls "$T/search" | wc -l)"
+# this round's search outputs, wherever Kaggle mounts them (the layout under /kaggle/input varies); each file is unique
+n=0
+while IFS= read -r f; do n=$((n + 1)); cp "$f" "$T/search/$n-$(basename "$f")"; done < <(find /kaggle/input -path '*/search/search-*.jsonl')
+echo "search files: $n"
+[ "$n" -gt 0 ] || { echo "no search outputs found under /kaggle/input"; find /kaggle/input -maxdepth 4 | head -50; exit 1; }
 prev_adapter="$(dirname "$(find_one "$MODEL_SRC" adapter_config.json)")"
 [ -f "$prev_adapter/adapter_config.json" ] || { echo "no adapter under $MODEL_SRC"; exit 1; }
 stamp "samples + policy-gradient training (CPU)"
 node src/rsi/cli.js prepare "--round=$ROUND" "--search-dir=$T/search" "--out=$T/ft" "--base-dir=$T/hf/$C_ft_base_revision" "--init-adapter=$prev_adapter"
+python3 -c "import json,sys; m=json.load(open(sys.argv[1])); sys.exit(0 if m['examples'] > 0 else 'no training samples: refusing to export an untrained model')" "$T/ft/$C_ft_manifest_file"
 python3 tools/finetune/awr.py --settings "$T/ft/$C_ft_settings_file" 2>&1 | grep -v -i 'warn'
 cp "$T/ft/$C_ft_manifest_file" "$T/ft/$C_ft_metrics_file" "$OUT/train/"
 cp -R "$T/ft/$C_ft_adapter_dir" "$OUT/adapter"

@@ -1995,7 +1995,7 @@
             "epochs": 1,
             "gradAccumSteps": 8,
             "maxSeqTokens": 1536,
-            "maxTrainSeconds": 16200,
+            "maxTrainSeconds": 12600,
             "gradientCheckpointing": true,
             "logEverySteps": 5
           }
@@ -2022,7 +2022,10 @@
       },
       "kaggle": {
         "kernelPrefix": "sic-cpu-r",
-        "startFrom": "sic-rsigrpoc-r5"
+        "startFrom": "sic-rsigrpoc-r5",
+        "trainAttempts": {
+          "1": 2
+        }
       },
       "rsi": {
         "trainer": "awr",
