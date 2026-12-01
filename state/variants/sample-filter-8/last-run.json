@@ -1,7 +1,7 @@
 {
-  "runId": "gh46381660322-20261130T082733",
-  "runIndex": 89,
-  "timestamp": "2026-11-30T08:27:33.002Z",
+  "runId": "gh46640073566-20261201T114954",
+  "runIndex": 90,
+  "timestamp": "2026-12-01T11:49:54.411Z",
   "variant": "sample-filter-8",
   "decision": "no-change",
   "baselineMode": false,
@@ -19,16 +19,16 @@
     "ciHigh": 0.71,
     "n": 50,
     "repeats": 2,
-    "sdAcrossRepeats": 0.014142135623730963
+    "sdAcrossRepeats": 0.07071067811865474
   },
   "candidate": null,
   "diff": null,
   "pruned": [],
-  "requestsUsed": 408,
-  "requestsToday": 408,
-  "tokensIn": 77127,
-  "tokensOut": 36863,
-  "llmMs": 1009152,
+  "requestsUsed": 406,
+  "requestsToday": 406,
+  "tokensIn": 77224,
+  "tokensOut": 36777,
+  "llmMs": 1661473,
   "budgetPerRun": 2310,
   "maxRunMinutes": 300
 }
