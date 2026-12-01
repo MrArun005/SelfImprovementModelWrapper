@@ -38,6 +38,9 @@ def plan(profile):
 def status(kaggle, slug):
     r = subprocess.run([kaggle, "kernels", "status", slug], text=True, capture_output=True)
     text = (r.stdout + r.stderr).lower()
+    # a job that does not exist yet comes back as an HTTP error: check that before the "error" state
+    if "404" in text or "not found" in text or "cannot access kernel" in text:
+        return "missing"
     for s in ("complete", "error", "cancel", "running", "queued"):
         if s in text:
             return s
@@ -117,7 +120,12 @@ def main():
                     "machine_shape": kg["machineShape"]}
             Path(d, "kernel-metadata.json").write_text(json.dumps(meta))
             out = subprocess.run([a.kaggle, "kernels", "push", "-p", d], text=True, capture_output=True)
-            print(out.stdout.strip() or out.stderr.strip())
+            msg = out.stdout.strip() or out.stderr.strip()
+            print(msg)
+        if "error" in msg.lower():
+            # e.g. the weekly GPU quota is used up: nothing was started
+            print(f"round {r}: NOT started ({msg})")
+            sys.exit(3)
         print(f"round {r}: started {slug} at commit {commit[:8]}")
         return
     if st in ("queued", "running"):
