@@ -40,6 +40,21 @@ async function setup(cfg, model, deps = {}) {
   return { track, split, llm, messagesFor };
 }
 
+/**
+ * A request that still fails after the client's retries (e.g. an answer that runs past the time limit on a slow CPU)
+ * counts as an empty answer, i.e. a failed attempt, instead of ending the whole job. Counted in the job log.
+ */
+let lostRequests = 0;
+async function chatOrEmpty(llm, messages, opts) {
+  try {
+    return await llm.chat(messages, opts);
+  } catch (err) {
+    lostRequests++;
+    log(`request lost (${lostRequests} so far), counted as a failed attempt: ${String(err.message ?? err).split('\n')[0]}`);
+    return '';
+  }
+}
+
 /** k samples per problem of this shard of the search pool; every sample judged by the train problem's tests. */
 export async function searchShard(cfg, { round, shard, model, out, deps = {} }) {
   const s = cfg.rsi.search;
@@ -62,7 +77,7 @@ export async function searchShard(cfg, { round, shard, model, out, deps = {} }) 
     const passing = [];
     const failing = []; // kept only for preference training (rsi.search.keepFailures)
     for (let k = 0; k < s.samples; k++) {
-      const reply = await llm.chat(messagesFor(task), { temperature: s.temperature, seed: sampleSeed(cfg.llm.seed, cfg.llm.trainSeedRange, 'rsi-search', id, k, round), meta: { kind: 'rsi-search', problemId: id } });
+      const reply = await chatOrEmpty(llm, messagesFor(task), { temperature: s.temperature, seed: sampleSeed(cfg.llm.seed, cfg.llm.trainSeedRange, 'rsi-search', id, k, round), meta: { kind: 'rsi-search', problemId: id } });
       samples++;
       const code = track.extractCode(reply, task);
       if ((await track.judge(code, task)).type === 'pass') passing.push(code);
@@ -99,7 +114,7 @@ export async function examShard(cfg, { modelRound, shard, model, out, deps = {} 
     const task = track.tasks.get(id);
     let passed = 0;
     for (let k = 0; k < e.samples; k++) {
-      const reply = await llm.chat(messagesFor(task), { temperature: e.temperature, seed: sampleSeed(cfg.llm.seed, cfg.llm.trainSeedRange, 'rsi-exam', id, k), meta: { kind: 'rsi-exam', problemId: id } });
+      const reply = await chatOrEmpty(llm, messagesFor(task), { temperature: e.temperature, seed: sampleSeed(cfg.llm.seed, cfg.llm.trainSeedRange, 'rsi-exam', id, k), meta: { kind: 'rsi-exam', problemId: id } });
       if ((await track.judge(track.extractCode(reply, task), task)).type === 'pass') passed++;
     }
     rows.push({ modelRound, problemId: id, samples: e.samples, passed, model });

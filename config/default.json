@@ -2005,7 +2005,8 @@
     "rsi-cpu": {
       "about": "CPU-only continuation of the best model (rsi-grpo-chain round 5): per round 5 Kaggle CPU jobs sample and judge, 1 CPU job does policy-gradient training (advantage-weighted, from the previous adapter), and CPU jobs sit the same 400-problem exam. No GPU quota.",
       "llm": {
-        "maxTokens": 768
+        "maxTokens": 768,
+        "requestTimeoutMs": 600000
       },
       "tracks": {
         "apps": {
