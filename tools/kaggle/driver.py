@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import subprocess
+import time
 import sys
 import tempfile
 from pathlib import Path
@@ -35,17 +36,22 @@ def plan(profile):
     return dict(line.split("=", 1) for line in out.strip().splitlines())
 
 
-def status(kaggle, slug):
-    r = subprocess.run([kaggle, "kernels", "status", slug], text=True, capture_output=True)
-    text = (r.stdout + r.stderr).lower()
-    # a job that does not exist yet comes back as an HTTP error: check that before the "error" state
-    if "404" in text or "not found" in text or "cannot access kernel" in text:
-        return "missing"
-    for s in ("complete", "error", "cancel", "running", "queued"):
-        if s in text:
-            return s
-    missing = ("404" in text or "not found" in text or "cannot access kernel" in text)
-    return "missing" if missing else f"unknown: {text.strip()[-200:]}"
+def status(kaggle, slug, tries=6):
+    for i in range(tries):
+        r = subprocess.run([kaggle, "kernels", "status", slug], text=True, capture_output=True)
+        text = (r.stdout + r.stderr).lower()
+        # a rate-limited request ("429 client error") must never read as the job's "error" state: wait and ask again
+        if "429" in text or "too many requests" in text or "rate limit" in text:
+            time.sleep(15 * (i + 1))
+            continue
+        # a job that does not exist yet comes back as an HTTP error: check that before the job states
+        if "404" in text or "not found" in text or "cannot access kernel" in text:
+            return "missing"
+        for s in ("complete", "error", "cancel", "running", "queued"):
+            if f"status.{s}" in text or f'"{s}' in text:
+                return s
+        return f"unknown: {text.strip()[-200:]}"
+    sys.exit(f"{slug}: Kaggle keeps rate-limiting status requests; nothing was started, try again later")
 
 
 def run_py(repo, commit, profile, overrides=""):
