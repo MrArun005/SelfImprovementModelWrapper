@@ -1460,7 +1460,9 @@
     "rlPackages": [
       "trl==0.23.0",
       "datasets==4.1.1"
-    ]
+    ],
+    "cpuJobs": 5,
+    "cpuParallel": 4
   },
   "profiles": {
     "rsi-7b": {
@@ -1997,6 +1999,84 @@
             "gradientCheckpointing": true,
             "logEverySteps": 5
           }
+        }
+      }
+    },
+    "rsi-cpu": {
+      "about": "CPU-only continuation of the best model (rsi-grpo-chain round 5): per round 5 Kaggle CPU jobs sample and judge, 1 CPU job does policy-gradient training (advantage-weighted, from the previous adapter), and CPU jobs sit the same 400-problem exam. No GPU quota.",
+      "llm": {
+        "maxTokens": 768
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-cpu-r",
+        "startFrom": "sic-rsigrpoc-r5"
+      },
+      "rsi": {
+        "trainer": "awr",
+        "track": "apps",
+        "stateDir": "rsi-cpu",
+        "reportFile": "RSI-CPU.md",
+        "modelName": "sic-cpu",
+        "artifactPrefix": "sic-cpu",
+        "evalExtraFromTrain": 0,
+        "maxRounds": 5,
+        "stopAfterNonImproving": 2,
+        "search": {
+          "shards": 20,
+          "samples": 8,
+          "temperature": 0.8,
+          "keepPerProblem": 8,
+          "keepFailures": 8,
+          "maxMinutes": 600,
+          "jobMinutes": 700,
+          "select": {
+            "from": "rsi-grpo-chain",
+            "minPassFraction": 0.125,
+            "maxPassFraction": 0.875,
+            "maxProblems": 400,
+            "seed": 13
+          }
+        },
+        "eval": {
+          "shards": 20,
+          "samples": 10,
+          "temperature": 0.2,
+          "maxMinutes": 600,
+          "jobMinutes": 700
+        },
+        "awr": {
+          "maxSamples": 1500,
+          "maxAdvantage": 3,
+          "seed": 23,
+          "samplesFile": "awr-samples.jsonl",
+          "train": {
+            "learningRate": 0.00001,
+            "gradAccumSteps": 16,
+            "maxSeqTokens": 1536,
+            "maxTrainSeconds": 32400,
+            "dtype": "float32",
+            "gradientCheckpointing": true,
+            "logEverySteps": 5,
+            "maxGradNorm": 1,
+            "threads": 0
+          }
+        },
+        "preregistered": {
+          "registered": "2026-12-01T05:01:00Z",
+          "primaryRound": 3,
+          "hypothesis": "Continuing the best model (GRPO chain round 5) with CPU-only policy-gradient rounds improves it further: the round-3 model of this CPU loop beats its starting model (chain round 5, examined by the same CPU pipeline as model round 0) on the 400-problem exam with a paired 95% bootstrap CI above zero, AND beats round 1's gain. Reported whatever the outcome; a loop that stops before round 3 counts as not confirmed."
         }
       }
     }

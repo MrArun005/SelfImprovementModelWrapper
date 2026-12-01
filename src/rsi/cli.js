@@ -44,7 +44,13 @@ async function setup(cfg, model, deps = {}) {
 export async function searchShard(cfg, { round, shard, model, out, deps = {} }) {
   const s = cfg.rsi.search;
   const { track, split, llm, messagesFor } = await setup(cfg, model, deps);
-  const ids = split.pool.filter((id) => rsiShardOf(id, s.shards) === shard);
+  // rsi.search.select: search only problems another loop recorded as sometimes solved (as GRPO's problem choice)
+  let chosen = split.pool;
+  if (s.select) {
+    const stats = readJsonl(path.join(rootPath(cfg, s.select.from), cfg.rsi.files.searchStats));
+    chosen = grpoProblems(split.pool, split.exam, stats, { ...s.select, seed: s.select.seed + round }).ids;
+  }
+  const ids = chosen.filter((id) => rsiShardOf(id, s.shards) === shard);
   const exam = new Set(split.exam);
   const deadline = (deps.now?.() ?? Date.now()) + s.maxMinutes * MS_PER_MINUTE;
   const rows = [];
@@ -109,6 +115,7 @@ export async function prepareRound(cfg, { round, searchDir, outDir, baseDir, dep
   const rsi = cfg.rsi;
   const ft = cfg.finetune;
   const { track, split, messagesFor } = await setup(cfg, cfg.llm.model, deps);
+  if (rsi.trainer === 'awr') return prepareAwr(cfg, { round, outDir, baseDir, searchDir, split, track, messagesFor, initAdapterDir: deps.initAdapterDir });
   if (rsi.trainer === 'dpo') return prepareDpo(cfg, { round, outDir, baseDir, searchDir, split, track, messagesFor });
   if (rsi.trainer === 'grpo') return prepareGrpo(cfg, { round, outDir, baseDir, track, split, messagesFor, initAdapterDir: deps.initAdapterDir });
   const files = rsiFiles(cfg);
@@ -168,6 +175,49 @@ export function preferencePairs(rows, { pool, exam, maxPairs, pairsPerProblem, s
     for (let k = 0; k < Math.min(pairsPerProblem, e.pass.length, e.fail.length); k++) pairs.push({ problemId, chosen: e.pass[k], rejected: e.fail[k] });
   }
   return seededShuffle(pairs, seed).slice(0, maxPairs);
+}
+
+/**
+ * Policy-gradient samples from one round of search (pure, tested): each kept attempt gets the advantage
+ * (reward - p) / sqrt(p (1 - p)) of its problem, where p is the problem's pass rate in that search; problems the model
+ * always or never solved carry no signal and are skipped. Passing attempts come first, then the cap applies.
+ */
+export function advantageSamples(rows, { pool, exam, maxSamples, maxAdvantage, seed }) {
+  const poolSet = new Set(pool);
+  const examSet = new Set(exam);
+  const rate = new Map(rows.filter((r) => r.kind === 'stat').map((r) => [r.problemId, r.passFraction]));
+  const out = [];
+  for (const r of rows) {
+    if (r.kind !== 'solution' && r.kind !== 'failure') continue;
+    if (examSet.has(r.problemId) || !poolSet.has(r.problemId) || typeof r.code !== 'string') continue;
+    const p = rate.get(r.problemId);
+    if (!(p > 0 && p < 1)) continue;
+    const reward = r.kind === 'solution' ? 1 : 0;
+    const a = (reward - p) / Math.sqrt(p * (1 - p));
+    out.push({ problemId: r.problemId, code: r.code, advantage: Math.max(-maxAdvantage, Math.min(maxAdvantage, a)) });
+  }
+  return seededShuffle(out, seed).slice(0, maxSamples);
+}
+
+async function prepareAwr(cfg, { round, outDir, baseDir, searchDir, split, track, messagesFor, initAdapterDir }) {
+  const ft = cfg.finetune;
+  const w = cfg.rsi.awr;
+  const samples = advantageSamples(jsonlIn(searchDir), { pool: split.pool, exam: split.exam, ...w, seed: w.seed + round });
+  fs.mkdirSync(outDir, { recursive: true });
+  const file = path.join(outDir, w.samplesFile);
+  fs.writeFileSync(file, samples.map((x) => JSON.stringify({ problemId: x.problemId, messages: messagesFor(track.tasks.get(x.problemId)),
+    completion: completionFor(x.code, ft.completionFence), advantage: x.advantage })).join('\n') + (samples.length ? '\n' : ''));
+  const manifest = { round, trainer: 'awr', examples: samples.length, problems: new Set(samples.map((x) => x.problemId)).size,
+    positive: samples.filter((x) => x.advantage > 0).length, hardProblems: 0, examLeaks: 0, continuedFromPreviousRound: Boolean(initAdapterDir),
+    baseModel: ft.baseModel, baseRevision: ft.baseRevision };
+  writeJson(path.join(outDir, ft.settingsFile), {
+    ...w.train, seed: ft.seed + round, baseDir: path.resolve(baseDir), samplesFile: path.resolve(file), initAdapterDir: initAdapterDir ? path.resolve(initAdapterDir) : null,
+    adapterDir: path.resolve(outDir, ft.adapterDir), metricsFile: path.resolve(outDir, ft.metricsFile),
+    mergedDir: path.resolve(outDir, ft.mergedDir), mergedDtype: ft.mergedDtype, dtype: w.train.dtype,
+  });
+  writeJson(path.join(outDir, ft.manifestFile), manifest);
+  log(`rsi round ${round} AWR samples: ${JSON.stringify(manifest)}`);
+  return manifest;
 }
 
 async function prepareDpo(cfg, { round, outDir, baseDir, searchDir, split, track, messagesFor }) {

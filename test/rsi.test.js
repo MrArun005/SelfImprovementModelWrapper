@@ -210,3 +210,17 @@ test('DPO pairs: a passing and a failing attempt at the same practice problem; n
   const p = preferencePairs(rows, { pool: ['a', 'b', 'c', 'e'], exam: ['e'], maxPairs: 10, pairsPerProblem: 1, seed: 1 });
   assert.deepEqual(p, [{ problemId: 'a', chosen: 'good-a', rejected: 'bad-a' }]);
 });
+
+test('policy-gradient samples: advantage = (reward - p) / sd of the problem; always/never-solved problems and exam skipped', async () => {
+  const { advantageSamples } = await import('../src/rsi/cli.js');
+  const rows = [
+    { kind: 'stat', problemId: 'a', passFraction: 0.25 }, { kind: 'solution', problemId: 'a', code: 'ok' }, { kind: 'failure', problemId: 'a', code: 'no' },
+    { kind: 'stat', problemId: 'b', passFraction: 1 }, { kind: 'solution', problemId: 'b', code: 'ok' },
+    { kind: 'stat', problemId: 'e', passFraction: 0.5 }, { kind: 'solution', problemId: 'e', code: 'ok' },
+  ];
+  const s = advantageSamples(rows, { pool: ['a', 'b', 'e'], exam: ['e'], maxSamples: 10, maxAdvantage: 3, seed: 1 });
+  const byCode = Object.fromEntries(s.map((x) => [x.code, x.advantage]));
+  assert.equal(s.length, 2);
+  assert.ok(Math.abs(byCode.ok - 0.75 / Math.sqrt(0.1875)) < 1e-9);
+  assert.ok(Math.abs(byCode.no + 0.25 / Math.sqrt(0.1875)) < 1e-9);
+});

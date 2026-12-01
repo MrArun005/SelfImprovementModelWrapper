@@ -737,3 +737,15 @@ model [+3.7, +8.8] (p 0.001), +1.8 over round 4 [+0.3, +3.4] (p 0.026). The seco
 before rounds 4-5 ran (round 5 beats round 3) is **confirmed**: +2.4 pts [+0.6, +4.3], p 0.014. Trajectory 26.0 ->
 27.3 -> 28.1 -> 29.8 -> 30.5 -> 32.3%. GRPO v2 round 1 (partial credit + adaptive curriculum): 27.8%, +1.8 pts
 [+0.5, +3.1] over the untrained model, about the same as the chain's round 1 (+1.3); v2 continues to its round 3.
+
+## 4af. 1 Dec: GPU quota used up; the best model continues on CPU only (pre-registered)
+
+Kaggle's 30 GPU-hours for the week ran out (GRPO v2 round 2 was refused). Kaggle CPU jobs have no weekly quota (5 at
+once, 12 h each), so `rsi-cpu` continues the best model (GRPO chain round 5, 32.3%) on CPU only
+(`tools/kaggle/cpu_driver.py`, `cpu_round.sh`): per round, 5 jobs sample 8 attempts on each of the ~320 search
+problems that model solves sometimes (from its own round-5 training record) and judge them; 1 job trains with an
+advantage-weighted policy gradient (`tools/finetune/awr.py`: each attempt weighted by (reward - p) / sd of its
+problem, continuing from the previous adapter; the GRPO idea with sampling done beforehand); then 5 jobs sit the same
+400-problem exam. In round 1 the starting model also sits the exam on the same CPU pipeline (model round 0), so every
+comparison in this loop is CPU-vs-CPU. Pre-registered (05:01Z 1 Dec): round 3 beats the starting model with a 95% CI
+above zero and beats round 1's gain.
