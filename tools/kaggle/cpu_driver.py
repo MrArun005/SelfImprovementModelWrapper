@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,7 +66,16 @@ def main():
             jobs[f"{pre}{r}-b{i}"] = {"PHASE": "exam", "SHARD": str(i), "MODEL_ROUND": "0", "needs": [], "sources": [start_src]}
     jobs[tname] = {"PHASE": "train", "needs": [f"{pre}{r}-s{i}" for i in range(n)],
                            "sources": [model_src] + [f"{pre}{r}-s{i}" for i in range(n)]}
-    st = {name: status(a.kaggle, f"{user}/{name}") for name in jobs}
+    # a complete job never changes: remember it, so each step only asks Kaggle about unfinished jobs (Kaggle rate-limits
+    # status requests)
+    done_file = Path(os.environ.get("SIC_KAGGLE_DONE_CACHE", Path.home() / ".cache" / "sic-kaggle-complete.json"))
+    done = set(json.loads(done_file.read_text())) if done_file.exists() else set()
+    st = {}
+    for name in jobs:
+        st[name] = "complete" if name in done else status(a.kaggle, f"{user}/{name}")
+        time.sleep(0 if name in done else 2)
+    done_file.parent.mkdir(parents=True, exist_ok=True)
+    done_file.write_text(json.dumps(sorted(done | {k for k, v in st.items() if v == "complete"})))
     failed = [k for k, v in st.items() if v in ("error", "cancel")]
     if failed and not a.retry:
         print(f"round {r}: failed jobs {failed} (fix, then run with --retry)")
