@@ -729,3 +729,11 @@ answer" for the same problem, from that round's search by the previous round's m
 failures, but sampling (the expensive part) is done by the CPU search shards. The workflow now queues per profile, so
 this loop runs next to rsi-big without interrupting it. Pre-registered (19:01Z): round 3 beats the untrained model with
 a 95% CI above zero and beats round 1's gain.
+
+## 4ae. 1 Dec: second follow-up confirmed: GRPO keeps compounding through round 5
+
+`rsi-grpo-chain` round 4: 30.5% (+4.5 pts over the untrained model). Round 5: **32.3%**, +6.2 pts over the untrained
+model [+3.7, +8.8] (p 0.001), +1.8 over round 4 [+0.3, +3.4] (p 0.026). The second follow-up registered at 18:40Z
+before rounds 4-5 ran (round 5 beats round 3) is **confirmed**: +2.4 pts [+0.6, +4.3], p 0.014. Trajectory 26.0 ->
+27.3 -> 28.1 -> 29.8 -> 30.5 -> 32.3%. GRPO v2 round 1 (partial credit + adaptive curriculum): 27.8%, +1.8 pts
+[+0.5, +3.1] over the untrained model, about the same as the chain's round 1 (+1.3); v2 continues to its round 3.
