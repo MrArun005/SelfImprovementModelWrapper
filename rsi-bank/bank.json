@@ -29,10 +29,11 @@
    "problems": 40
   },
   "sic-bank-4": {
-   "state": "started",
+   "state": "recorded",
    "round": 1,
    "shard": 4,
-   "model": "sic-rsigrpoc-r5"
+   "model": "sic-rsigrpoc-r5",
+   "problems": 56
   },
   "sic-bank-5": {
    "state": "started",
@@ -47,19 +48,32 @@
    "model": "sic-rsigrpoc-r5"
   },
   "sic-bank-7": {
-   "state": "started",
+   "state": "recorded",
    "round": 1,
    "shard": 7,
-   "model": "sic-rsigrpoc-r5"
+   "model": "sic-rsigrpoc-r5",
+   "problems": 29
   },
   "sic-bank-8": {
    "state": "started",
    "round": 2,
    "shard": 0,
    "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-9": {
+   "state": "started",
+   "round": 2,
+   "shard": 1,
+   "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-10": {
+   "state": "started",
+   "round": 2,
+   "shard": 2,
+   "model": "sic-rsigrpoc-r5"
   }
  },
- "next": 9,
+ "next": 11,
  "layout": {
   "start": 8,
   "round": 2,
