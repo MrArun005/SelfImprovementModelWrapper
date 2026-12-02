@@ -278,9 +278,9 @@ jobs:
           if [ "$TRAINER" = "dpo" ]; then
             read -ra RL_PKGS <<< "$(python3 -c "import json; print(' '.join(json.load(open('config/default.json'))['kaggle']['rlPackages']))")"
             "$HOME/.sic-venv/bin/pip" install -q "${RL_PKGS[@]}"
-            "$HOME/.sic-venv/bin/python" tools/finetune/dpo.py --settings "$RUNNER_TEMP/ft/$SETTINGS" 2>&1 | grep -v -i 'warn'
+            PYTHONUNBUFFERED=1 "$HOME/.sic-venv/bin/python" tools/finetune/dpo.py --settings "$RUNNER_TEMP/ft/$SETTINGS" 2>&1 | grep --line-buffered -v -i 'warn'
           else
-            "$HOME/.sic-venv/bin/python" tools/finetune/train.py --settings "$RUNNER_TEMP/ft/$SETTINGS" 2>&1 | grep -v -i 'warn'
+            PYTHONUNBUFFERED=1 "$HOME/.sic-venv/bin/python" tools/finetune/train.py --settings "$RUNNER_TEMP/ft/$SETTINGS" 2>&1 | grep --line-buffered -v -i 'warn'
           fi
       - name: Merge the adapter into the base weights
         env:

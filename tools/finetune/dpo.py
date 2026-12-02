@@ -46,10 +46,20 @@ def main():
     } for r in rows])
 
     class TimeLimit(TrainerCallback):
-        def on_step_end(self, args, state, control, **kw):
+        # checked after every micro-batch too: one optimiser step is gradAccumSteps pairs, which on a CPU runner can
+        # take long enough to overrun the job limit between step ends
+        def _check(self, state, control):
             if time.time() - t0 > s["maxTrainSeconds"]:
                 control.should_training_stop = True
+                control.should_epoch_stop = True
             return control
+
+        def on_step_end(self, args, state, control, **kw):
+            print(f"step {state.global_step}/{state.max_steps} at {time.time() - t0:.0f}s", flush=True)
+            return self._check(state, control)
+
+        def on_substep_end(self, args, state, control, **kw):
+            return self._check(state, control)
 
     model = AutoModelForCausalLM.from_pretrained(s["baseDir"], dtype=getattr(torch, s["dtype"]))
     args = DPOConfig(
