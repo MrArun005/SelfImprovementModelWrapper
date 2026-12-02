@@ -2106,7 +2106,89 @@
         "kernelPrefix": "sic-bank-",
         "startFrom": "sic-rsigrpoc-r5",
         "cpuJobs": 5,
-        "cpuJobsAtOnce": 5
+        "cpuJobsAtOnce": 5,
+        "priorityJobs": [
+          {
+            "name": "sic-7bexam-0",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "0",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-1",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "1",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-2",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "2",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-3",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "3",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-4",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "4",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-5",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "5",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-6",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "6",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-7",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "7",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-8",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "8",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          },
+          {
+            "name": "sic-7bexam-9",
+            "profile": "rsi-7b-exam",
+            "PHASE": "exam",
+            "SHARD": "9",
+            "MODEL_ROUND": "0",
+            "MODEL_SRC": "ollama"
+          }
+        ]
       },
       "rsi": {
         "track": "apps",
@@ -2126,6 +2208,47 @@
       },
       "replace": [
         "rsi.search"
+      ]
+    },
+    "rsi-7b-exam": {
+      "about": "Baseline: the untrained Qwen2.5-Coder-7B sits the same 400-problem APPS exam as the 1.5B loops (same split, 10 attempts per problem at temperature 0.2), on Kaggle CPU jobs, to know its true starting point before any 7B GRPO on TPU. Measurement only: no training.",
+      "llm": {
+        "model": "qwen2.5-coder:7b",
+        "maxTokens": 768,
+        "requestTimeoutMs": 1800000
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "cpuJobs": 10
+      },
+      "rsi": {
+        "track": "apps",
+        "stateDir": "rsi-7b-exam",
+        "reportFile": "RSI-7B-EXAM.md",
+        "modelName": "sic-7b-exam",
+        "artifactPrefix": "sic-7b-exam",
+        "evalExtraFromTrain": 0,
+        "eval": {
+          "shards": 40,
+          "samples": 10,
+          "temperature": 0.2,
+          "maxMinutes": 660,
+          "jobMinutes": 700
+        }
+      },
+      "replace": [
+        "rsi.eval"
       ]
     }
   }

@@ -28,6 +28,22 @@ from driver import sh, status  # noqa: E402
 from cpu_driver import run_py  # noqa: E402
 
 
+def push(a, kg, user, commit, name, env, sources):
+    """Start one Kaggle CPU job running tools/kaggle/cpu_round.sh with env; False if Kaggle refused it."""
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "run.py").write_text(run_py(kg["repoUrl"], commit, env))
+        Path(d, "kernel-metadata.json").write_text(json.dumps({
+            "id": f"{user}/{name}", "title": name, "code_file": "run.py", "language": "python", "kernel_type": "script",
+            "is_private": True, "enable_gpu": False, "enable_tpu": False, "enable_internet": True,
+            "dataset_sources": [], "competition_sources": [], "kernel_sources": [f"{user}/{s}" for s in sources]}))
+        out = subprocess.run([a.kaggle, "kernels", "push", "-p", d], text=True, capture_output=True)
+    msg = (out.stdout + out.stderr).strip()
+    if "error" in msg.lower():
+        print(f"{name}: not started ({msg.splitlines()[-1][:160]})")
+        return False
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="rsi-bank")
@@ -56,19 +72,25 @@ def main():
 
     # 2. record finished jobs
     recorded = []
+    touched = {state_dir}
     for name, j in bank["jobs"].items():
         if j["state"] != "complete":
             continue
+        exam = j.get("kind") == "exam"
         with tempfile.TemporaryDirectory() as d:
-            sh(a.kaggle, "kernels", "output", f"{user}/{name}", "-p", d, "--file-pattern", r"search/.*\.jsonl$")
+            sh(a.kaggle, "kernels", "output", f"{user}/{name}", "-p", d, "--file-pattern",
+               r"exam/.*\.jsonl$" if exam else r"search/.*\.jsonl$")
             stats = []
             for f in Path(d).rglob("*.jsonl"):
                 for line in f.read_text().splitlines():
                     if line.strip():
                         r = json.loads(line)
-                        if r.get("kind") == "stat":
+                        if exam or r.get("kind") == "stat":
                             stats.append({**r, "job": name})
-        with open(state_dir / "search.jsonl", "a", encoding="utf-8") as out:
+        out_dir = ROOT / cfg["profiles"][j["profile"]]["rsi"]["stateDir"] if exam else state_dir
+        out_dir.mkdir(parents=True, exist_ok=True)
+        touched.add(out_dir)
+        with open(out_dir / ("exam.jsonl" if exam else "search.jsonl"), "a", encoding="utf-8") as out:
             for r in stats:
                 out.write(json.dumps(r) + "\n")
         j["state"], j["problems"] = "recorded", len(stats)
@@ -78,6 +100,19 @@ def main():
     running = sum(1 for j in bank["jobs"].values() if j["state"] == "started")
     commit = sh("git", "rev-parse", "origin/main").strip()
     started = []
+    # queued one-off jobs (kaggle.priorityJobs, e.g. examining another model) take free slots before bank jobs
+    for pj in kg.get("priorityJobs", []):
+        if running >= kg["cpuJobsAtOnce"]:
+            break
+        if pj["name"] in bank["jobs"]:
+            continue
+        env = {"SIC_PROFILE": pj["profile"], "ROUND": "1",
+               **{k: v for k, v in pj.items() if k not in ("name", "profile", "sources")}}
+        if not push(a, kg, user, commit, pj["name"], env, pj.get("sources", [])):
+            break
+        bank["jobs"][pj["name"]] = {"state": "started", "kind": pj["PHASE"], "profile": pj["profile"]}
+        running += 1
+        started.append(pj["name"])
     while running < kg["cpuJobsAtOnce"]:
         k = bank["next"]
         # a layout change (shards / jobs per pass) starts a fresh pass at a new sampling round, so the new shard
@@ -91,16 +126,7 @@ def main():
         name = f"{pre}{k}"
         env = {"SIC_PROFILE": a.profile, "PHASE": "search", "ROUND": str(sampling_round), "SHARD": str(shard),
                "MODEL_SRC": "/kaggle/input"}
-        with tempfile.TemporaryDirectory() as d:
-            Path(d, "run.py").write_text(run_py(kg["repoUrl"], commit, env))
-            Path(d, "kernel-metadata.json").write_text(json.dumps({
-                "id": f"{user}/{name}", "title": name, "code_file": "run.py", "language": "python", "kernel_type": "script",
-                "is_private": True, "enable_gpu": False, "enable_tpu": False, "enable_internet": True,
-                "dataset_sources": [], "competition_sources": [], "kernel_sources": [f"{user}/{kg['startFrom']}"]}))
-            out = subprocess.run([a.kaggle, "kernels", "push", "-p", d], text=True, capture_output=True)
-        msg = (out.stdout + out.stderr).strip()
-        if "error" in msg.lower():
-            print(f"{name}: not started ({msg.splitlines()[-1][:160]})")
+        if not push(a, kg, user, commit, name, env, [kg["startFrom"]]):
             break  # e.g. all CPU slots busy with other work: try again next step
         bank["jobs"][name] = {"state": "started", "round": sampling_round, "shard": shard, "model": kg["startFrom"]}
         bank["next"] = k + 1
@@ -109,7 +135,7 @@ def main():
 
     bank_file.write_text(json.dumps(bank, indent=1) + "\n")
     if recorded or started:
-        sh("git", "add", "--", str(state_dir.relative_to(ROOT)))
+        sh("git", "add", "--", *sorted(str(t.relative_to(ROOT)) for t in touched))
         sh("git", "commit", "-q", "-m", f"{a.profile}: recorded {len(recorded)}, started {len(started)} (Kaggle CPU)")
         for ref in ("main", sh("git", "rev-parse", "--abbrev-ref", "HEAD").strip()):
             for _ in range(4):
@@ -119,7 +145,7 @@ def main():
     states = {}
     for j in bank["jobs"].values():
         states[j["state"]] = states.get(j["state"], 0) + 1
-    total = sum(j.get("problems", 0) for j in bank["jobs"].values())
+    total = sum(j.get("problems", 0) for j in bank["jobs"].values() if j.get("kind") != "exam")
     print(f"bank: {states}; recorded {recorded}; started {started}; problems banked so far {total}")
 
 

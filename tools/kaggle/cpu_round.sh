@@ -2,7 +2,8 @@
 # One step of a CPU-only self-improvement round in a Kaggle CPU job (no GPU quota used). The driver
 # (tools/kaggle/cpu_driver.py) runs, per round: 5 "search" jobs in parallel, then 1 "train" job, then the "exam" jobs.
 #   env: SIC_PROFILE, PHASE (search|train|exam), ROUND, SHARD (search/exam), MODEL_ROUND (exam: which model sits it),
-#        MODEL_SRC (Kaggle input dir holding the model this step uses: out/model.gguf and out/adapter)
+#        MODEL_SRC (Kaggle input dir holding the model this step uses: out/model.gguf and out/adapter; "ollama" = the
+#        profile's base model as published, untrained)
 # Writes /kaggle/working/out: search/*.jsonl | train/{manifest,train-metrics}.json + model.gguf + adapter | exam/*.jsonl.
 # Model-written code only runs in src/judge's sandbox.
 set -euo pipefail
@@ -36,11 +37,15 @@ if [ "$PHASE" = "search" ] || [ "$PHASE" = "exam" ]; then
   OLLAMA_NUM_PARALLEL="$(cfgv cpuParallel)" OLLAMA_CONTEXT_LENGTH="$C_ollama_context_length" nohup "$OLLAMA" serve > "$OUT/logs/ollama.log" 2>&1 &
   for _ in $(seq 90); do curl -fs 127.0.0.1:11434/api/version > /dev/null && break; sleep 2; done
   "$OLLAMA" pull "$C_model" > "$OUT/logs/pull.log" 2>&1
-  gguf="$(find_one "$MODEL_SRC" "$C_ft_model_gguf")"
-  [ -n "$gguf" ] || { echo "no $C_ft_model_gguf under $MODEL_SRC"; exit 1; }
-  NAME="sic-cpu-m"
-  { echo "FROM $gguf"; "$OLLAMA" show --modelfile "$C_model" | grep -v '^FROM '; } > "$T/Modelfile"
-  "$OLLAMA" create "$NAME" -f "$T/Modelfile" > /dev/null
+  if [ "$MODEL_SRC" = "ollama" ]; then
+    NAME="$C_model"  # the untrained base model as published (e.g. to examine another model size)
+  else
+    gguf="$(find_one "$MODEL_SRC" "$C_ft_model_gguf")"
+    [ -n "$gguf" ] || { echo "no $C_ft_model_gguf under $MODEL_SRC"; exit 1; }
+    NAME="sic-cpu-m"
+    { echo "FROM $gguf"; "$OLLAMA" show --modelfile "$C_model" | grep -v '^FROM '; } > "$T/Modelfile"
+    "$OLLAMA" create "$NAME" -f "$T/Modelfile" > /dev/null
+  fi
   # this job's share of the round: config shards split evenly over kaggle.cpuJobs jobs, one client each
   PER="$(SIC_PHASE="$PHASE" node -e 'import("./src/config.js").then(({loadConfig})=>{const c=loadConfig();const n=process.env.SIC_PHASE==="search"?c.rsi.search.shards:c.rsi.eval.shards;console.log(n/c.kaggle.cpuJobs)})')"
   pids=()
