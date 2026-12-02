@@ -2083,6 +2083,50 @@
           "hypothesis": "Continuing the best model (GRPO chain round 5) with CPU-only policy-gradient rounds improves it further: the round-3 model of this CPU loop beats its starting model (chain round 5, examined by the same CPU pipeline as model round 0) on the 400-problem exam with a paired 95% bootstrap CI above zero, AND beats round 1's gain. Reported whatever the outcome; a loop that stops before round 3 counts as not confirmed."
         }
       }
+    },
+    "rsi-bank": {
+      "about": "Attempt bank on Kaggle CPU jobs (all 5 slots, around the clock): the best model (GRPO chain round 5) attempts every practice problem 8 times at temperature 0.8 and the judge scores each attempt. Stats are committed here; attempted code stays in the Kaggle job outputs. Feeds later training (GRPO problem choice, DPO pairs, AWR samples). No training, no exam, no GPU.",
+      "llm": {
+        "maxTokens": 768,
+        "requestTimeoutMs": 600000
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-bank-",
+        "startFrom": "sic-rsigrpoc-r5",
+        "cpuJobs": 60,
+        "cpuJobsAtOnce": 5
+      },
+      "rsi": {
+        "track": "apps",
+        "stateDir": "rsi-bank",
+        "reportFile": "RSI-BANK.md",
+        "modelName": "sic-bank",
+        "artifactPrefix": "sic-bank",
+        "search": {
+          "shards": 240,
+          "samples": 8,
+          "temperature": 0.8,
+          "keepPerProblem": 8,
+          "keepFailures": 8,
+          "maxMinutes": 640,
+          "jobMinutes": 700
+        }
+      },
+      "replace": [
+        "rsi.search"
+      ]
     }
   }
 }
