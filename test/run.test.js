@@ -109,7 +109,9 @@ test('promptOptimizer flag off: optimizer never called, output identical to a ru
     assert.fail(`${k} differs at line ${i + 1}:\n  off:   ${String(a[i]).slice(0, 300)}\n  plain: ${String(b[i]).slice(0, 300)}`);
   }
   assert.deepEqual(off.files, plain.files);
-  assert.deepEqual(off.summary, plain.summary);
+  // timings in the summary vary with machine load: compare everything else
+  const timeless = (x) => JSON.parse(JSON.stringify(x).replace(/"(durationMs|llmMs)":\s*\d+(\.\d+)?/g, '"$1":0'));
+  assert.deepEqual(timeless(off.summary), timeless(plain.summary));
   assert.ok(!off.calls.some((c) => c.meta.kind === 'evolve'));
 });
 
