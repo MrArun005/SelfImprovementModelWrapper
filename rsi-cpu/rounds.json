@@ -1,0 +1,61 @@
+[
+  {
+    "round": 1,
+    "runId": "kaggle-cpu:sic-cpu-r1",
+    "ts": "2026-12-02T02:06:58.169Z",
+    "searchModel": "sic-cpu-m",
+    "search": {
+      "problems": 319,
+      "solved": 293,
+      "meanPassFraction": 0.6057993730407524,
+      "solutionsKept": 1192
+    },
+    "data": {
+      "round": 1,
+      "trainer": "awr",
+      "examples": 1500,
+      "problems": 220,
+      "positive": 752,
+      "hardProblems": 0,
+      "examLeaks": 0,
+      "continuedFromPreviousRound": true,
+      "baseModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "baseRevision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "train": {
+      "trainer": "awr",
+      "samples": 1500,
+      "samplesSeen": 584,
+      "skippedTooLong": 0,
+      "steps": 36,
+      "lossFirst": 0.01127,
+      "lossLast": -0.03906,
+      "stopped": "time-limit",
+      "secondsTotal": 32430.5
+    },
+    "exam": {
+      "problems": 400,
+      "passAt1": 0.31824999999999987
+    },
+    "vsBase": {
+      "n": 400,
+      "a": 0.32299999999999995,
+      "b": 0.3182499999999999,
+      "estimate": -0.004750000000000002,
+      "low": -0.021000000000000005,
+      "high": 0.012499999999999994,
+      "pValue": 0.5637181409295352,
+      "significant": false
+    },
+    "vsPrevious": {
+      "n": 400,
+      "a": 0.32299999999999995,
+      "b": 0.3182499999999999,
+      "estimate": -0.004750000000000002,
+      "low": -0.021506249999999998,
+      "high": 0.011256249999999962,
+      "pValue": 0.5757121439280359,
+      "significant": false
+    }
+  }
+]
