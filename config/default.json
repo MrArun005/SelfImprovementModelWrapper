@@ -2105,7 +2105,7 @@
       "kaggle": {
         "kernelPrefix": "sic-bank-",
         "startFrom": "sic-rsigrpoc-r5",
-        "cpuJobs": 60,
+        "cpuJobs": 5,
         "cpuJobsAtOnce": 5
       },
       "rsi": {
@@ -2115,7 +2115,7 @@
         "modelName": "sic-bank",
         "artifactPrefix": "sic-bank",
         "search": {
-          "shards": 240,
+          "shards": 20,
           "samples": 8,
           "temperature": 0.8,
           "keepPerProblem": 8,

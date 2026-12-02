@@ -9,7 +9,7 @@ Idempotent; run it every couple of hours. Each step:
   2. for each newly finished job, downloads its outputs and appends the per-problem stats to <stateDir>/search.jsonl
      (attempted code stays in the job's Kaggle output, which later jobs mount),
   3. starts the next bank jobs until kaggle.cpuJobsAtOnce are running. Jobs walk over the profile's search shards in
-     passes (pass p uses sampling round p, so a new pass draws fresh attempts).
+     passes, each pass at a new sampling round (fresh attempts); one job takes rsi.search.shards / kaggle.cpuJobs shards.
 State (which jobs exist and which are recorded) lives in <stateDir>/bank.json, committed with the stats.
 The token comes from the environment and is never written anywhere.
 """
@@ -80,7 +80,14 @@ def main():
     started = []
     while running < kg["cpuJobsAtOnce"]:
         k = bank["next"]
-        sampling_round, shard = k // jobs_per_pass + 1, k % jobs_per_pass
+        # a layout change (shards / jobs per pass) starts a fresh pass at a new sampling round, so the new shard
+        # mapping never mixes with the old one inside a round
+        lay = bank.setdefault("layout", {"start": 0, "round": 1, "jobsPerPass": jobs_per_pass})
+        if lay["jobsPerPass"] != jobs_per_pass:
+            done_rounds = lay["round"] + (k - lay["start"] + lay["jobsPerPass"] - 1) // lay["jobsPerPass"]
+            lay = bank["layout"] = {"start": k, "round": done_rounds, "jobsPerPass": jobs_per_pass}
+        sampling_round = lay["round"] + (k - lay["start"]) // jobs_per_pass
+        shard = (k - lay["start"]) % jobs_per_pass
         name = f"{pre}{k}"
         env = {"SIC_PROFILE": a.profile, "PHASE": "search", "ROUND": str(sampling_round), "SHARD": str(shard),
                "MODEL_SRC": "/kaggle/input"}

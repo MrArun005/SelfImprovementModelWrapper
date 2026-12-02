@@ -52,5 +52,10 @@
    "model": "sic-rsigrpoc-r5"
   }
  },
- "next": 8
+ "next": 8,
+ "layout": {
+  "start": 0,
+  "round": 1,
+  "jobsPerPass": 60
+ }
 }
