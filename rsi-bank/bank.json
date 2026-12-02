@@ -36,16 +36,18 @@
    "problems": 56
   },
   "sic-bank-5": {
-   "state": "started",
+   "state": "recorded",
    "round": 1,
    "shard": 5,
-   "model": "sic-rsigrpoc-r5"
+   "model": "sic-rsigrpoc-r5",
+   "problems": 40
   },
   "sic-bank-6": {
-   "state": "started",
+   "state": "recorded",
    "round": 1,
    "shard": 6,
-   "model": "sic-rsigrpoc-r5"
+   "model": "sic-rsigrpoc-r5",
+   "problems": 31
   },
   "sic-bank-7": {
    "state": "recorded",
@@ -71,6 +73,16 @@
    "round": 2,
    "shard": 2,
    "model": "sic-rsigrpoc-r5"
+  },
+  "sic-7bexam-0": {
+   "state": "started",
+   "kind": "exam",
+   "profile": "rsi-7b-exam"
+  },
+  "sic-7bexam-1": {
+   "state": "started",
+   "kind": "exam",
+   "profile": "rsi-7b-exam"
   }
  },
  "next": 11,
