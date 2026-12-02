@@ -1,0 +1,35 @@
+{
+ "jobs": {
+  "sic-bank-0": {
+   "state": "started",
+   "round": 1,
+   "shard": 0,
+   "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-1": {
+   "state": "started",
+   "round": 1,
+   "shard": 1,
+   "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-2": {
+   "state": "started",
+   "round": 1,
+   "shard": 2,
+   "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-3": {
+   "state": "started",
+   "round": 1,
+   "shard": 3,
+   "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-4": {
+   "state": "started",
+   "round": 1,
+   "shard": 4,
+   "model": "sic-rsigrpoc-r5"
+  }
+ },
+ "next": 5
+}
