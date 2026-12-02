@@ -114,5 +114,63 @@
       "pValue": 0.2978510744627686,
       "significant": false
     }
+  },
+  {
+    "round": 3,
+    "runId": "46862145955",
+    "ts": "2026-12-02T17:18:23.606Z",
+    "searchModel": "sic-rsidpo-r2",
+    "search": {
+      "problems": 2003,
+      "solved": 803,
+      "meanPassFraction": 0.23140289565651523,
+      "solutionsKept": 1432
+    },
+    "data": {
+      "round": 3,
+      "trainer": "dpo",
+      "examples": 400,
+      "problems": 400,
+      "hardProblems": 0,
+      "examLeaks": 0,
+      "baseModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "baseRevision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "train": {
+      "trainer": "dpo",
+      "pairs": 400,
+      "steps": 50,
+      "pairsSeen": 400,
+      "lossFirst": 0.6989,
+      "lossLast": 0.6773,
+      "rewardAccuracyLast": 0.625,
+      "stopped": "finished",
+      "secondsTotal": 9000.8,
+      "trainRuntime": 8998.9398
+    },
+    "exam": {
+      "problems": 400,
+      "passAt1": 0.27449999999999997
+    },
+    "vsBase": {
+      "n": 400,
+      "a": 0.2634999999999999,
+      "b": 0.2744999999999999,
+      "estimate": 0.011000000000000001,
+      "low": -0.0027562499999999935,
+      "high": 0.025249999999999995,
+      "pValue": 0.10794602698650675,
+      "significant": false
+    },
+    "vsPrevious": {
+      "n": 400,
+      "a": 0.2782500000000001,
+      "b": 0.2744999999999999,
+      "estimate": -0.0037499999999999977,
+      "low": -0.020256249999999996,
+      "high": 0.012500000000000002,
+      "pValue": 0.6776611694152923,
+      "significant": false
+    }
   }
 ]
