@@ -76,9 +76,10 @@
    "model": "sic-rsigrpoc-r5"
   },
   "sic-7bexam-0": {
-   "state": "started",
+   "state": "recorded",
    "kind": "exam",
-   "profile": "rsi-7b-exam"
+   "profile": "rsi-7b-exam",
+   "problems": 42
   },
   "sic-7bexam-1": {
    "state": "recorded",
@@ -92,6 +93,11 @@
    "profile": "rsi-7b-exam"
   },
   "sic-7bexam-3": {
+   "state": "started",
+   "kind": "exam",
+   "profile": "rsi-7b-exam"
+  },
+  "sic-7bexam-4": {
    "state": "started",
    "kind": "exam",
    "profile": "rsi-7b-exam"
