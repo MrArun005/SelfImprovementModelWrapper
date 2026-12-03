@@ -132,9 +132,10 @@
    "problems": 35
   },
   "sic-7bexam-9": {
-   "state": "started",
+   "state": "recorded",
    "kind": "exam",
-   "profile": "rsi-7b-exam"
+   "profile": "rsi-7b-exam",
+   "problems": 45
   },
   "sic-bank-11": {
    "state": "started",
@@ -159,9 +160,15 @@
    "round": 3,
    "shard": 1,
    "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-15": {
+   "state": "started",
+   "round": 3,
+   "shard": 2,
+   "model": "sic-rsigrpoc-r5"
   }
  },
- "next": 15,
+ "next": 16,
  "layout": {
   "start": 8,
   "round": 2,
