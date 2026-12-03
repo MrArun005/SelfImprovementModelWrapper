@@ -88,9 +88,10 @@
    "problems": 44
   },
   "sic-7bexam-2": {
-   "state": "started",
+   "state": "recorded",
    "kind": "exam",
-   "profile": "rsi-7b-exam"
+   "profile": "rsi-7b-exam",
+   "problems": 28
   },
   "sic-7bexam-3": {
    "state": "started",
@@ -98,6 +99,11 @@
    "profile": "rsi-7b-exam"
   },
   "sic-7bexam-4": {
+   "state": "started",
+   "kind": "exam",
+   "profile": "rsi-7b-exam"
+  },
+  "sic-7bexam-5": {
    "state": "started",
    "kind": "exam",
    "profile": "rsi-7b-exam"
