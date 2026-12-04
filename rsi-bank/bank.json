@@ -220,10 +220,11 @@
    "model": "sic-rsigrpoc-r5"
   },
   "sic-bank-23": {
-   "state": "started",
+   "state": "recorded",
    "round": 5,
    "shard": 0,
-   "model": "sic-rsigrpoc-r5"
+   "model": "sic-rsigrpoc-r5",
+   "problems": 414
   },
   "sic-bank-24": {
    "state": "started",
@@ -236,9 +237,15 @@
    "round": 5,
    "shard": 2,
    "model": "sic-rsigrpoc-r5"
+  },
+  "sic-bank-26": {
+   "state": "started",
+   "round": 5,
+   "shard": 3,
+   "model": "sic-rsigrpoc-r5"
   }
  },
- "next": 26,
+ "next": 27,
  "layout": {
   "start": 8,
   "round": 2,
