@@ -2250,6 +2250,106 @@
       "replace": [
         "rsi.eval"
       ]
+    },
+    "rsi-tpu": {
+      "about": "GRPO round 6 of the best model on the Kaggle TPU (8x v5e, Tunix): continues GRPO chain round 5 (its LoRA merged into the base), trains on attempt-bank problems the model solves 1-7 of 8 times, reward = our judge with partial credit; the same job examines round 5 and round 6 on the 400-problem exam on the TPU so the comparison is paired. Exploratory (not pre-registered).",
+      "llm": {
+        "maxTokens": 768,
+        "requestTimeoutMs": 600000
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-tpu-grpo-r",
+        "startFrom": "sic-rsigrpoc-r5"
+      },
+      "rsi": {
+        "trainer": "grpo",
+        "track": "apps",
+        "stateDir": "rsi-tpu",
+        "reportFile": "RSI-TPU.md",
+        "modelName": "sic-tpu",
+        "artifactPrefix": "sic-tpu",
+        "evalExtraFromTrain": 0,
+        "maxRounds": 3,
+        "grpo": {
+          "problemsFrom": "rsi-bank",
+          "minPassFraction": 0.125,
+          "maxPassFraction": 0.875,
+          "maxProblems": 1200,
+          "seed": 301,
+          "judgeConcurrency": 4,
+          "promptsFile": "grpo-prompts.jsonl",
+          "outputDir": "grpo-out",
+          "train": {
+            "learningRate": 0.00002,
+            "beta": 0,
+            "batchSize": 8,
+            "gradAccumSteps": 4,
+            "numGenerations": 8,
+            "maxPromptTokens": 1024,
+            "maxCompletionTokens": 512,
+            "temperature": 0.9,
+            "epochs": 1,
+            "dtype": "float16",
+            "gradientCheckpointing": true,
+            "logEverySteps": 5,
+            "maxTrainSeconds": 16200,
+            "loraRank": 16,
+            "loraAlpha": 32,
+            "loraDropout": 0.05,
+            "targetModules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ]
+          },
+          "rewardMode": "partial",
+          "partialScale": 0.5
+        },
+        "eval": {
+          "shards": 20,
+          "samples": 10,
+          "temperature": 0.2,
+          "maxMinutes": 600,
+          "jobMinutes": 700
+        },
+        "tpu": {
+          "examSamples": 10,
+          "examTemperature": 0.2,
+          "maxCompletionTokens": 768,
+          "trainMaxCompletionTokens": 512,
+          "maxPromptTokens": 1024,
+          "samplerBatch": 64,
+          "promptsPerStep": 8,
+          "numGenerations": 8,
+          "learningRate": 0.00002,
+          "loraRank": 16,
+          "loraAlpha": 32,
+          "sessionSeconds": 31500,
+          "examReserveSeconds": 3600,
+          "smokeSteps": 2,
+          "checkpointEverySteps": 25
+        }
+      },
+      "replace": [
+        "rsi.grpo",
+        "rsi.eval"
+      ]
     }
   }
 }
