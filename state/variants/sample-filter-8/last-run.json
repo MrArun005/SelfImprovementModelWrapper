@@ -1,7 +1,7 @@
 {
-  "runId": "gh47392485886-20261204T175802",
-  "runIndex": 92,
-  "timestamp": "2026-12-04T17:58:02.488Z",
+  "runId": "gh47550882671-20261205T175904",
+  "runIndex": 93,
+  "timestamp": "2026-12-05T17:59:04.582Z",
   "variant": "sample-filter-8",
   "decision": "no-change",
   "baselineMode": false,
@@ -14,21 +14,21 @@
     "discardedLessons": []
   },
   "champion": {
-    "passRate": 0.59,
+    "passRate": 0.58,
     "ciLow": 0.45,
     "ciHigh": 0.72,
     "n": 50,
     "repeats": 2,
-    "sdAcrossRepeats": 0.014142135623730963
+    "sdAcrossRepeats": 0.056568542494923775
   },
   "candidate": null,
   "diff": null,
   "pruned": [],
-  "requestsUsed": 395,
-  "requestsToday": 395,
-  "tokensIn": 73894,
-  "tokensOut": 36221,
-  "llmMs": 1300983,
+  "requestsUsed": 384,
+  "requestsToday": 384,
+  "tokensIn": 71528,
+  "tokensOut": 34467,
+  "llmMs": 941183,
   "budgetPerRun": 2310,
   "maxRunMinutes": 300
 }
