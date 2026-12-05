@@ -2085,7 +2085,7 @@
       }
     },
     "rsi-bank": {
-      "about": "Attempt bank on Kaggle CPU jobs (all 5 slots, around the clock): the best model (GRPO chain round 5) attempts every practice problem 8 times at temperature 0.8 and the judge scores each attempt. Stats are committed here; attempted code stays in the Kaggle job outputs. Feeds later training (GRPO problem choice, DPO pairs, AWR samples). No training, no exam, no GPU.",
+      "about": "Attempt bank on Kaggle CPU jobs (all 5 slots, around the clock): the best model (GRPO chain round 5) attempts every practice problem 8 times at temperature 0.8 and the judge scores each attempt. Stats are committed here; attempted code stays in the Kaggle job outputs. Feeds later training (GRPO problem choice, DPO pairs, AWR samples). No training, no exam, no GPU. Stopped starting new jobs on 2026-12-05 (every practice problem covered ~3 times); running jobs are still recorded.",
       "llm": {
         "maxTokens": 768,
         "requestTimeoutMs": 600000
@@ -2106,7 +2106,7 @@
         "kernelPrefix": "sic-bank-",
         "startFrom": "sic-rsigrpoc-r5",
         "cpuJobs": 5,
-        "cpuJobsAtOnce": 5,
+        "cpuJobsAtOnce": 0,
         "priorityJobs": [
           {
             "name": "sic-7bexam-0",
@@ -2349,6 +2349,51 @@
       "replace": [
         "rsi.grpo",
         "rsi.eval"
+      ]
+    },
+    "rsi-bank7b": {
+      "about": "Attempt bank for the 7B: the untrained Qwen2.5-Coder-7B (46.0% on the exam vs 32.3% for the best 1.5B) attempts every practice problem 8 times on Kaggle CPU jobs, judged by our judge; per-problem pass counts pick the problems GRPO on the 7B (TPU) trains on.",
+      "llm": {
+        "maxTokens": 768,
+        "requestTimeoutMs": 1800000,
+        "model": "qwen2.5-coder:7b"
+      },
+      "tracks": {
+        "apps": {
+          "kinds": [
+            "stdio",
+            "fn"
+          ],
+          "split": {
+            "seed": 20261129,
+            "holdoutSize": 400
+          }
+        }
+      },
+      "kaggle": {
+        "kernelPrefix": "sic-bank7b-",
+        "startFrom": "ollama",
+        "cpuJobs": 25,
+        "cpuJobsAtOnce": 5
+      },
+      "rsi": {
+        "track": "apps",
+        "stateDir": "rsi-bank7b",
+        "reportFile": "RSI-BANK7B.md",
+        "modelName": "sic-bank7b",
+        "artifactPrefix": "sic-bank7b",
+        "search": {
+          "shards": 100,
+          "samples": 8,
+          "temperature": 0.8,
+          "keepPerProblem": 8,
+          "keepFailures": 8,
+          "maxMinutes": 640,
+          "jobMinutes": 700
+        }
+      },
+      "replace": [
+        "rsi.search"
       ]
     }
   }

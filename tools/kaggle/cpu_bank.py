@@ -124,9 +124,11 @@ def main():
         sampling_round = lay["round"] + (k - lay["start"]) // jobs_per_pass
         shard = (k - lay["start"]) % jobs_per_pass
         name = f"{pre}{k}"
+        # startFrom "ollama" = the profile's published base model as is (e.g. the untrained 7B), no mounted model
+        base = kg["startFrom"] == "ollama"
         env = {"SIC_PROFILE": a.profile, "PHASE": "search", "ROUND": str(sampling_round), "SHARD": str(shard),
-               "MODEL_SRC": "/kaggle/input"}
-        if not push(a, kg, user, commit, name, env, [kg["startFrom"]]):
+               "MODEL_SRC": "ollama" if base else "/kaggle/input"}
+        if not push(a, kg, user, commit, name, env, [] if base else [kg["startFrom"]]):
             break  # e.g. all CPU slots busy with other work: try again next step
         bank["jobs"][name] = {"state": "started", "round": sampling_round, "shard": shard, "model": kg["startFrom"]}
         bank["next"] = k + 1
