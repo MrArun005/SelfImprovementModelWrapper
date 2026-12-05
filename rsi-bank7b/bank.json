@@ -1,10 +1,11 @@
 {
  "jobs": {
   "sic-bank7b-0": {
-   "state": "started",
+   "state": "recorded",
    "round": 1,
    "shard": 0,
-   "model": "ollama"
+   "model": "ollama",
+   "problems": 64
   },
   "sic-bank7b-1": {
    "state": "recorded",
@@ -36,9 +37,15 @@
    "round": 1,
    "shard": 5,
    "model": "ollama"
+  },
+  "sic-bank7b-6": {
+   "state": "started",
+   "round": 1,
+   "shard": 6,
+   "model": "ollama"
   }
  },
- "next": 6,
+ "next": 7,
  "layout": {
   "start": 0,
   "round": 1,
