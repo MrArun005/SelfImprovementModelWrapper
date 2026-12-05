@@ -17,9 +17,15 @@
    "round": 1,
    "shard": 2,
    "model": "ollama"
+  },
+  "sic-bank7b-3": {
+   "state": "started",
+   "round": 1,
+   "shard": 3,
+   "model": "ollama"
   }
  },
- "next": 3,
+ "next": 4,
  "layout": {
   "start": 0,
   "round": 1,
