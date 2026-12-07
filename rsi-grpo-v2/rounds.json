@@ -62,5 +62,81 @@
       "pValue": 0.004997501249375313,
       "significant": true
     }
+  },
+  {
+    "round": 2,
+    "runId": "kaggle:arunmallikarjuna/sic-rsigrpo2-r2",
+    "ts": "2026-12-07T01:00:58.614Z",
+    "searchModel": null,
+    "search": {
+      "problems": 432,
+      "solved": 406,
+      "meanPassFraction": 0.5315393518518519,
+      "solutionsKept": 0
+    },
+    "data": {
+      "round": 2,
+      "trainer": "grpo",
+      "continuedFromPreviousRound": true,
+      "examples": 433,
+      "problems": 433,
+      "hardProblems": 433,
+      "problemsFromRecord": true,
+      "examLeaks": 0,
+      "baseModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "baseRevision": "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    },
+    "train": {
+      "trainer": "grpo",
+      "problems": 433,
+      "continuedFrom": true,
+      "steps": 108,
+      "answersJudged": 3456,
+      "answersPassed": 1837,
+      "passRateDuringTraining": 0.5315,
+      "rewardFirst": 0.5403571605682373,
+      "rewardLast": 0.4931609630584717,
+      "lossFirst": -0.0213,
+      "lossLast": null,
+      "stopped": "finished",
+      "secondsTotal": 7452.8,
+      "trainRuntime": 7445.8396
+    },
+    "exam": {
+      "problems": 400,
+      "passAt1": 0.28125000000000006
+    },
+    "vsBase": {
+      "n": 400,
+      "a": 0.25999999999999984,
+      "b": 0.28125000000000006,
+      "estimate": 0.02125,
+      "low": 0.004250000000000001,
+      "high": 0.03775624999999997,
+      "pValue": 0.01699150424787606,
+      "significant": true
+    },
+    "vsPrevious": {
+      "n": 400,
+      "a": 0.27774999999999994,
+      "b": 0.28125000000000006,
+      "estimate": 0.003499999999999998,
+      "low": -0.008749999999999997,
+      "high": 0.01550624999999997,
+      "pValue": 0.5487256371814093,
+      "significant": false
+    },
+    "vsRound": {
+      "1": {
+        "n": 400,
+        "a": 0.27774999999999994,
+        "b": 0.28125000000000006,
+        "estimate": 0.003499999999999998,
+        "low": -0.008506249999999991,
+        "high": 0.01574999999999999,
+        "pValue": 0.5297351324337831,
+        "significant": false
+      }
+    }
   }
 ]
