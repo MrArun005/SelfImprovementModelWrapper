@@ -225,10 +225,11 @@
    "problems": 92
   },
   "sic-bank7b-32": {
-   "state": "started",
+   "state": "recorded",
    "round": 2,
    "shard": 7,
-   "model": "ollama"
+   "model": "ollama",
+   "problems": 82
   },
   "sic-bank7b-33": {
    "state": "started",
@@ -253,9 +254,15 @@
    "round": 2,
    "shard": 11,
    "model": "ollama"
+  },
+  "sic-bank7b-37": {
+   "state": "started",
+   "round": 2,
+   "shard": 12,
+   "model": "ollama"
   }
  },
- "next": 37,
+ "next": 38,
  "layout": {
   "start": 0,
   "round": 1,
