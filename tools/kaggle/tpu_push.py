@@ -50,7 +50,7 @@ def main():
         Path(d, "run.py").write_text(run_py(kg["repoUrl"], commit, env))
         Path(d, "kernel-metadata.json").write_text(json.dumps({
             "id": f"{user}/{name}", "title": name, "code_file": "run.py", "language": "python", "kernel_type": "script",
-            "is_private": True, "enable_gpu": False, "enable_tpu": True, "enable_internet": True, "machine_shape": "Tpu1VmV38",
+            "is_private": True, "enable_gpu": False, "enable_tpu": True, "enable_internet": True, "machine_shape": "TpuV5E8",
             "dataset_sources": [], "competition_sources": [], "kernel_sources": [f"{user}/{source}"]}))
         out = subprocess.run([a.kaggle, "kernels", "push", "-p", d], text=True, capture_output=True)
     msg = (out.stdout + out.stderr).strip()
