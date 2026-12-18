@@ -14,190 +14,195 @@
 <line x1="52" x2="736" y1="100" y2="100" stroke="#e5e7eb"/>
 <text x="46" y="103" text-anchor="end" fill="#6b7280">100%</text>
 <text x="52" y="330" text-anchor="middle" fill="#6b7280">11-19</text>
-<text x="80.5" y="330" text-anchor="middle" fill="#6b7280">11-20</text>
-<text x="109" y="330" text-anchor="middle" fill="#6b7280">11-21</text>
-<text x="137.5" y="330" text-anchor="middle" fill="#6b7280">11-22</text>
-<text x="166" y="330" text-anchor="middle" fill="#6b7280">11-23</text>
-<text x="194.5" y="330" text-anchor="middle" fill="#6b7280">11-24</text>
-<text x="223" y="330" text-anchor="middle" fill="#6b7280">11-25</text>
-<text x="251.5" y="330" text-anchor="middle" fill="#6b7280">11-26</text>
-<text x="280" y="330" text-anchor="middle" fill="#6b7280">11-27</text>
-<text x="308.5" y="330" text-anchor="middle" fill="#6b7280">11-28</text>
-<text x="337" y="330" text-anchor="middle" fill="#6b7280">11-29</text>
-<text x="365.5" y="330" text-anchor="middle" fill="#6b7280">11-30</text>
-<text x="394" y="330" text-anchor="middle" fill="#6b7280">12-01</text>
-<text x="422.5" y="330" text-anchor="middle" fill="#6b7280">12-03</text>
-<text x="451" y="330" text-anchor="middle" fill="#6b7280">12-04</text>
-<text x="479.5" y="330" text-anchor="middle" fill="#6b7280">12-05</text>
-<text x="508" y="330" text-anchor="middle" fill="#6b7280">12-06</text>
-<text x="536.5" y="330" text-anchor="middle" fill="#6b7280">12-08</text>
-<text x="565" y="330" text-anchor="middle" fill="#6b7280">12-09</text>
-<text x="593.5" y="330" text-anchor="middle" fill="#6b7280">12-11</text>
-<text x="622" y="330" text-anchor="middle" fill="#6b7280">12-12</text>
-<text x="650.5" y="330" text-anchor="middle" fill="#6b7280">12-13</text>
-<text x="679" y="330" text-anchor="middle" fill="#6b7280">12-15</text>
-<text x="707.5" y="330" text-anchor="middle" fill="#6b7280">12-16</text>
-<text x="736" y="330" text-anchor="middle" fill="#6b7280">12-17</text>
+<text x="79.36" y="330" text-anchor="middle" fill="#6b7280">11-20</text>
+<text x="106.72" y="330" text-anchor="middle" fill="#6b7280">11-21</text>
+<text x="134.07999999999998" y="330" text-anchor="middle" fill="#6b7280">11-22</text>
+<text x="161.44" y="330" text-anchor="middle" fill="#6b7280">11-23</text>
+<text x="188.8" y="330" text-anchor="middle" fill="#6b7280">11-24</text>
+<text x="216.16" y="330" text-anchor="middle" fill="#6b7280">11-25</text>
+<text x="243.52" y="330" text-anchor="middle" fill="#6b7280">11-26</text>
+<text x="270.88" y="330" text-anchor="middle" fill="#6b7280">11-27</text>
+<text x="298.24" y="330" text-anchor="middle" fill="#6b7280">11-28</text>
+<text x="325.6" y="330" text-anchor="middle" fill="#6b7280">11-29</text>
+<text x="352.96" y="330" text-anchor="middle" fill="#6b7280">11-30</text>
+<text x="380.32" y="330" text-anchor="middle" fill="#6b7280">12-01</text>
+<text x="407.68" y="330" text-anchor="middle" fill="#6b7280">12-03</text>
+<text x="435.04" y="330" text-anchor="middle" fill="#6b7280">12-04</text>
+<text x="462.4" y="330" text-anchor="middle" fill="#6b7280">12-05</text>
+<text x="489.76" y="330" text-anchor="middle" fill="#6b7280">12-06</text>
+<text x="517.1200000000001" y="330" text-anchor="middle" fill="#6b7280">12-08</text>
+<text x="544.48" y="330" text-anchor="middle" fill="#6b7280">12-09</text>
+<text x="571.84" y="330" text-anchor="middle" fill="#6b7280">12-11</text>
+<text x="599.2" y="330" text-anchor="middle" fill="#6b7280">12-12</text>
+<text x="626.56" y="330" text-anchor="middle" fill="#6b7280">12-13</text>
+<text x="653.92" y="330" text-anchor="middle" fill="#6b7280">12-15</text>
+<text x="681.28" y="330" text-anchor="middle" fill="#6b7280">12-16</text>
+<text x="708.64" y="330" text-anchor="middle" fill="#6b7280">12-17</text>
+<text x="736" y="330" text-anchor="middle" fill="#6b7280">12-18</text>
 <text x="394" y="354" text-anchor="middle" fill="#6b7280">run date (MM-DD) · bands = 95% bootstrap CI over holdout problems</text>
 <line x1="52" x2="736" y1="192.32681538461537" y2="192.32681538461537" stroke="#f59e0b" stroke-dasharray="6 4" stroke-width="1.5"/>
 <text x="58" y="207.32681538461537" fill="#f59e0b">starting baseline 56.4%</text>
-<polygon class="band" data-variant="baseline" points="52,169.2604 80.5,169.2604 109,172.07999999999998 137.5,169.2604 166,162.1796 194.5,166.4196 223,169.2604 251.5,179.1396 280,164.978 308.5,174.8996 337,173.5004 365.5,170.63840000000002 394,174.8784 422.5,169.2604 451,173.5004 479.5,172.07999999999998 508,173.5004 536.5,170.6596 565,163.60000000000002 593.5,166.4196 622,170.63840000000002 650.5,172.07999999999998 679,169.2604 707.5,170.6596 736,163.60000000000002 736,218.72 707.5,224.3804 679,224.4016 650.5,227.2 622,225.77960000000002 593.5,222.96 565,217.2996 536.5,227.2 508,228.62040000000002 479.5,224.4016 451,228.62040000000002 422.5,224.3804 394,230.0196 365.5,227.2 337,225.77960000000002 308.5,231.44 280,217.2996 251.5,234.25959999999998 223,224.3804 194.5,224.3804 166,215.9004 137.5,222.96 109,227.2424 80.5,224.3804 52,225.77960000000002" fill="#6b7280" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="baseline" fill="none" stroke="#6b7280" stroke-width="2" points="52,196.0996 80.5,197.51999999999998 109,200.33960000000002 137.5,196.0996 166,189.04000000000002 194.5,196.0996 223,197.51999999999998 251.5,206 280,191.8596 308.5,203.18040000000002 337,198.9404 365.5,198.9404 394,201.76 422.5,196.0996 451,201.76 479.5,198.9404 508,200.33960000000002 536.5,198.9404 565,190.4604 593.5,196.0996 622,198.9404 650.5,198.9404 679,197.51999999999998 707.5,197.51999999999998 736,190.4604"/>
+<polygon class="band" data-variant="baseline" points="52,169.2604 79.36,169.2604 106.72,172.07999999999998 134.07999999999998,169.2604 161.44,162.1796 188.8,166.4196 216.16,169.2604 243.52,179.1396 270.88,164.978 298.24,174.8996 325.6,173.5004 352.96,170.63840000000002 380.32,174.8784 407.68,169.2604 435.04,173.5004 462.4,172.07999999999998 489.76,173.5004 517.1200000000001,170.6596 544.48,163.60000000000002 571.84,166.4196 599.2,170.63840000000002 626.56,172.07999999999998 653.92,169.2604 681.28,170.6596 708.64,163.60000000000002 736,170.6596 736,222.96 708.64,218.72 681.28,224.3804 653.92,224.4016 626.56,227.2 599.2,225.77960000000002 571.84,222.96 544.48,217.2996 517.1200000000001,227.2 489.76,228.62040000000002 462.4,224.4016 435.04,228.62040000000002 407.68,224.3804 380.32,230.0196 352.96,227.2 325.6,225.77960000000002 298.24,231.44 270.88,217.2996 243.52,234.25959999999998 216.16,224.3804 188.8,224.3804 161.44,215.9004 134.07999999999998,222.96 106.72,227.2424 79.36,224.3804 52,225.77960000000002" fill="#6b7280" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="baseline" fill="none" stroke="#6b7280" stroke-width="2" points="52,196.0996 79.36,197.51999999999998 106.72,200.33960000000002 134.07999999999998,196.0996 161.44,189.04000000000002 188.8,196.0996 216.16,197.51999999999998 243.52,206 270.88,191.8596 298.24,203.18040000000002 325.6,198.9404 352.96,198.9404 380.32,201.76 407.68,196.0996 435.04,201.76 462.4,198.9404 489.76,200.33960000000002 517.1200000000001,198.9404 544.48,190.4604 571.84,196.0996 599.2,198.9404 626.56,198.9404 653.92,197.51999999999998 681.28,197.51999999999998 708.64,190.4604 736,197.51999999999998"/>
 <circle cx="52" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-19: 54.7% [40.7–67.3] n=50×3, gate baseline</title></circle>
-<circle cx="80.5" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-20: 54.0% [41.3–67.3] n=50×3, gate no-change</title></circle>
-<circle cx="109" cy="200.33960000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-21: 52.7% [40.0–66.0] n=50×3, gate no-change</title></circle>
-<circle cx="137.5" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-22: 54.7% [42.0–67.3] n=50×3, gate no-change</title></circle>
-<circle cx="166" cy="189.04000000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-23: 58.0% [45.3–70.7] n=50×3, gate no-change</title></circle>
-<circle cx="194.5" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-24: 54.7% [41.3–68.7] n=50×3, gate no-change</title></circle>
-<circle cx="223" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-25: 54.0% [41.3–67.3] n=50×3, gate no-change</title></circle>
-<circle cx="251.5" cy="206" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-26: 50.0% [36.7–62.7] n=50×3, gate no-change</title></circle>
-<circle cx="280" cy="191.8596" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-27: 56.7% [44.7–69.3] n=50×3, gate no-change</title></circle>
-<circle cx="308.5" cy="203.18040000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-28: 51.3% [38.0–64.7] n=50×3, gate no-change</title></circle>
-<circle cx="337" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-29: 53.3% [40.7–65.3] n=50×3, gate no-change</title></circle>
-<circle cx="365.5" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-30: 53.3% [40.0–66.7] n=50×3, gate no-change</title></circle>
-<circle cx="394" cy="201.76" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-01: 52.0% [38.7–64.7] n=50×3, gate no-change</title></circle>
-<circle cx="422.5" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-03: 54.7% [41.3–67.3] n=50×3, gate no-change</title></circle>
-<circle cx="451" cy="201.76" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-04: 52.0% [39.3–65.3] n=50×3, gate no-change</title></circle>
-<circle cx="479.5" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-05: 53.3% [41.3–66.0] n=50×3, gate no-change</title></circle>
-<circle cx="508" cy="200.33960000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-06: 52.7% [39.3–65.3] n=50×3, gate no-change</title></circle>
-<circle cx="536.5" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-08: 53.3% [40.0–66.7] n=50×3, gate no-change</title></circle>
-<circle cx="565" cy="190.4604" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-09: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
-<circle cx="593.5" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-11: 54.7% [42.0–68.7] n=50×3, gate no-change</title></circle>
-<circle cx="622" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-12: 53.3% [40.7–66.7] n=50×3, gate no-change</title></circle>
-<circle cx="650.5" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-13: 53.3% [40.0–66.0] n=50×3, gate no-change</title></circle>
-<circle cx="679" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-15: 54.0% [41.3–67.3] n=50×3, gate no-change</title></circle>
-<circle cx="707.5" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-16: 54.0% [41.3–66.7] n=50×3, gate no-change</title></circle>
-<circle cx="736" cy="190.4604" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-17: 57.3% [44.0–70.0] n=50×3, gate no-change</title></circle>
-<polygon class="band" data-variant="lessons" points="52,167.84 80.5,167.84 109,173.5004 137.5,166.4196 137.5,218.72 109,228.62040000000002 80.5,221.5396 52,221.5396" fill="#2563eb" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="lessons" fill="none" stroke="#2563eb" stroke-width="2" points="52,193.27999999999997 80.5,194.7004 109,200.33960000000002 137.5,193.27999999999997"/>
+<circle cx="79.36" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-20: 54.0% [41.3–67.3] n=50×3, gate no-change</title></circle>
+<circle cx="106.72" cy="200.33960000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-21: 52.7% [40.0–66.0] n=50×3, gate no-change</title></circle>
+<circle cx="134.07999999999998" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-22: 54.7% [42.0–67.3] n=50×3, gate no-change</title></circle>
+<circle cx="161.44" cy="189.04000000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-23: 58.0% [45.3–70.7] n=50×3, gate no-change</title></circle>
+<circle cx="188.8" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-24: 54.7% [41.3–68.7] n=50×3, gate no-change</title></circle>
+<circle cx="216.16" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-25: 54.0% [41.3–67.3] n=50×3, gate no-change</title></circle>
+<circle cx="243.52" cy="206" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-26: 50.0% [36.7–62.7] n=50×3, gate no-change</title></circle>
+<circle cx="270.88" cy="191.8596" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-27: 56.7% [44.7–69.3] n=50×3, gate no-change</title></circle>
+<circle cx="298.24" cy="203.18040000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-28: 51.3% [38.0–64.7] n=50×3, gate no-change</title></circle>
+<circle cx="325.6" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-29: 53.3% [40.7–65.3] n=50×3, gate no-change</title></circle>
+<circle cx="352.96" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-11-30: 53.3% [40.0–66.7] n=50×3, gate no-change</title></circle>
+<circle cx="380.32" cy="201.76" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-01: 52.0% [38.7–64.7] n=50×3, gate no-change</title></circle>
+<circle cx="407.68" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-03: 54.7% [41.3–67.3] n=50×3, gate no-change</title></circle>
+<circle cx="435.04" cy="201.76" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-04: 52.0% [39.3–65.3] n=50×3, gate no-change</title></circle>
+<circle cx="462.4" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-05: 53.3% [41.3–66.0] n=50×3, gate no-change</title></circle>
+<circle cx="489.76" cy="200.33960000000002" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-06: 52.7% [39.3–65.3] n=50×3, gate no-change</title></circle>
+<circle cx="517.1200000000001" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-08: 53.3% [40.0–66.7] n=50×3, gate no-change</title></circle>
+<circle cx="544.48" cy="190.4604" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-09: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="571.84" cy="196.0996" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-11: 54.7% [42.0–68.7] n=50×3, gate no-change</title></circle>
+<circle cx="599.2" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-12: 53.3% [40.7–66.7] n=50×3, gate no-change</title></circle>
+<circle cx="626.56" cy="198.9404" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-13: 53.3% [40.0–66.0] n=50×3, gate no-change</title></circle>
+<circle cx="653.92" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-15: 54.0% [41.3–67.3] n=50×3, gate no-change</title></circle>
+<circle cx="681.28" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-16: 54.0% [41.3–66.7] n=50×3, gate no-change</title></circle>
+<circle cx="708.64" cy="190.4604" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-17: 57.3% [44.0–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="736" cy="197.51999999999998" r="4" fill="#6b7280" stroke="#ffffff"><title>No memory (control) 2026-12-18: 54.0% [42.0–66.7] n=50×3, gate no-change</title></circle>
+<polygon class="band" data-variant="lessons" points="52,167.84 79.36,167.84 106.72,173.5004 134.07999999999998,166.4196 134.07999999999998,218.72 106.72,228.62040000000002 79.36,221.5396 52,221.5396" fill="#2563eb" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="lessons" fill="none" stroke="#2563eb" stroke-width="2" points="52,193.27999999999997 79.36,194.7004 106.72,200.33960000000002 134.07999999999998,193.27999999999997"/>
 <circle cx="52" cy="193.27999999999997" r="4" fill="#2563eb" stroke="#ffffff"><title>Lessons 2026-11-19: 56.0% [42.7–68.0] n=50×3, gate baseline</title></circle>
-<circle cx="80.5" cy="194.7004" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons 2026-11-20: 55.3% [42.7–68.0] n=50×3, gate reject</title></circle>
-<circle cx="109" cy="200.33960000000002" r="4" fill="#2563eb" stroke="#ffffff"><title>Lessons 2026-11-21: 52.7% [39.3–65.3] n=50×3, gate keep</title></circle>
-<circle cx="137.5" cy="193.27999999999997" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons 2026-11-22: 56.0% [44.0–68.7] n=50×3, gate reject</title></circle>
-<polygon class="band" data-variant="skills" points="52,169.2604 80.5,162.1584 109,169.2604 137.5,169.218 137.5,222.96 109,224.3804 80.5,217.2996 52,225.77960000000002" fill="#d97706" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="skills" fill="none" stroke="#d97706" stroke-width="2" points="52,196.0996 80.5,189.04000000000002 109,196.0996 137.5,196.0996"/>
+<circle cx="79.36" cy="194.7004" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons 2026-11-20: 55.3% [42.7–68.0] n=50×3, gate reject</title></circle>
+<circle cx="106.72" cy="200.33960000000002" r="4" fill="#2563eb" stroke="#ffffff"><title>Lessons 2026-11-21: 52.7% [39.3–65.3] n=50×3, gate keep</title></circle>
+<circle cx="134.07999999999998" cy="193.27999999999997" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons 2026-11-22: 56.0% [44.0–68.7] n=50×3, gate reject</title></circle>
+<polygon class="band" data-variant="skills" points="52,169.2604 79.36,162.1584 106.72,169.2604 134.07999999999998,169.218 134.07999999999998,222.96 106.72,224.3804 79.36,217.2996 52,225.77960000000002" fill="#d97706" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="skills" fill="none" stroke="#d97706" stroke-width="2" points="52,196.0996 79.36,189.04000000000002 106.72,196.0996 134.07999999999998,196.0996"/>
 <circle cx="52" cy="196.0996" r="4" fill="#d97706" stroke="#ffffff"><title>Skills 2026-11-19: 54.7% [40.7–67.3] n=50×3, gate baseline</title></circle>
-<circle cx="80.5" cy="189.04000000000002" r="4" fill="#dc2626" stroke="#ffffff"><title>Skills 2026-11-20: 58.0% [44.7–70.7] n=50×3, gate reject</title></circle>
-<circle cx="109" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Skills 2026-11-21: 54.7% [41.3–67.3] n=50×3, gate reject</title></circle>
-<circle cx="137.5" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Skills 2026-11-22: 54.7% [42.0–67.3] n=50×3, gate reject</title></circle>
-<polygon class="band" data-variant="lessons-skills" points="52,167.84 80.5,165.0204 109,169.2604 137.5,169.2604 137.5,222.96 109,224.3804 80.5,220.1404 52,221.5396" fill="#16a34a" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="lessons-skills" fill="none" stroke="#16a34a" stroke-width="2" points="52,193.27999999999997 80.5,193.27999999999997 109,196.0996 137.5,196.0996"/>
+<circle cx="79.36" cy="189.04000000000002" r="4" fill="#dc2626" stroke="#ffffff"><title>Skills 2026-11-20: 58.0% [44.7–70.7] n=50×3, gate reject</title></circle>
+<circle cx="106.72" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Skills 2026-11-21: 54.7% [41.3–67.3] n=50×3, gate reject</title></circle>
+<circle cx="134.07999999999998" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Skills 2026-11-22: 54.7% [42.0–67.3] n=50×3, gate reject</title></circle>
+<polygon class="band" data-variant="lessons-skills" points="52,167.84 79.36,165.0204 106.72,169.2604 134.07999999999998,169.2604 134.07999999999998,222.96 106.72,224.3804 79.36,220.1404 52,221.5396" fill="#16a34a" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="lessons-skills" fill="none" stroke="#16a34a" stroke-width="2" points="52,193.27999999999997 79.36,193.27999999999997 106.72,196.0996 134.07999999999998,196.0996"/>
 <circle cx="52" cy="193.27999999999997" r="4" fill="#16a34a" stroke="#ffffff"><title>Lessons + skills 2026-11-19: 56.0% [42.7–68.0] n=50×3, gate baseline</title></circle>
-<circle cx="80.5" cy="193.27999999999997" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons + skills 2026-11-20: 56.0% [43.3–69.3] n=50×3, gate reject</title></circle>
-<circle cx="109" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons + skills 2026-11-21: 54.7% [41.3–67.3] n=50×3, gate reject</title></circle>
-<circle cx="137.5" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons + skills 2026-11-22: 54.7% [42.0–67.3] n=50×3, gate reject</title></circle>
-<polygon class="band" data-variant="self-repair" points="52,167.84 80.5,162.1584 109,173.5004 137.5,167.84 137.5,221.5396 109,227.2 80.5,217.2996 52,221.5396" fill="#0891b2" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="self-repair" fill="none" stroke="#0891b2" stroke-width="2" points="52,193.27999999999997 80.5,189.04000000000002 109,200.33960000000002 137.5,194.7004"/>
+<circle cx="79.36" cy="193.27999999999997" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons + skills 2026-11-20: 56.0% [43.3–69.3] n=50×3, gate reject</title></circle>
+<circle cx="106.72" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons + skills 2026-11-21: 54.7% [41.3–67.3] n=50×3, gate reject</title></circle>
+<circle cx="134.07999999999998" cy="196.0996" r="4" fill="#dc2626" stroke="#ffffff"><title>Lessons + skills 2026-11-22: 54.7% [42.0–67.3] n=50×3, gate reject</title></circle>
+<polygon class="band" data-variant="self-repair" points="52,167.84 79.36,162.1584 106.72,173.5004 134.07999999999998,167.84 134.07999999999998,221.5396 106.72,227.2 79.36,217.2996 52,221.5396" fill="#0891b2" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="self-repair" fill="none" stroke="#0891b2" stroke-width="2" points="52,193.27999999999997 79.36,189.04000000000002 106.72,200.33960000000002 134.07999999999998,194.7004"/>
 <circle cx="52" cy="193.27999999999997" r="4" fill="#0891b2" stroke="#ffffff"><title>Self-repair 2026-11-19: 56.0% [42.7–68.0] n=50×3, gate baseline</title></circle>
-<circle cx="80.5" cy="189.04000000000002" r="4" fill="#0891b2" stroke="#ffffff"><title>Self-repair 2026-11-20: 58.0% [44.7–70.7] n=50×3, gate no-change</title></circle>
-<circle cx="109" cy="200.33960000000002" r="4" fill="#0891b2" stroke="#ffffff"><title>Self-repair 2026-11-21: 52.7% [40.0–65.3] n=50×3, gate no-change</title></circle>
-<circle cx="137.5" cy="194.7004" r="4" fill="#0891b2" stroke="#ffffff"><title>Self-repair 2026-11-22: 55.3% [42.7–68.0] n=50×3, gate no-change</title></circle>
-<polygon class="band" data-variant="sample-filter" points="52,162.1796 80.5,167.84 109,163.60000000000002 137.5,163.60000000000002 166,169.218 194.5,173.5004 223,162.1796 251.5,165.0204 251.5,218.72 223,220.1404 194.5,225.77960000000002 166,221.5396 137.5,217.34199999999998 109,217.2996 80.5,221.5396 52,215.9004" fill="#db2777" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="sample-filter" fill="none" stroke="#db2777" stroke-width="2" points="52,187.6196 80.5,194.7004 109,190.4604 137.5,190.4604 166,194.7004 194.5,198.9404 223,191.8596 251.5,193.27999999999997"/>
+<circle cx="79.36" cy="189.04000000000002" r="4" fill="#0891b2" stroke="#ffffff"><title>Self-repair 2026-11-20: 58.0% [44.7–70.7] n=50×3, gate no-change</title></circle>
+<circle cx="106.72" cy="200.33960000000002" r="4" fill="#0891b2" stroke="#ffffff"><title>Self-repair 2026-11-21: 52.7% [40.0–65.3] n=50×3, gate no-change</title></circle>
+<circle cx="134.07999999999998" cy="194.7004" r="4" fill="#0891b2" stroke="#ffffff"><title>Self-repair 2026-11-22: 55.3% [42.7–68.0] n=50×3, gate no-change</title></circle>
+<polygon class="band" data-variant="sample-filter" points="52,162.1796 79.36,167.84 106.72,163.60000000000002 134.07999999999998,163.60000000000002 161.44,169.218 188.8,173.5004 216.16,162.1796 243.52,165.0204 243.52,218.72 216.16,220.1404 188.8,225.77960000000002 161.44,221.5396 134.07999999999998,217.34199999999998 106.72,217.2996 79.36,221.5396 52,215.9004" fill="#db2777" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="sample-filter" fill="none" stroke="#db2777" stroke-width="2" points="52,187.6196 79.36,194.7004 106.72,190.4604 134.07999999999998,190.4604 161.44,194.7004 188.8,198.9404 216.16,191.8596 243.52,193.27999999999997"/>
 <circle cx="52" cy="187.6196" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-19: 58.7% [45.3–70.7] n=50×3, gate baseline</title></circle>
-<circle cx="80.5" cy="194.7004" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-20: 55.3% [42.7–68.0] n=50×3, gate baseline</title></circle>
-<circle cx="109" cy="190.4604" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-21: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
-<circle cx="137.5" cy="190.4604" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-22: 57.3% [44.6–70.0] n=50×3, gate no-change</title></circle>
-<circle cx="166" cy="194.7004" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-23: 55.3% [42.7–67.3] n=50×3, gate no-change</title></circle>
-<circle cx="194.5" cy="198.9404" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-24: 53.3% [40.7–65.3] n=50×3, gate no-change</title></circle>
-<circle cx="223" cy="191.8596" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-25: 56.7% [43.3–70.7] n=50×3, gate no-change</title></circle>
-<circle cx="251.5" cy="193.27999999999997" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-26: 56.0% [44.0–69.3] n=50×3, gate no-change</title></circle>
-<polygon class="band" data-variant="sample-filter-5" points="194.5,165.0204 223,160.7804 251.5,312 280,165.0204 308.5,162.1796 337,166.4196 365.5,172.07999999999998 394,170.6596 422.5,156.5404 451,157.9184 479.5,166.4196 508,167.84 536.5,167.7976 565,163.60000000000002 593.5,164.978 622,167.84 650.5,163.60000000000002 679,163.60000000000002 707.5,167.84 736,163.60000000000002 736,218.72 707.5,224.3804 679,214.48 650.5,217.2996 622,224.3804 593.5,220.1404 565,218.72 536.5,218.72 508,222.96 479.5,222.96 451,211.66039999999998 422.5,210.24 394,225.77960000000002 365.5,228.62040000000002 337,218.72 308.5,214.5224 280,221.5396 251.5,312 223,211.66039999999998 194.5,218.72" fill="#f472b6" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="sample-filter-5" fill="none" stroke="#f472b6" stroke-width="2" points="194.5,190.4604 223,186.22039999999998 251.5,312 280,193.27999999999997 308.5,189.04000000000002 337,193.27999999999997 365.5,200.33960000000002 394,198.9404 422.5,183.37959999999998 451,184.8 479.5,194.7004 508,194.7004 536.5,191.8596 565,191.8596 593.5,191.8596 622,194.7004 650.5,191.8596 679,189.04000000000002 707.5,196.0996 736,191.8596"/>
-<circle cx="194.5" cy="190.4604" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-24: 57.3% [44.0–69.3] n=50×3, gate baseline</title></circle>
-<circle cx="223" cy="186.22039999999998" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-25: 59.3% [47.3–71.3] n=50×3, gate no-change</title></circle>
-<circle cx="251.5" cy="312" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-26: 0.0% [0.0–0.0] n=1×3, gate no-change</title></circle>
-<circle cx="280" cy="193.27999999999997" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-27: 56.0% [42.7–69.3] n=50×3, gate no-change</title></circle>
-<circle cx="308.5" cy="189.04000000000002" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-28: 58.0% [46.0–70.7] n=50×3, gate no-change</title></circle>
-<circle cx="337" cy="193.27999999999997" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-29: 56.0% [44.0–68.7] n=50×3, gate no-change</title></circle>
-<circle cx="365.5" cy="200.33960000000002" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-30: 52.7% [39.3–66.0] n=50×3, gate no-change</title></circle>
-<circle cx="394" cy="198.9404" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-01: 53.3% [40.7–66.7] n=50×3, gate no-change</title></circle>
-<circle cx="422.5" cy="183.37959999999998" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-03: 60.7% [48.0–73.3] n=50×3, gate no-change</title></circle>
-<circle cx="451" cy="184.8" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-04: 60.0% [47.3–72.7] n=50×3, gate no-change</title></circle>
-<circle cx="479.5" cy="194.7004" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-05: 55.3% [42.0–68.7] n=50×3, gate no-change</title></circle>
-<circle cx="508" cy="194.7004" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-06: 55.3% [42.0–68.0] n=50×3, gate no-change</title></circle>
-<circle cx="536.5" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-08: 56.7% [44.0–68.0] n=50×3, gate no-change</title></circle>
-<circle cx="565" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-09: 56.7% [44.0–70.0] n=50×3, gate no-change</title></circle>
-<circle cx="593.5" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-11: 56.7% [43.3–69.3] n=50×3, gate no-change</title></circle>
-<circle cx="622" cy="194.7004" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-12: 55.3% [41.3–68.0] n=50×3, gate no-change</title></circle>
-<circle cx="650.5" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-13: 56.7% [44.7–70.0] n=50×3, gate no-change</title></circle>
-<circle cx="679" cy="189.04000000000002" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-15: 58.0% [46.0–70.0] n=50×3, gate no-change</title></circle>
-<circle cx="707.5" cy="196.0996" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-16: 54.7% [41.3–68.0] n=50×3, gate no-change</title></circle>
-<circle cx="736" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-17: 56.7% [44.0–70.0] n=50×3, gate no-change</title></circle>
-<polygon class="band" data-variant="sample-filter-8" points="223,165.72 251.5,163.60000000000002 280,155.12 308.5,157.24 337,167.84 365.5,161.48000000000002 394,161.48000000000002 422.5,159.36 451,159.36 479.5,159.36 508,157.24 536.5,161.48000000000002 565,174.2 593.5,167.84 622,161.48000000000002 650.5,159.36 679,159.36 707.5,161.43759999999997 736,159.36 736,210.24 707.5,216.6 679,212.36 650.5,214.48 622,214.48 593.5,225.07999999999998 565,229.32 536.5,216.6 508,216.6 479.5,216.6 451,216.6 422.5,214.48 394,212.36 365.5,212.36 337,220.84 308.5,210.24 280,210.24 251.5,220.84 223,216.6" fill="#be185d" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="sample-filter-8" fill="none" stroke="#be185d" stroke-width="2" points="223,191.16000000000003 251.5,193.27999999999997 280,182.68 308.5,182.68 337,195.39999999999998 365.5,186.92000000000002 394,186.92000000000002 422.5,186.92000000000002 451,186.92000000000002 479.5,189.04000000000002 508,186.92000000000002 536.5,189.04000000000002 565,201.76 593.5,195.39999999999998 622,186.92000000000002 650.5,186.92000000000002 679,184.8 707.5,189.04000000000002 736,184.8"/>
-<circle cx="223" cy="191.16000000000003" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-25: 57.0% [45.0–69.0] n=50×2, gate no-change</title></circle>
-<circle cx="251.5" cy="193.27999999999997" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-26: 56.0% [43.0–70.0] n=50×2, gate no-change</title></circle>
-<circle cx="280" cy="182.68" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-27: 61.0% [48.0–74.0] n=50×2, gate no-change</title></circle>
-<circle cx="308.5" cy="182.68" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-28: 61.0% [48.0–73.0] n=50×2, gate no-change</title></circle>
-<circle cx="337" cy="195.39999999999998" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-29: 55.0% [43.0–68.0] n=50×2, gate no-change</title></circle>
-<circle cx="365.5" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-30: 59.0% [47.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="394" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-01: 59.0% [47.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="422.5" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-03: 59.0% [46.0–72.0] n=50×2, gate no-change</title></circle>
-<circle cx="451" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-04: 59.0% [45.0–72.0] n=50×2, gate no-change</title></circle>
-<circle cx="479.5" cy="189.04000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-05: 58.0% [45.0–72.0] n=50×2, gate no-change</title></circle>
-<circle cx="508" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-06: 59.0% [45.0–73.0] n=50×2, gate no-change</title></circle>
-<circle cx="536.5" cy="189.04000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-08: 58.0% [45.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="565" cy="201.76" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-09: 52.0% [39.0–65.0] n=50×2, gate no-change</title></circle>
-<circle cx="593.5" cy="195.39999999999998" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-11: 55.0% [41.0–68.0] n=50×2, gate no-change</title></circle>
-<circle cx="622" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-12: 59.0% [46.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="650.5" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-13: 59.0% [46.0–72.0] n=50×2, gate no-change</title></circle>
-<circle cx="679" cy="184.8" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-15: 60.0% [47.0–72.0] n=50×2, gate no-change</title></circle>
-<circle cx="707.5" cy="189.04000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-16: 58.0% [45.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="736" cy="184.8" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-17: 60.0% [48.0–72.0] n=50×2, gate no-change</title></circle>
-<polygon class="band" data-variant="sample-filter-tests" points="194.5,174.2 223,169.95999999999998 251.5,124.4648 280,165.72 308.5,167.7976 337,163.60000000000002 365.5,172.07999999999998 394,165.72 422.5,161.48000000000002 451,161.48000000000002 479.5,163.60000000000002 508,161.48000000000002 536.5,174.2 565,174.2 593.5,159.36 622,161.48000000000002 650.5,165.72 679,172.07999999999998 707.5,163.60000000000002 736,169.95999999999998 736,220.84 707.5,216.6 679,225.07999999999998 650.5,220.84 622,218.72 593.5,212.36 565,229.32 536.5,229.32 508,214.48 479.5,216.6 451,214.48 422.5,218.72 394,220.84 365.5,227.2 337,216.6 308.5,220.84 280,220.84 251.5,214.16199999999998 223,220.84 194.5,227.2" fill="#0ea5e9" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="sample-filter-tests" fill="none" stroke="#0ea5e9" stroke-width="2" points="194.5,199.64 223,195.39999999999998 251.5,165.23239999999998 280,193.27999999999997 308.5,195.39999999999998 337,191.16000000000003 365.5,199.64 394,193.27999999999997 422.5,189.04000000000002 451,189.04000000000002 479.5,189.04000000000002 508,186.92000000000002 536.5,201.76 565,199.64 593.5,184.8 622,191.16000000000003 650.5,193.27999999999997 679,197.51999999999998 707.5,191.16000000000003 736,195.39999999999998"/>
-<circle cx="194.5" cy="199.64" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-24: 53.0% [40.0–65.0] n=50×2, gate baseline</title></circle>
-<circle cx="223" cy="195.39999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-25: 55.0% [43.0–67.0] n=50×2, gate no-change</title></circle>
-<circle cx="251.5" cy="165.23239999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-26: 69.2% [46.2–88.5] n=13×2, gate no-change</title></circle>
-<circle cx="280" cy="193.27999999999997" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-27: 56.0% [43.0–69.0] n=50×2, gate no-change</title></circle>
-<circle cx="308.5" cy="195.39999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-28: 55.0% [43.0–68.0] n=50×2, gate no-change</title></circle>
-<circle cx="337" cy="191.16000000000003" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-29: 57.0% [45.0–70.0] n=50×2, gate no-change</title></circle>
-<circle cx="365.5" cy="199.64" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-30: 53.0% [40.0–66.0] n=50×2, gate no-change</title></circle>
-<circle cx="394" cy="193.27999999999997" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-01: 56.0% [43.0–69.0] n=50×2, gate no-change</title></circle>
-<circle cx="422.5" cy="189.04000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-03: 58.0% [44.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="451" cy="189.04000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-04: 58.0% [46.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="479.5" cy="189.04000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-05: 58.0% [45.0–70.0] n=50×2, gate no-change</title></circle>
-<circle cx="508" cy="186.92000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-06: 59.0% [46.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="536.5" cy="201.76" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-08: 52.0% [39.0–65.0] n=50×2, gate no-change</title></circle>
-<circle cx="565" cy="199.64" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-09: 53.0% [39.0–65.0] n=50×2, gate no-change</title></circle>
-<circle cx="593.5" cy="184.8" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-11: 60.0% [47.0–72.0] n=50×2, gate no-change</title></circle>
-<circle cx="622" cy="191.16000000000003" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-12: 57.0% [44.0–71.0] n=50×2, gate no-change</title></circle>
-<circle cx="650.5" cy="193.27999999999997" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-13: 56.0% [43.0–69.0] n=50×2, gate no-change</title></circle>
-<circle cx="679" cy="197.51999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-15: 54.0% [41.0–66.0] n=50×2, gate no-change</title></circle>
-<circle cx="707.5" cy="191.16000000000003" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-16: 57.0% [45.0–70.0] n=50×2, gate no-change</title></circle>
-<circle cx="736" cy="195.39999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-17: 55.0% [43.0–67.0] n=50×2, gate no-change</title></circle>
-<polygon class="band" data-variant="full" points="52,169.2604 80.5,155.4804 109,162.2644 137.5,163.60000000000002 166,153.848 194.5,157.19760000000002 223,160.7804 251.5,169.2604 251.5,225.77960000000002 223,218.72 194.5,216.09120000000001 166,214.4164 137.5,217.2996 109,221.1368 80.5,214.4164 52,222.96" fill="#9333ea" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="full" fill="none" stroke="#9333ea" stroke-width="2" points="52,194.7004 80.5,184.1216 109,190.8632 137.5,190.4604 166,184.1216 194.5,185.81760000000003 223,190.4604 251.5,197.51999999999998"/>
+<circle cx="79.36" cy="194.7004" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-20: 55.3% [42.7–68.0] n=50×3, gate baseline</title></circle>
+<circle cx="106.72" cy="190.4604" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-21: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="134.07999999999998" cy="190.4604" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-22: 57.3% [44.6–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="161.44" cy="194.7004" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-23: 55.3% [42.7–67.3] n=50×3, gate no-change</title></circle>
+<circle cx="188.8" cy="198.9404" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-24: 53.3% [40.7–65.3] n=50×3, gate no-change</title></circle>
+<circle cx="216.16" cy="191.8596" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-25: 56.7% [43.3–70.7] n=50×3, gate no-change</title></circle>
+<circle cx="243.52" cy="193.27999999999997" r="4" fill="#db2777" stroke="#ffffff"><title>Sample + filter 2026-11-26: 56.0% [44.0–69.3] n=50×3, gate no-change</title></circle>
+<polygon class="band" data-variant="sample-filter-5" points="188.8,165.0204 216.16,160.7804 243.52,312 270.88,165.0204 298.24,162.1796 325.6,166.4196 352.96,172.07999999999998 380.32,170.6596 407.68,156.5404 435.04,157.9184 462.4,166.4196 489.76,167.84 517.1200000000001,167.7976 544.48,163.60000000000002 571.84,164.978 599.2,167.84 626.56,163.60000000000002 653.92,163.60000000000002 681.28,167.84 708.64,163.60000000000002 736,166.4196 736,220.1404 708.64,218.72 681.28,224.3804 653.92,214.48 626.56,217.2996 599.2,224.3804 571.84,220.1404 544.48,218.72 517.1200000000001,218.72 489.76,222.96 462.4,222.96 435.04,211.66039999999998 407.68,210.24 380.32,225.77960000000002 352.96,228.62040000000002 325.6,218.72 298.24,214.5224 270.88,221.5396 243.52,312 216.16,211.66039999999998 188.8,218.72" fill="#f472b6" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="sample-filter-5" fill="none" stroke="#f472b6" stroke-width="2" points="188.8,190.4604 216.16,186.22039999999998 243.52,312 270.88,193.27999999999997 298.24,189.04000000000002 325.6,193.27999999999997 352.96,200.33960000000002 380.32,198.9404 407.68,183.37959999999998 435.04,184.8 462.4,194.7004 489.76,194.7004 517.1200000000001,191.8596 544.48,191.8596 571.84,191.8596 599.2,194.7004 626.56,191.8596 653.92,189.04000000000002 681.28,196.0996 708.64,191.8596 736,193.27999999999997"/>
+<circle cx="188.8" cy="190.4604" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-24: 57.3% [44.0–69.3] n=50×3, gate baseline</title></circle>
+<circle cx="216.16" cy="186.22039999999998" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-25: 59.3% [47.3–71.3] n=50×3, gate no-change</title></circle>
+<circle cx="243.52" cy="312" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-26: 0.0% [0.0–0.0] n=1×3, gate no-change</title></circle>
+<circle cx="270.88" cy="193.27999999999997" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-27: 56.0% [42.7–69.3] n=50×3, gate no-change</title></circle>
+<circle cx="298.24" cy="189.04000000000002" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-28: 58.0% [46.0–70.7] n=50×3, gate no-change</title></circle>
+<circle cx="325.6" cy="193.27999999999997" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-29: 56.0% [44.0–68.7] n=50×3, gate no-change</title></circle>
+<circle cx="352.96" cy="200.33960000000002" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-11-30: 52.7% [39.3–66.0] n=50×3, gate no-change</title></circle>
+<circle cx="380.32" cy="198.9404" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-01: 53.3% [40.7–66.7] n=50×3, gate no-change</title></circle>
+<circle cx="407.68" cy="183.37959999999998" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-03: 60.7% [48.0–73.3] n=50×3, gate no-change</title></circle>
+<circle cx="435.04" cy="184.8" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-04: 60.0% [47.3–72.7] n=50×3, gate no-change</title></circle>
+<circle cx="462.4" cy="194.7004" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-05: 55.3% [42.0–68.7] n=50×3, gate no-change</title></circle>
+<circle cx="489.76" cy="194.7004" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-06: 55.3% [42.0–68.0] n=50×3, gate no-change</title></circle>
+<circle cx="517.1200000000001" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-08: 56.7% [44.0–68.0] n=50×3, gate no-change</title></circle>
+<circle cx="544.48" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-09: 56.7% [44.0–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="571.84" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-11: 56.7% [43.3–69.3] n=50×3, gate no-change</title></circle>
+<circle cx="599.2" cy="194.7004" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-12: 55.3% [41.3–68.0] n=50×3, gate no-change</title></circle>
+<circle cx="626.56" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-13: 56.7% [44.7–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="653.92" cy="189.04000000000002" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-15: 58.0% [46.0–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="681.28" cy="196.0996" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-16: 54.7% [41.3–68.0] n=50×3, gate no-change</title></circle>
+<circle cx="708.64" cy="191.8596" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-17: 56.7% [44.0–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="736" cy="193.27999999999997" r="4" fill="#f472b6" stroke="#ffffff"><title>Sample + filter, 5 candidates 2026-12-18: 56.0% [43.3–68.7] n=50×3, gate no-change</title></circle>
+<polygon class="band" data-variant="sample-filter-8" points="216.16,165.72 243.52,163.60000000000002 270.88,155.12 298.24,157.24 325.6,167.84 352.96,161.48000000000002 380.32,161.48000000000002 407.68,159.36 435.04,159.36 462.4,159.36 489.76,157.24 517.1200000000001,161.48000000000002 544.48,174.2 571.84,167.84 599.2,161.48000000000002 626.56,159.36 653.92,159.36 681.28,161.43759999999997 708.64,159.36 736,157.24 736,208.1624 708.64,210.24 681.28,216.6 653.92,212.36 626.56,214.48 599.2,214.48 571.84,225.07999999999998 544.48,229.32 517.1200000000001,216.6 489.76,216.6 462.4,216.6 435.04,216.6 407.68,214.48 380.32,212.36 352.96,212.36 325.6,220.84 298.24,210.24 270.88,210.24 243.52,220.84 216.16,216.6" fill="#be185d" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="sample-filter-8" fill="none" stroke="#be185d" stroke-width="2" points="216.16,191.16000000000003 243.52,193.27999999999997 270.88,182.68 298.24,182.68 325.6,195.39999999999998 352.96,186.92000000000002 380.32,186.92000000000002 407.68,186.92000000000002 435.04,186.92000000000002 462.4,189.04000000000002 489.76,186.92000000000002 517.1200000000001,189.04000000000002 544.48,201.76 571.84,195.39999999999998 599.2,186.92000000000002 626.56,186.92000000000002 653.92,184.8 681.28,189.04000000000002 708.64,184.8 736,182.68"/>
+<circle cx="216.16" cy="191.16000000000003" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-25: 57.0% [45.0–69.0] n=50×2, gate no-change</title></circle>
+<circle cx="243.52" cy="193.27999999999997" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-26: 56.0% [43.0–70.0] n=50×2, gate no-change</title></circle>
+<circle cx="270.88" cy="182.68" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-27: 61.0% [48.0–74.0] n=50×2, gate no-change</title></circle>
+<circle cx="298.24" cy="182.68" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-28: 61.0% [48.0–73.0] n=50×2, gate no-change</title></circle>
+<circle cx="325.6" cy="195.39999999999998" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-29: 55.0% [43.0–68.0] n=50×2, gate no-change</title></circle>
+<circle cx="352.96" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-11-30: 59.0% [47.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="380.32" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-01: 59.0% [47.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="407.68" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-03: 59.0% [46.0–72.0] n=50×2, gate no-change</title></circle>
+<circle cx="435.04" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-04: 59.0% [45.0–72.0] n=50×2, gate no-change</title></circle>
+<circle cx="462.4" cy="189.04000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-05: 58.0% [45.0–72.0] n=50×2, gate no-change</title></circle>
+<circle cx="489.76" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-06: 59.0% [45.0–73.0] n=50×2, gate no-change</title></circle>
+<circle cx="517.1200000000001" cy="189.04000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-08: 58.0% [45.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="544.48" cy="201.76" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-09: 52.0% [39.0–65.0] n=50×2, gate no-change</title></circle>
+<circle cx="571.84" cy="195.39999999999998" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-11: 55.0% [41.0–68.0] n=50×2, gate no-change</title></circle>
+<circle cx="599.2" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-12: 59.0% [46.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="626.56" cy="186.92000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-13: 59.0% [46.0–72.0] n=50×2, gate no-change</title></circle>
+<circle cx="653.92" cy="184.8" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-15: 60.0% [47.0–72.0] n=50×2, gate no-change</title></circle>
+<circle cx="681.28" cy="189.04000000000002" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-16: 58.0% [45.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="708.64" cy="184.8" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-17: 60.0% [48.0–72.0] n=50×2, gate no-change</title></circle>
+<circle cx="736" cy="182.68" r="4" fill="#be185d" stroke="#ffffff"><title>Sample + filter, 8 candidates 2026-12-18: 61.0% [49.0–73.0] n=50×2, gate no-change</title></circle>
+<polygon class="band" data-variant="sample-filter-tests" points="188.8,174.2 216.16,169.95999999999998 243.52,124.4648 270.88,165.72 298.24,167.7976 325.6,163.60000000000002 352.96,172.07999999999998 380.32,165.72 407.68,161.48000000000002 435.04,161.48000000000002 462.4,163.60000000000002 489.76,161.48000000000002 517.1200000000001,174.2 544.48,174.2 571.84,159.36 599.2,161.48000000000002 626.56,165.72 653.92,172.07999999999998 681.28,163.60000000000002 708.64,169.95999999999998 736,167.84 736,225.07999999999998 708.64,220.84 681.28,216.6 653.92,225.07999999999998 626.56,220.84 599.2,218.72 571.84,212.36 544.48,229.32 517.1200000000001,229.32 489.76,214.48 462.4,216.6 435.04,214.48 407.68,218.72 380.32,220.84 352.96,227.2 325.6,216.6 298.24,220.84 270.88,220.84 243.52,214.16199999999998 216.16,220.84 188.8,227.2" fill="#0ea5e9" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="sample-filter-tests" fill="none" stroke="#0ea5e9" stroke-width="2" points="188.8,199.64 216.16,195.39999999999998 243.52,165.23239999999998 270.88,193.27999999999997 298.24,195.39999999999998 325.6,191.16000000000003 352.96,199.64 380.32,193.27999999999997 407.68,189.04000000000002 435.04,189.04000000000002 462.4,189.04000000000002 489.76,186.92000000000002 517.1200000000001,201.76 544.48,199.64 571.84,184.8 599.2,191.16000000000003 626.56,193.27999999999997 653.92,197.51999999999998 681.28,191.16000000000003 708.64,195.39999999999998 736,195.39999999999998"/>
+<circle cx="188.8" cy="199.64" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-24: 53.0% [40.0–65.0] n=50×2, gate baseline</title></circle>
+<circle cx="216.16" cy="195.39999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-25: 55.0% [43.0–67.0] n=50×2, gate no-change</title></circle>
+<circle cx="243.52" cy="165.23239999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-26: 69.2% [46.2–88.5] n=13×2, gate no-change</title></circle>
+<circle cx="270.88" cy="193.27999999999997" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-27: 56.0% [43.0–69.0] n=50×2, gate no-change</title></circle>
+<circle cx="298.24" cy="195.39999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-28: 55.0% [43.0–68.0] n=50×2, gate no-change</title></circle>
+<circle cx="325.6" cy="191.16000000000003" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-29: 57.0% [45.0–70.0] n=50×2, gate no-change</title></circle>
+<circle cx="352.96" cy="199.64" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-11-30: 53.0% [40.0–66.0] n=50×2, gate no-change</title></circle>
+<circle cx="380.32" cy="193.27999999999997" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-01: 56.0% [43.0–69.0] n=50×2, gate no-change</title></circle>
+<circle cx="407.68" cy="189.04000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-03: 58.0% [44.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="435.04" cy="189.04000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-04: 58.0% [46.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="462.4" cy="189.04000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-05: 58.0% [45.0–70.0] n=50×2, gate no-change</title></circle>
+<circle cx="489.76" cy="186.92000000000002" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-06: 59.0% [46.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="517.1200000000001" cy="201.76" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-08: 52.0% [39.0–65.0] n=50×2, gate no-change</title></circle>
+<circle cx="544.48" cy="199.64" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-09: 53.0% [39.0–65.0] n=50×2, gate no-change</title></circle>
+<circle cx="571.84" cy="184.8" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-11: 60.0% [47.0–72.0] n=50×2, gate no-change</title></circle>
+<circle cx="599.2" cy="191.16000000000003" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-12: 57.0% [44.0–71.0] n=50×2, gate no-change</title></circle>
+<circle cx="626.56" cy="193.27999999999997" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-13: 56.0% [43.0–69.0] n=50×2, gate no-change</title></circle>
+<circle cx="653.92" cy="197.51999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-15: 54.0% [41.0–66.0] n=50×2, gate no-change</title></circle>
+<circle cx="681.28" cy="191.16000000000003" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-16: 57.0% [45.0–70.0] n=50×2, gate no-change</title></circle>
+<circle cx="708.64" cy="195.39999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-17: 55.0% [43.0–67.0] n=50×2, gate no-change</title></circle>
+<circle cx="736" cy="195.39999999999998" r="4" fill="#0ea5e9" stroke="#ffffff"><title>Sample + filter, ranked by self-written tests 2026-12-18: 55.0% [41.0–68.0] n=50×2, gate no-change</title></circle>
+<polygon class="band" data-variant="full" points="52,169.2604 79.36,155.4804 106.72,162.2644 134.07999999999998,163.60000000000002 161.44,153.848 188.8,157.19760000000002 216.16,160.7804 243.52,169.2604 243.52,225.77960000000002 216.16,218.72 188.8,216.09120000000001 161.44,214.4164 134.07999999999998,217.2996 106.72,221.1368 79.36,214.4164 52,222.96" fill="#9333ea" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="full" fill="none" stroke="#9333ea" stroke-width="2" points="52,194.7004 79.36,184.1216 106.72,190.8632 134.07999999999998,190.4604 161.44,184.1216 188.8,185.81760000000003 216.16,190.4604 243.52,197.51999999999998"/>
 <circle cx="52" cy="194.7004" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-19: 55.3% [42.0–67.3] n=50×3, gate baseline</title></circle>
-<circle cx="80.5" cy="184.1216" r="4" fill="#dc2626" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-20: 60.3% [46.0–73.8] n=42×3, gate reject</title></circle>
-<circle cx="109" cy="190.8632" r="4" fill="#dc2626" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-21: 57.1% [42.9–70.6] n=42×3, gate reject</title></circle>
-<circle cx="137.5" cy="190.4604" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-22: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
-<circle cx="166" cy="184.1216" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-23: 60.3% [46.0–74.6] n=42×3, gate keep</title></circle>
-<circle cx="194.5" cy="185.81760000000003" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-24: 59.5% [45.2–73.0] n=42×3, gate keep</title></circle>
-<circle cx="223" cy="190.4604" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-25: 57.3% [44.0–71.3] n=50×3, gate keep</title></circle>
-<circle cx="251.5" cy="197.51999999999998" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-26: 54.0% [40.7–67.3] n=50×3, gate no-change</title></circle>
-<polygon class="band" data-variant="finetune" points="137.5,169.2604 166,160.738 194.5,165.0204 223,166.4196 251.5,163.60000000000002 251.5,217.2996 223,221.5396 194.5,224.3804 166,215.9004 137.5,227.2" fill="#ea580c" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="finetune" fill="none" stroke="#ea580c" stroke-width="2" points="137.5,197.51999999999998 166,187.6196 194.5,194.7004 223,193.27999999999997 251.5,190.4604"/>
-<circle cx="137.5" cy="197.51999999999998" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-22: 54.0% [40.0–67.3] n=50×3, gate baseline</title></circle>
-<circle cx="166" cy="187.6196" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-23: 58.7% [45.3–71.4] n=50×3, gate baseline</title></circle>
-<circle cx="194.5" cy="194.7004" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-24: 55.3% [41.3–69.3] n=50×3, gate no-change</title></circle>
-<circle cx="223" cy="193.27999999999997" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-25: 56.0% [42.7–68.7] n=50×3, gate no-change</title></circle>
-<circle cx="251.5" cy="190.4604" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-26: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
-<polygon class="band" data-variant="finetune-base" points="137.5,169.2604 166,160.7804 194.5,160.7804 223,162.1796 251.5,165.0204 251.5,218.72 223,218.72 194.5,218.72 166,217.2996 137.5,224.3804" fill="#a16207" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="finetune-base" fill="none" stroke="#a16207" stroke-width="2" points="137.5,196.0996 166,187.6196 194.5,189.04000000000002 223,190.4604 251.5,191.8596"/>
-<circle cx="137.5" cy="196.0996" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-22: 54.7% [41.3–67.3] n=50×3, gate baseline</title></circle>
-<circle cx="166" cy="187.6196" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-23: 58.7% [44.7–71.3] n=50×3, gate baseline</title></circle>
-<circle cx="194.5" cy="189.04000000000002" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-24: 58.0% [44.0–71.3] n=50×3, gate no-change</title></circle>
-<circle cx="223" cy="190.4604" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-25: 57.3% [44.0–70.7] n=50×3, gate no-change</title></circle>
-<circle cx="251.5" cy="191.8596" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-26: 56.7% [44.0–69.3] n=50×3, gate no-change</title></circle>
-<polygon class="band" data-variant="full-finetuned" points="137.5,156.5404 166,156.5404 194.5,142.39999999999998 223,160.7804 251.5,157.93959999999998 251.5,211.66039999999998 223,214.5224 194.5,209.0316 166,211.66039999999998 137.5,211.66039999999998" fill="#be123c" fill-opacity="0.15" stroke="none"/>
-<polyline data-variant="full-finetuned" fill="none" stroke="#be123c" stroke-width="2" points="137.5,183.37959999999998 166,183.37959999999998 194.5,174.7088 223,187.6196 251.5,184.8"/>
-<circle cx="137.5" cy="183.37959999999998" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-22: 60.7% [47.3–73.3] n=50×3, gate baseline</title></circle>
-<circle cx="166" cy="183.37959999999998" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-23: 60.7% [47.3–73.3] n=50×3, gate baseline</title></circle>
-<circle cx="194.5" cy="174.7088" r="4" fill="#dc2626" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-24: 64.8% [48.6–80.0] n=35×3, gate reject</title></circle>
-<circle cx="223" cy="187.6196" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-25: 58.7% [46.0–71.3] n=50×3, gate keep</title></circle>
-<circle cx="251.5" cy="184.8" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-26: 60.0% [47.3–72.7] n=50×3, gate keep</title></circle>
+<circle cx="79.36" cy="184.1216" r="4" fill="#dc2626" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-20: 60.3% [46.0–73.8] n=42×3, gate reject</title></circle>
+<circle cx="106.72" cy="190.8632" r="4" fill="#dc2626" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-21: 57.1% [42.9–70.6] n=42×3, gate reject</title></circle>
+<circle cx="134.07999999999998" cy="190.4604" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-22: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
+<circle cx="161.44" cy="184.1216" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-23: 60.3% [46.0–74.6] n=42×3, gate keep</title></circle>
+<circle cx="188.8" cy="185.81760000000003" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-24: 59.5% [45.2–73.0] n=42×3, gate keep</title></circle>
+<circle cx="216.16" cy="190.4604" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-25: 57.3% [44.0–71.3] n=50×3, gate keep</title></circle>
+<circle cx="243.52" cy="197.51999999999998" r="4" fill="#9333ea" stroke="#ffffff"><title>Full (lessons, self-repair, sample+filter, optimizer) 2026-11-26: 54.0% [40.7–67.3] n=50×3, gate no-change</title></circle>
+<polygon class="band" data-variant="finetune" points="134.07999999999998,169.2604 161.44,160.738 188.8,165.0204 216.16,166.4196 243.52,163.60000000000002 243.52,217.2996 216.16,221.5396 188.8,224.3804 161.44,215.9004 134.07999999999998,227.2" fill="#ea580c" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="finetune" fill="none" stroke="#ea580c" stroke-width="2" points="134.07999999999998,197.51999999999998 161.44,187.6196 188.8,194.7004 216.16,193.27999999999997 243.52,190.4604"/>
+<circle cx="134.07999999999998" cy="197.51999999999998" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-22: 54.0% [40.0–67.3] n=50×3, gate baseline</title></circle>
+<circle cx="161.44" cy="187.6196" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-23: 58.7% [45.3–71.4] n=50×3, gate baseline</title></circle>
+<circle cx="188.8" cy="194.7004" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-24: 55.3% [41.3–69.3] n=50×3, gate no-change</title></circle>
+<circle cx="216.16" cy="193.27999999999997" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-25: 56.0% [42.7–68.7] n=50×3, gate no-change</title></circle>
+<circle cx="243.52" cy="190.4604" r="4" fill="#ea580c" stroke="#ffffff"><title>Fine-tuned on its own verified solutions 2026-11-26: 57.3% [44.7–70.0] n=50×3, gate no-change</title></circle>
+<polygon class="band" data-variant="finetune-base" points="134.07999999999998,169.2604 161.44,160.7804 188.8,160.7804 216.16,162.1796 243.52,165.0204 243.52,218.72 216.16,218.72 188.8,218.72 161.44,217.2996 134.07999999999998,224.3804" fill="#a16207" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="finetune-base" fill="none" stroke="#a16207" stroke-width="2" points="134.07999999999998,196.0996 161.44,187.6196 188.8,189.04000000000002 216.16,190.4604 243.52,191.8596"/>
+<circle cx="134.07999999999998" cy="196.0996" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-22: 54.7% [41.3–67.3] n=50×3, gate baseline</title></circle>
+<circle cx="161.44" cy="187.6196" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-23: 58.7% [44.7–71.3] n=50×3, gate baseline</title></circle>
+<circle cx="188.8" cy="189.04000000000002" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-24: 58.0% [44.0–71.3] n=50×3, gate no-change</title></circle>
+<circle cx="216.16" cy="190.4604" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-25: 57.3% [44.0–70.7] n=50×3, gate no-change</title></circle>
+<circle cx="243.52" cy="191.8596" r="4" fill="#a16207" stroke="#ffffff"><title>Untrained base, same convert + quantize pipeline (fine-tuning&#39;s reference) 2026-11-26: 56.7% [44.0–69.3] n=50×3, gate no-change</title></circle>
+<polygon class="band" data-variant="full-finetuned" points="134.07999999999998,156.5404 161.44,156.5404 188.8,142.39999999999998 216.16,160.7804 243.52,157.93959999999998 243.52,211.66039999999998 216.16,214.5224 188.8,209.0316 161.44,211.66039999999998 134.07999999999998,211.66039999999998" fill="#be123c" fill-opacity="0.15" stroke="none"/>
+<polyline data-variant="full-finetuned" fill="none" stroke="#be123c" stroke-width="2" points="134.07999999999998,183.37959999999998 161.44,183.37959999999998 188.8,174.7088 216.16,187.6196 243.52,184.8"/>
+<circle cx="134.07999999999998" cy="183.37959999999998" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-22: 60.7% [47.3–73.3] n=50×3, gate baseline</title></circle>
+<circle cx="161.44" cy="183.37959999999998" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-23: 60.7% [47.3–73.3] n=50×3, gate baseline</title></circle>
+<circle cx="188.8" cy="174.7088" r="4" fill="#dc2626" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-24: 64.8% [48.6–80.0] n=35×3, gate reject</title></circle>
+<circle cx="216.16" cy="187.6196" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-25: 58.7% [46.0–71.3] n=50×3, gate keep</title></circle>
+<circle cx="243.52" cy="184.8" r="4" fill="#be123c" stroke="#ffffff"><title>Full + fine-tuned weights (every lever stacked) 2026-11-26: 60.0% [47.3–72.7] n=50×3, gate keep</title></circle>
 <rect x="52" y="32" width="12" height="12" rx="2" fill="#6b7280"/><text x="70" y="44" fill="#111827">No memory (control)</text>
 <rect x="202" y="32" width="12" height="12" rx="2" fill="#2563eb"/><text x="220" y="44" fill="#111827">Lessons</text>
 <rect x="352" y="32" width="12" height="12" rx="2" fill="#d97706"/><text x="370" y="44" fill="#111827">Skills</text>
